@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
     <title>Yuntian LI</title>
-	
+
     <style>
     /* 加载自定义中文字体 */
     @font-face {
@@ -24,6 +25,7 @@
         font-display: swap;
     }
 
+    /* 页面基础样式 */
     body {
         display: flex;
         flex-direction: column;
@@ -31,18 +33,21 @@
         margin: 0;
     }
 
-    /* 中文字体样式 - HY为主，ZYSong为备用 */
-    body *:lang(zh), 
+    /* 中文字体样式 */
+    body *:lang(zh),
     body *:lang(zh-CN) {
         font-family: 'HYChangLiSongKeBenTrad', 'ZYSongKeBen', "Times New Roman", Times, serif;
     }
 
-    /* 为特定的八个字指定字体优先级 */
+    /* 中文备用字体 */
     .fallback-font {
         font-family: 'HYChangLiSongKeBenTrad', 'ZYSongKeBen', "Times New Roman", Times, serif;
     }
 
-    /* 侧边导航栏 - 桌面版 */
+    /* ==================== */
+    /* 侧边导航栏 - 桌面版   */
+    /* ==================== */
+
     .sidebar {
         width: 150px;
         height: auto;
@@ -59,7 +64,7 @@
     }
 
     .sidebar-img {
-        max-width: 120px;
+        max-width: 72px;
         height: auto;
         margin-bottom: 30px;
         margin-top: 10px;
@@ -79,21 +84,35 @@
         font-size: 18px;
     }
 
+    /* 鼠标悬停效果 */
     .sidebar a:hover {
         background-color: #d9d4ee;
     }
-    
-    /* 右侧主页面内容 */
+
+    /* 当前选中的导航栏目 */
+    .sidebar-nav a.active {
+        background-color: #d9d4ee;
+    }
+
+    /* ==================== */
+    /* 右侧主页面内容        */
+    /* ==================== */
+
     .main-content {
         margin-left: 220px;
         margin-right: 99px;
         padding: 20px;
         flex: 1;
     }
-    
+
     .section {
-        padding: 50px 0;
+        padding: 30px 0;
         border-bottom: 2px solid #ccccff;
+    }
+
+    /* 隐藏未选中的栏目 */
+    .section[hidden] {
+        display: none;
     }
 
     /* 按钮样式 */
@@ -102,12 +121,15 @@
         font-family: "Times New Roman", Times, serif;
     }
 
-    /* 移动设备响应式设计 */
+    /* ==================== */
+    /* 移动设备响应式设计    */
+    /* ==================== */
+
     @media screen and (max-width: 768px) {
         body {
             flex-direction: column;
         }
-        
+
         .sidebar {
             position: relative;
             width: 100%;
@@ -121,7 +143,7 @@
         }
 
         .sidebar-img {
-            max-width: 100px;
+            max-width: 60px;
             margin-bottom: 20px;
         }
 
@@ -131,19 +153,19 @@
             justify-content: center;
             gap: 5px;
         }
-        
+
         .sidebar a {
             padding: 8px 20px;
             font-size: 16px;
         }
-        
+
         .main-content {
             margin: 0;
             padding: 20px 15px;
         }
-        
+
         .section {
-            padding: 30px 0;
+            padding: 20px 0;
         }
 
         h1 {
@@ -167,14 +189,14 @@
         }
 
         .sidebar-img {
-            max-width: 80px;
+            max-width: 48px;
             margin-bottom: 15px;
         }
 
         .sidebar-nav {
             gap: 3px;
         }
-        
+
         .sidebar a {
             padding: 6px 15px;
             font-size: 15px;
@@ -219,106 +241,316 @@
 
 <body>
 
-    <!-- 侧边导航栏 -->
+    <!-- ==================== -->
+    <!-- 侧边导航栏            -->
+    <!-- ==================== -->
+
     <div class="sidebar">
-        <img src="https://raw.githubusercontent.com/YuntianAyniLI/YuntianAyniLI.github.io/main/yuntian.png" alt="李韵天" class="sidebar-img">
+
+        <img
+            src="https://raw.githubusercontent.com/YuntianAyniLI/YuntianAyniLI.github.io/main/yuntian.png"
+            alt="李韵天"
+            class="sidebar-img"
+        >
+
         <div class="sidebar-nav">
-            <a href="#home">Home</a>
+            <a href="#home" class="active" aria-current="page">Home</a>
             <a href="#research">Research</a>
-            <!-- <a href="#teaching">Teaching</a>  -->
+            <!-- <a href="#teaching">Teaching</a> -->
             <a href="#cv">CV</a>
             <a href="#data">Data</a>
         </div>
+
     </div>
 
-    <!-- 右侧主页面内容 -->
+    <!-- ==================== -->
+    <!-- 右侧主页面内容        -->
+    <!-- ==================== -->
+
     <div class="main-content">
-        
-        <!-- Home -->
+
+        <!-- Home: 在所有栏目中保持显示 -->
         <div id="home" class="section">
-            <h1 style="color:#500650;">Hello, it is Yuntian LI.</h1>
-            <p>
-               
-            </p>
-            
-            <p>
-                I do political economy.
-            </p>
- 
+
+            <h1 style="color:#500650;">This is Yuntian LI.</h1>
+
+            <p>I do political economy.</p>
+
         </div>
 
         <!-- Research -->
-        <div id="research" class="section">
+        <div id="research" class="section" hidden>
+
             <h2 style="color:#500650;">Research</h2>
+
+            <!-- 在此添加研究内容 -->
+
         </div>
 
+        <!-- Teaching: 暂未开放 -->
+        <!--
+        <div id="teaching" class="section" hidden>
+
+            <h2 style="color:#500650;">Teaching</h2>
+
+        </div>
+        -->
+
         <!-- CV -->
-        <div id="cv" class="section">
+        <div id="cv" class="section" hidden>
+
             <h2 style="color:#500650;">CV</h2>
+
+            <!-- 在此添加个人简历 -->
+
         </div>
 
         <!-- Data -->
-        <div id="data" class="section">
+        <div id="data" class="section" hidden>
+
             <h2 style="color:#500650;">Data</h2>
+
+            <!-- 在此添加数据内容 -->
+
         </div>
-	    
+
+        <!-- ==================== -->
+        <!-- 页脚                  -->
+        <!-- ==================== -->
+
         <p></p>
-        <div align="center">
-            <!--Last updated by <span lang="zh-CN">李韵天</span> on September 2025-->
-			Last updated by Yuntian Li on September 2025
-        </div>
-        <p></p>
-        <div align="center">© All rights reserved.</div>
-		<p></p>
 
         <div align="center">
-			<p></p>
-            <div style="overflow: hidden;">
-                <div id="title" style="width:200px;height:20px;color: #f6f5ff;background-color: #ffffff;" onclick="onTileClick()">IF YOU ALREADY KNOW</div>
-                <div id="content" style="height:0px;transition: height 0.2s;">
-                    <script type="text/javascript">
-                        var content = document.getElementById("content");
-                        function onTileClick() {content.style.height = content.offsetHeight===150?0+'px':150+'px';}
-                    </script> 	
-                    <script>
-                        function check(){
-                            var pass=document.getElementById("pass").value;
-                            if(pass=="10.1" || pass=="10.10" ||pass=="1000"){
-                                alert("Welcome!");
-                                window.document.f.action="https://sites.google.com/view/yuntian-li/home";
-                                window.document.f.submit();
-                            }else{
-                                alert("Sorry"); 
-                            }   
-                        }
-                        
-                        // 添加回车键提交功能
-                        document.addEventListener('DOMContentLoaded', function() {
-                            var passInput = document.getElementById("pass");
-                            if(passInput) {
-                                passInput.addEventListener('keypress', function(event) {
-                                    if(event.key === 'Enter') {
-                                        event.preventDefault();
-                                        check();
-                                    }
-                                });
-                            }
-                        });
-                    </script>
-					<p></p>
-                    <form name="f" action="">
-                        <center>Please Enter a four-digit number to answer the following question: <br></center>
-						<p></p>
-                        <center><span lang="zh-CN" class="fallback-font">舟如凫鹥，点破顷碧</span><br></center>
-                        <br />
-						<p></p>
-                        <center><INPUT TYPE="password" NAME="" id="pass"><br></center>
-                        <center><INPUT TYPE="button" value="Confrim" onclick="check()"><INPUT TYPE="reset" value="Reset"></center>
-                    </form>
-                    <br>
-                </div> 
-            </div>
+            <!-- Last updated by <span lang="zh-CN">李韵天</span> on September 2025 -->
+            Last updated by Yuntian Li on September 2025
         </div>
+
+        <p></p>
+
+        <div align="center">
+            © All rights reserved.
+        </div>
+
+        <p></p>
+
+        <!-- ==================== -->
+        <!-- Easter Egg / 彩蛋     -->
+        <!-- ==================== -->
+
+        <div align="center">
+
+            <p></p>
+
+            <div style="overflow: hidden;">
+
+                <div
+                    id="title"
+                    style="width:200px;height:20px;color:#f6f5ff;background-color:#ffffff;"
+                    onclick="onTileClick()"
+                >
+                    IF YOU ALREADY KNOW
+                </div>
+
+                <div
+                    id="content"
+                    style="height:0px;transition:height 0.2s;"
+                >
+
+                    <p></p>
+
+                    <form name="f" action="">
+
+                        <center>
+                            Please Enter a four-digit number to answer the following question:
+                            <br>
+                        </center>
+
+                        <p></p>
+
+                        <center>
+                            <span lang="zh-CN" class="fallback-font">
+                                舟如凫鹥，点破顷碧
+                            </span>
+                            <br>
+                        </center>
+
+                        <br>
+
+                        <p></p>
+
+                        <center>
+                            <input type="password" name="" id="pass">
+                            <br>
+                        </center>
+
+                        <center>
+                            <input type="button" value="Confirm" onclick="check()">
+                            <input type="reset" value="Reset">
+                        </center>
+
+                    </form>
+
+                    <br>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
+    <!-- ==================== -->
+    <!-- JavaScript            -->
+    <!-- ==================== -->
+
+    <script>
+
+        /* ==================== */
+        /* 栏目切换功能          */
+        /* ==================== */
+
+        function showSection() {
+
+            const sections = ["home", "research", "cv", "data"];
+
+            let current = window.location.hash.slice(1);
+
+            // 默认显示 Home
+            if (!sections.includes(current)) {
+                current = "home";
+            }
+
+            // Home 始终显示
+            // 其他栏目仅在被选中时显示
+            document.querySelectorAll(".section").forEach(section => {
+
+                section.hidden = (
+                    section.id !== "home" &&
+                    section.id !== current
+                );
+
+            });
+
+            // 更新导航栏选中状态
+            document.querySelectorAll(".sidebar-nav a").forEach(link => {
+
+                const isActive = (
+                    link.getAttribute("href") === "#" + current
+                );
+
+                link.classList.toggle("active", isActive);
+
+                if (isActive) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+
+            });
+
+            // 切换栏目后返回页面顶部
+            window.scrollTo(0, 0);
+
+        }
+
+        // 处理导航栏点击，避免浏览器自动跳转到锚点位置
+        document.querySelectorAll(".sidebar-nav a").forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const target = this.getAttribute("href");
+
+                if (window.location.hash !== target) {
+                    window.history.pushState(null, "", target);
+                }
+
+                showSection();
+
+            });
+
+        });
+
+        // 页面加载时初始化
+        document.addEventListener("DOMContentLoaded", showSection);
+
+        // 直接修改 URL 锚点时更新栏目
+        window.addEventListener("hashchange", showSection);
+
+        // 支持浏览器前进与后退
+        window.addEventListener("popstate", showSection);
+
+
+        /* ==================== */
+        /* 彩蛋展开与折叠功能    */
+        /* ==================== */
+
+        function onTileClick() {
+
+            const content = document.getElementById("content");
+
+            content.style.height = content.offsetHeight === 0
+                ? content.scrollHeight + "px"
+                : "0px";
+
+        }
+
+
+        /* ==================== */
+        /* 彩蛋答案验证          */
+        /* ==================== */
+
+        function check() {
+
+            var pass = document.getElementById("pass").value;
+
+            if (pass === "10.1" || pass === "10.10" || pass === "1000") {
+
+                alert("Welcome!");
+
+                window.document.f.action =
+                    "https://sites.google.com/view/yuntian-li/home";
+
+                window.document.f.submit();
+
+            } else {
+
+                alert("Sorry");
+
+            }
+
+        }
+
+
+        /* ==================== */
+        /* 支持回车键提交        */
+        /* ==================== */
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            var passInput = document.getElementById("pass");
+
+            if (passInput) {
+
+                passInput.addEventListener("keydown", function(event) {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        check();
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
