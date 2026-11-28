@@ -2,26 +2,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
 
-    <title>Yuntian LI</title>
+    <title>Perpetual Noria</title>
 
     <style>
 
     /* ======================================== */
-    /* 01. 全局配色系统                          */
+    /* 01. 全局配色与尺寸                        */
     /* ======================================== */
 
     :root {
         --primary-color: #500650;
         --secondary-color: #500650;
         --muted-color: #555555;
+
         --border-color: #32B2AA;
-        --sidebar-color: #F6F5FF;
+        --plaque-color: #CCCCFF;
+        --shadow-color: #E0DCFF;
         --background-color: #F8FCFB;
         --text-color: #000000;
+
+        --hidden-color: #C6C6FA;
+
+        --plaque-width: 30%;
+        --header-height: 110px;
+
+        --navigation-gap: 35px;
+
+        --shadow-x: 5px;
+        --shadow-y: 6px;
+        --shadow-blur: 2px;
+
+        --expand-duration: 0.48s;
+        --expand-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
 
@@ -45,6 +62,17 @@
         font-display: swap;
     }
 
+    body *:lang(zh),
+    body *:lang(zh-CN),
+    body *:lang(zh-TW),
+    .fallback-font {
+        font-family: 'HYChangLiSongKeBenTrad',
+                     'ZYSongKeBen',
+                     "Times New Roman",
+                     Times,
+                     serif;
+    }
+
 
     /* ======================================== */
     /* 03. 页面基础样式                          */
@@ -55,157 +83,480 @@
     }
 
     body {
-        display: flex;
-        flex-direction: column;
+        margin: 0;
+        min-height: 100vh;
+
         font-family: "Times New Roman", Times, serif;
+        font-size: 16px;
+
         color: var(--text-color);
         background-color: var(--background-color);
-        margin: 0;
     }
 
-    body *:lang(zh),
-    body *:lang(zh-CN) {
-        font-family: 'HYChangLiSongKeBenTrad',
-                     'ZYSongKeBen',
-                     "Times New Roman",
-                     Times,
-                     serif;
-    }
-
-    .fallback-font {
-        font-family: 'HYChangLiSongKeBenTrad',
-                     'ZYSongKeBen',
-                     "Times New Roman",
-                     Times,
-                     serif;
+    a {
+        color: var(--primary-color);
+        text-decoration: none;
     }
 
     h1, h2 {
         color: var(--primary-color);
     }
 
-    /* Home 主标题：原字号的 3/5 */
+    button,
+    input {
+        font-family: inherit;
+    }
 
-    #home h1 {
-        font-size: 19.2px;
+    [hidden] {
+        display: none !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 1px dotted var(--primary-color);
+        outline-offset: 4px;
     }
 
 
     /* ======================================== */
-    /* 04. 侧边导航栏 - 桌面端                   */
+    /* 04. 整体页面布局                          */
     /* ======================================== */
 
-    .sidebar {
-        width: 150px;
-        height: 100vh;
-        background-color: var(--sidebar-color);
-        position: fixed;
-        top: 0;
-        left: 0;
-        padding-top: 20px;
+    .site-shell {
+        width: 100%;
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .site-layout {
+        display: grid;
+
+        grid-template-columns:
+            var(--plaque-width)
+            minmax(0, 1fr);
+
+        align-items: start;
+
+        flex: 1;
+        min-height: 400px;
+    }
+
+
+    /* ======================================== */
+    /* 05. 左上角悬浮铭牌                        */
+    /* ======================================== */
+
+    .plaque {
+        position: relative;
+        z-index: 2;
+
+        min-width: 0;
+
+        background-color: var(--plaque-color);
+        color: var(--primary-color);
+
         text-align: center;
-        border-right: 1px solid var(--border-color);
+
+        /* 整个铭牌共用一层连续投影 */
+
+        box-shadow:
+            var(--shadow-x)
+            var(--shadow-y)
+            var(--shadow-blur)
+            var(--shadow-color);
+    }
+
+
+    /* ======================================== */
+    /* 06. 固定标题区域                          */
+    /* ======================================== */
+
+    .brand {
+        height: var(--header-height);
+
+        padding: 12px 10px;
+
         display: flex;
         flex-direction: column;
-        justify-content: flex-start;
+        justify-content: center;
         align-items: center;
-        overflow-y: auto;
+
+        gap: 10px;
     }
 
-    /* 图片大小：最初版本的 36% */
+    .brand-title {
+        margin: 0;
 
-    .sidebar-img {
-        max-width: 43.2px;
-        height: auto;
-        margin-top: 10px;
-        margin-bottom: 25px;
+        font-size: clamp(24px, 2.5vw, 36px);
+        font-weight: normal;
+        line-height: 1.2;
+
+        color: var(--primary-color);
     }
 
-    /* 导航菜单整体布局 */
+    .brand-title a {
+        color: inherit;
+        text-decoration: none;
+    }
 
-    .sidebar-nav {
+    .brand-tagline {
+        margin: 0;
+
+        font-size: clamp(12px, 1.05vw, 16px);
+        line-height: 1.5;
+
+        color: var(--primary-color);
+
+        white-space: nowrap;
+    }
+
+    .brand-tagline em {
+        font-style: italic;
+    }
+
+    .tagline-divider {
+        margin: 0 3px;
+    }
+
+
+    /* ======================================== */
+    /* 07. 通用展开与收起动画                    */
+    /* ======================================== */
+
+    /*
+       使用 CSS Grid 实现自动高度动画。
+
+       关闭：0fr
+       展开：1fr
+
+       无须手动计算内容高度。
+       个人介绍和彩蛋共用这一套动画机制。
+    */
+
+    .expandable {
+        display: grid;
+        grid-template-rows: 0fr;
+
+        opacity: 0;
+
+        transition:
+            grid-template-rows
+            var(--expand-duration)
+            var(--expand-easing),
+
+            opacity
+            0.25s ease;
+    }
+
+    .expandable.is-open {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .expandable-inner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+
+    /* ======================================== */
+    /* 08. Home 状态下的个人介绍                 */
+    /* ======================================== */
+
+    .home-extension {
+        background-color: var(--plaque-color);
+    }
+
+    .personal-intro {
+        padding: 22px 10px 8px;
+
+        text-align: center;
+    }
+
+    .personal-name {
+        margin: 0;
+
+        font-size: clamp(20px, 2vw, 29px);
+        font-weight: bold;
+        line-height: 1.5;
+
+        color: var(--primary-color);
+    }
+
+    /*
+       Millwright 默认接近背景颜色，
+       鼠标悬停时显色。
+    */
+
+    .personal-role {
+        font-size: 0.55em;
+        font-weight: normal;
+
+        color: var(--hidden-color);
+
+        transition: color 0.2s ease;
+    }
+
+    .personal-role:hover {
+        color: var(--primary-color);
+    }
+
+
+    /* ======================================== */
+    /* 09. 右侧横向导航栏                        */
+    /* ======================================== */
+
+    .right-column {
+        min-width: 0;
+    }
+
+    .top-navigation {
+        height: var(--header-height);
+
         display: flex;
-        flex-direction: column;
-        width: 100%;
-        gap: 6px;
+        align-items: center;
+
+        padding: 0 24px 0 20px;
+
+        gap: 24px;
+
+        border-bottom: 1px solid var(--border-color);
     }
 
-    /* 普通导航栏目 */
+    /*
+       Home、Research、Teaching、Spring
+       作为一个整体居中排列。
 
-    .sidebar-nav a {
+       所有栏目采用统一间距。
+    */
+
+    .navigation-primary {
+        display: flex;
+
+        flex: 1;
+        min-width: 0;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: var(--navigation-gap);
+    }
+
+    /*
+       Other Wells on the Hill
+       独立排列在最右侧。
+    */
+
+    .navigation-secondary {
+        display: flex;
+
+        flex-shrink: 0;
+
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .top-navigation a {
+        position: relative;
+
         display: block;
-        width: 100%;
+
+        font-size: 18px;
+        line-height: 1.4;
+
+        padding: 6px 0;
+
+        white-space: nowrap;
+
         color: var(--primary-color);
         text-decoration: none;
-        padding: 8px 0;
-        font-size: 18px;
-        text-align: center;
 
-        border-left: 2px solid transparent;
-        border-right: 2px solid transparent;
+        border-bottom: 2px solid transparent;
 
         transition:
             color 0.15s ease,
             border-color 0.15s ease;
     }
 
-    /* 鼠标悬停：松石绿细线 */
+    /* 鼠标悬停 */
 
-    .sidebar-nav a:hover {
-        color: var(--primary-color);
-        border-left-color: var(--border-color);
+    .top-navigation a:hover {
+        border-bottom-color: var(--border-color);
     }
 
-    /* 当前选中的栏目：松石绿细线 */
+    /* 当前选中的栏目 */
 
-    .sidebar-nav a.active {
-        color: var(--primary-color);
+    .top-navigation a.active {
         font-weight: bold;
-        border-left-color: var(--border-color);
+        border-bottom-color: var(--border-color);
         background-color: transparent;
     }
 
-    /* 键盘导航 */
-
-    .sidebar-nav a:focus-visible {
-        outline: 1px dotted var(--primary-color);
-        outline-offset: -3px;
-    }
-
 
     /* ======================================== */
-    /* 05. 右侧主页面内容                        */
+    /* 10. 右侧主页面内容                        */
     /* ======================================== */
 
     .main-content {
-        margin-left: 220px;
-        margin-right: 99px;
-        padding: 20px;
-        flex: 1;
+        min-height: 280px;
+
+        padding: 30px 50px;
+
         background-color: var(--background-color);
     }
 
     .section {
-        padding: 30px 0;
-        border-bottom: 1px solid var(--border-color);
+        padding: 0;
     }
 
-    /* 隐藏未选中的栏目 */
+    .section h2 {
+        margin: 0 0 20px;
 
-    .section[hidden] {
-        display: none;
+        font-size: 24px;
+        font-weight: normal;
+
+        color: var(--primary-color);
+    }
+
+    .section p,
+    .section li {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #home p {
+        margin-top: 0;
     }
 
 
     /* ======================================== */
-    /* 06. 页脚                                  */
+    /* 11. Easter Egg / 彩蛋                     */
+    /* ======================================== */
+
+    .easter-egg {
+        text-align: center;
+
+        padding: 10px 10px 0;
+    }
+
+    .egg-title {
+        display: block;
+
+        width: 100%;
+
+        padding: 8px 0 16px;
+        margin: 0;
+
+        font-size: 13px;
+        font-weight: normal;
+
+        color: var(--hidden-color);
+        background-color: transparent;
+
+        border: none;
+
+        cursor: pointer;
+        user-select: none;
+
+        transition: color 0.2s ease;
+    }
+
+    .egg-title:hover,
+    .egg-title:focus-visible,
+    .egg-title[aria-expanded="true"] {
+        color: var(--primary-color);
+    }
+
+    .easter-egg-form {
+        padding: 0 5px 20px;
+    }
+
+    .easter-egg-form p {
+        margin: 12px 0;
+
+        font-size: 14px;
+        line-height: 1.6;
+
+        color: var(--primary-color);
+    }
+
+    .egg-question {
+        font-size: 16px !important;
+    }
+
+
+    /* 密码输入框 */
+
+    input[type="password"] {
+        width: 180px;
+        max-width: 100%;
+
+        padding: 6px 10px;
+
+        font-size: 16px;
+
+        color: var(--text-color);
+        background-color: var(--background-color);
+
+        border: 1px solid var(--primary-color);
+        border-radius: 0;
+    }
+
+    input[type="password"]:focus {
+        outline: 1px solid var(--primary-color);
+    }
+
+
+    /* Confirm 和 Reset 按钮 */
+
+    .egg-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 10px;
+    }
+
+    .egg-buttons button {
+        padding: 5px 15px;
+
+        font-size: 14px;
+
+        color: var(--primary-color);
+        background-color: var(--background-color);
+
+        border: 1px solid var(--primary-color);
+        border-radius: 0;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.15s ease;
+    }
+
+    .egg-buttons button:hover {
+        background-color: var(--shadow-color);
+    }
+
+
+    /* ======================================== */
+    /* 12. 页脚                                  */
     /* ======================================== */
 
     .footer {
+        margin: 40px 40px 0;
+
         padding-top: 20px;
-        padding-bottom: 10px;
+        padding-bottom: 20px;
+
+        border-top: 1px solid var(--border-color);
+
         text-align: center;
+
         color: var(--muted-color);
+
         font-size: 14px;
         line-height: 1.6;
     }
@@ -216,357 +567,502 @@
 
 
     /* ======================================== */
-    /* 07. 彩蛋                                  */
+    /* 13. 较小的桌面屏幕和平板电脑              */
     /* ======================================== */
 
-    .easter-egg {
-        text-align: center;
-        overflow: hidden;
-        margin-top: 10px;
-    }
+    @media screen and (max-width: 1100px) {
 
-    #title {
-        width: 200px;
-        height: 20px;
-        margin: 0 auto;
-        color: #EDF5F3;
-        background-color: var(--background-color);
-        cursor: pointer;
-        user-select: none;
-        transition: color 0.2s ease;
-    }
+        :root {
+            --header-height: 100px;
+            --navigation-gap: 24px;
+        }
 
-    #title:hover {
-        color: var(--muted-color);
-    }
+        .top-navigation {
+            padding-left: 16px;
+            padding-right: 16px;
 
-    #content {
-        height: 0;
-        overflow: hidden;
-        transition: height 0.2s ease;
-    }
+            gap: 18px;
+        }
 
-    .easter-egg-form {
-        padding: 10px 0 20px;
-    }
+        .top-navigation a {
+            font-size: 16px;
+        }
 
-    .easter-egg-form p {
-        margin: 12px 0;
-    }
+        .main-content {
+            padding: 25px 35px;
+        }
 
-    /* 密码输入框：深紫色边框 */
+        .brand-tagline {
+            white-space: normal;
+        }
 
-    input[type="password"] {
-        width: 180px;
-        padding: 6px 10px;
-        font-family: "Times New Roman", Times, serif;
-        font-size: 16px;
-        color: var(--text-color);
-        background-color: var(--background-color);
-        border: 1px solid var(--primary-color);
-        border-radius: 0;
-    }
-
-    input[type="password"]:focus {
-        outline: 1px solid var(--primary-color);
-        border-color: var(--primary-color);
-    }
-
-    /* Confirm 和 Reset 按钮：深紫色边框 */
-
-    input[type="button"],
-    input[type="reset"] {
-        font-family: "Times New Roman", Times, serif;
-        font-size: 14px;
-        color: var(--primary-color);
-        background-color: var(--background-color);
-        border: 1px solid var(--primary-color);
-        border-radius: 0;
-        padding: 5px 15px;
-        margin: 5px;
-        cursor: pointer;
-
-        transition:
-            border-color 0.15s ease,
-            background-color 0.15s ease;
-    }
-
-    /* 按钮悬停：浅紫色背景 */
-
-    input[type="button"]:hover,
-    input[type="reset"]:hover {
-        border-color: var(--primary-color);
-        background-color: var(--sidebar-color);
     }
 
 
     /* ======================================== */
-    /* 08. 移动设备响应式设计                    */
+    /* 14. 移动设备                              */
     /* ======================================== */
 
     @media screen and (max-width: 768px) {
 
-        body {
-            flex-direction: column;
+        :root {
+            --plaque-width: 100%;
+            --header-height: 95px;
+
+            --navigation-gap: 22px;
+
+            --shadow-x: 0px;
+            --shadow-y: 5px;
+            --shadow-blur: 2px;
         }
 
-        /* 侧边栏改为顶部导航栏 */
+        .site-layout {
+            grid-template-columns: minmax(0, 1fr);
+            min-height: 350px;
+        }
 
-        .sidebar {
-            position: relative;
+        .plaque {
             width: 100%;
-            height: auto;
-            flex-direction: column;
-            justify-content: center;
-            padding: 20px 0 10px;
-            border-right: none;
-            border-bottom: 1px solid var(--border-color);
-            overflow-y: visible;
         }
 
-        .sidebar-img {
-            max-width: 36px;
-            margin-top: 5px;
-            margin-bottom: 20px;
+        .brand-title {
+            font-size: 28px;
         }
 
-        /* 横向导航菜单 */
-
-        .sidebar-nav {
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
+        .brand-tagline {
+            font-size: 14px;
         }
 
-        .sidebar-nav a {
-            width: auto;
-            padding: 8px 12px;
-            font-size: 16px;
-
-            border-left: none;
-            border-right: none;
-            border-bottom: 2px solid transparent;
+        .personal-intro {
+            padding: 18px 10px 6px;
         }
 
-        /* 移动端使用底部松石绿细线 */
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            border-left: none;
-            border-bottom-color: var(--border-color);
-        }
-
-        .main-content {
-            margin: 0;
-            padding: 20px 15px;
-        }
-
-        .section {
-            padding: 20px 0;
-        }
-
-        h1 {
+        .personal-name {
             font-size: 24px;
         }
 
-        /* Home 主标题：24px × 3/5 */
+        .top-navigation {
+            height: auto;
+            min-height: 65px;
 
-        #home h1 {
-            font-size: 14.4px;
+            padding: 18px 12px 14px;
+
+            flex-wrap: wrap;
+            justify-content: center;
+
+            column-gap: 24px;
+            row-gap: 10px;
         }
 
-        h2 {
+        .navigation-primary {
+            flex: 0 1 auto;
+            flex-wrap: wrap;
+
+            justify-content: center;
+        }
+
+        .navigation-secondary {
+            justify-content: center;
+        }
+
+        .top-navigation a {
+            font-size: 16px;
+        }
+
+        .main-content {
+            min-height: 220px;
+            padding: 25px 20px;
+        }
+
+        .section h2 {
             font-size: 20px;
         }
 
-        p, li {
-            font-size: 16px;
-            line-height: 1.6;
-        }
-
-        .footer p {
+        .footer {
+            margin: 25px 20px 0;
             font-size: 13px;
         }
+
+        .easter-egg-form {
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
     }
 
 
     /* ======================================== */
-    /* 09. 更小的移动设备                        */
+    /* 15. 更小的移动设备                        */
     /* ======================================== */
 
     @media screen and (max-width: 480px) {
 
-        .sidebar {
-            padding: 15px 0 8px;
+        :root {
+            --navigation-gap: 20px;
         }
 
-        .sidebar-img {
-            max-width: 28.8px;
-            margin-bottom: 15px;
+        .brand-title {
+            font-size: 26px;
         }
 
-        .sidebar-nav {
-            gap: 6px;
+        .brand-tagline {
+            font-size: 13px;
         }
 
-        .sidebar-nav a {
-            padding: 6px 10px;
+        .personal-name {
+            font-size: 22px;
+        }
+
+        .top-navigation {
+            row-gap: 4px;
+        }
+
+        .navigation-primary,
+        .navigation-secondary {
+            width: 100%;
+        }
+
+        .top-navigation a {
             font-size: 15px;
         }
 
         .main-content {
-            padding: 15px 10px;
+            padding: 20px 15px;
         }
 
-        h1 {
-            font-size: 22px;
-        }
-
-        /* Home 主标题：22px × 3/5 */
-
-        #home h1 {
-            font-size: 13.2px;
-        }
-
-        h2 {
-            font-size: 18px;
-        }
-
-        p, li {
+        .section p,
+        .section li {
             font-size: 15px;
         }
 
-        #title {
-            width: 180px;
-            font-size: 14px;
+        .section h2 {
+            font-size: 18px;
         }
 
         input[type="password"] {
             width: 150px;
-            padding: 8px;
-            font-size: 16px;
         }
 
-        input[type="button"],
-        input[type="reset"] {
-            padding: 8px 15px;
-            font-size: 14px;
-            margin: 5px;
+    }
+
+
+    /* ======================================== */
+    /* 16. 无障碍：减少动画                       */
+    /* ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            transition: none !important;
+            animation: none !important;
         }
+
     }
 
     </style>
+
 </head>
 
 
 <body>
 
-    <!-- ======================================== -->
-    <!-- 01. 侧边导航栏                            -->
-    <!-- ======================================== -->
+    <div class="site-shell">
 
-    <aside class="sidebar">
+        <div class="site-layout">
 
-        <img
-            src="https://raw.githubusercontent.com/YuntianAyniLI/YuntianAyniLI.github.io/main/yuntian.png"
-            alt="李韵天"
-            class="sidebar-img"
-        >
+            <!-- ======================================== -->
+            <!-- 01. 左上角可伸缩悬浮铭牌                  -->
+            <!-- ======================================== -->
 
-        <nav class="sidebar-nav" aria-label="Main navigation">
+            <aside class="plaque">
 
-            <a href="#home" class="active" aria-current="page">
-                Home
-            </a>
+                <!-- 固定显示的小方块 -->
 
-            <a href="#research">
-                Research
-            </a>
+                <header class="brand">
 
-            <!--
-            <a href="#teaching">
-                Teaching
-            </a>
-            -->
+                    <h1 class="brand-title">
 
-            <a href="#cv">
-                CV
-            </a>
+                        <a href="#home" data-section="home">
+                            Perpetual Noria
+                        </a>
 
-            <a href="#data">
-                Data
-            </a>
+                    </h1>
 
-        </nav>
+                    <p class="brand-tagline">
 
-    </aside>
+                        <em>Take a drink.</em>
+
+                        <span class="tagline-divider">|</span>
+
+                        <span lang="zh-CN">顾我盈亏略已通。</span>
+
+                    </p>
+
+                </header>
 
 
-    <!-- ======================================== -->
-    <!-- 02. 右侧主页面内容                        -->
-    <!-- ======================================== -->
+                <!-- ======================================== -->
+                <!-- Home 时向下展开的部分                    -->
+                <!-- ======================================== -->
 
-    <main class="main-content">
+                <div
+                    id="home-extension"
+                    class="home-extension expandable is-open"
+                    aria-hidden="false"
+                >
 
+                    <div class="expandable-inner">
 
-        <!-- Home: 在所有栏目中保持显示 -->
+                        <div class="personal-intro">
 
-        <section id="home" class="section">
+                            <p class="personal-name">
 
-            <h1>This is Yuntian LI.</h1>
+                                <span class="personal-role">Millwright:</span>
+                                Yuntian Li
 
-            <p>I do political economy.</p>
+                            </p>
 
-        </section>
-
-
-        <!-- Research -->
-
-        <section id="research" class="section" hidden>
-
-            <h2>Research</h2>
-
-            <!-- 在此添加研究内容 -->
-
-        </section>
+                        </div>
 
 
-        <!-- Teaching: 暂未开放 -->
+                        <!-- ======================================== -->
+                        <!-- Easter Egg / 彩蛋                         -->
+                        <!-- ======================================== -->
 
-        <!--
-        <section id="teaching" class="section" hidden>
+                        <div class="easter-egg">
 
-            <h2>Teaching</h2>
+                            <button
+                                type="button"
+                                id="egg-title"
+                                class="egg-title"
+                                aria-expanded="false"
+                                aria-controls="egg-content"
+                            >
+                                IF YOU ALREADY KNOW
+                            </button>
 
-        </section>
-        -->
+                            <div
+                                id="egg-content"
+                                class="expandable"
+                                aria-hidden="true"
+                                inert
+                            >
+
+                                <div class="expandable-inner">
+
+                                    <form
+                                        id="egg-form"
+                                        name="f"
+                                        class="easter-egg-form"
+                                    >
+
+                                        <p>
+                                            Please Enter a four-digit number to answer the following question:
+                                        </p>
+
+                                        <p class="egg-question">
+
+                                            <span
+                                                lang="zh-CN"
+                                                class="fallback-font"
+                                            >
+                                                舟如凫鹥，点破顷碧
+                                            </span>
+
+                                        </p>
+
+                                        <p>
+
+                                            <input
+                                                type="password"
+                                                id="pass"
+                                                aria-label="Answer"
+                                                autocomplete="off"
+                                            >
+
+                                        </p>
+
+                                        <div class="egg-buttons">
+
+                                            <button type="submit">
+                                                Confirm
+                                            </button>
+
+                                            <button type="reset">
+                                                Reset
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
 
 
-        <!-- CV -->
+            <!-- ======================================== -->
+            <!-- 02. 右侧导航栏与内容区                    -->
+            <!-- ======================================== -->
 
-        <section id="cv" class="section" hidden>
-
-            <h2>CV</h2>
-
-            <!-- 在此添加个人简历 -->
-
-        </section>
+            <div class="right-column">
 
 
-        <!-- Data -->
+                <!-- 横向导航栏 -->
 
-        <section id="data" class="section" hidden>
+                <nav
+                    class="top-navigation"
+                    aria-label="Main navigation"
+                >
 
-            <h2>Data</h2>
+                    <div class="navigation-primary">
 
-            <!-- 在此添加数据内容 -->
+                        <a
+                            href="#home"
+                            data-section="home"
+                            class="active"
+                            aria-current="page"
+                        >
+                            Home
+                        </a>
 
-        </section>
+                        <a
+                            href="#research"
+                            data-section="research"
+                        >
+                            Research
+                        </a>
+
+                        <!--
+                        <a
+                            href="#teaching"
+                            data-section="teaching"
+                        >
+                            Teaching
+                        </a>
+                        -->
+
+                        <a
+                            href="#spring"
+                            data-section="spring"
+                        >
+                            Spring
+                        </a>
+
+                    </div>
+
+
+                    <div class="navigation-secondary">
+
+                        <a
+                            href="#wells"
+                            data-section="wells"
+                        >
+                            Other Wells on the Hill
+                        </a>
+
+                    </div>
+
+                </nav>
+
+
+                <!-- ======================================== -->
+                <!-- 03. 主页面内容                            -->
+                <!-- ======================================== -->
+
+                <main class="main-content">
+
+
+                    <!-- Home -->
+
+                    <section
+                        id="home"
+                        class="section"
+                    >
+
+                        <p>I do political economy.</p>
+
+                    </section>
+
+
+                    <!-- Research -->
+
+                    <section
+                        id="research"
+                        class="section"
+                        hidden
+                    >
+
+                        <h2>Research</h2>
+
+                        <!-- 在此添加研究论文及项目 -->
+
+                    </section>
+
+
+                    <!-- Teaching: 暂未开放 -->
+
+                    <!--
+                    <section
+                        id="teaching"
+                        class="section"
+                        hidden
+                    >
+
+                        <h2>Teaching</h2>
+
+                    </section>
+                    -->
+
+
+                    <!-- Spring -->
+
+                    <section
+                        id="spring"
+                        class="section"
+                        hidden
+                    >
+
+                        <h2>Spring</h2>
+
+                        <!-- 在此添加数据及相关资料 -->
+
+                    </section>
+
+
+                    <!-- Other Wells on the Hill -->
+
+                    <section
+                        id="wells"
+                        class="section"
+                        hidden
+                    >
+
+                        <h2>Other Wells on the Hill</h2>
+
+                        <!-- 在此添加其他作品或友情链接 -->
+
+                    </section>
+
+                </main>
+
+            </div>
+
+        </div>
 
 
         <!-- ======================================== -->
-        <!-- 03. 页脚                                  -->
+        <!-- 04. 页脚                                  -->
         <!-- ======================================== -->
 
         <footer class="footer">
@@ -581,69 +1077,7 @@
 
         </footer>
 
-
-        <!-- ======================================== -->
-        <!-- 04. Easter Egg / 彩蛋                     -->
-        <!-- ======================================== -->
-
-        <div class="easter-egg">
-
-            <div
-                id="title"
-                onclick="onTileClick()"
-            >
-                IF YOU ALREADY KNOW
-            </div>
-
-            <div id="content">
-
-                <form
-                    name="f"
-                    action=""
-                    class="easter-egg-form"
-                    onsubmit="event.preventDefault(); check();"
-                >
-
-                    <p>
-                        Please Enter a four-digit number to answer the following question:
-                    </p>
-
-                    <p>
-                        <span lang="zh-CN" class="fallback-font">
-                            舟如凫鹥，点破顷碧
-                        </span>
-                    </p>
-
-                    <p>
-                        <input
-                            type="password"
-                            id="pass"
-                            aria-label="Answer"
-                        >
-                    </p>
-
-                    <div>
-
-                        <input
-                            type="button"
-                            value="Confirm"
-                            onclick="check()"
-                        >
-
-                        <input
-                            type="reset"
-                            value="Reset"
-                        >
-
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-
-    </main>
+    </div>
 
 
     <!-- ======================================== -->
@@ -652,62 +1086,198 @@
 
     <script>
 
+
         /* ======================================== */
-        /* 栏目切换功能                              */
+        /* 01. 获取页面元素                          */
+        /* ======================================== */
+
+        const homeExtension =
+            document.getElementById("home-extension");
+
+        const eggContent =
+            document.getElementById("egg-content");
+
+        const eggTitle =
+            document.getElementById("egg-title");
+
+        const eggForm =
+            document.getElementById("egg-form");
+
+        const passInput =
+            document.getElementById("pass");
+
+        const navigationLinks =
+            document.querySelectorAll(".top-navigation a[data-section]");
+
+        const pageLinks =
+            document.querySelectorAll("a[data-section]");
+
+        const pageSections =
+            document.querySelectorAll(".main-content .section");
+
+
+        /* ======================================== */
+        /* 02. 通用展开与收起功能                    */
+        /* ======================================== */
+
+        function setExpanded(element, isOpen) {
+
+            element.classList.toggle(
+                "is-open",
+                isOpen
+            );
+
+            element.setAttribute(
+                "aria-hidden",
+                String(!isOpen)
+            );
+
+            element.inert = !isOpen;
+
+        }
+
+
+        /* ======================================== */
+        /* 03. 彩蛋展开与收起                        */
+        /* ======================================== */
+
+        function setEggExpanded(isOpen) {
+
+            setExpanded(
+                eggContent,
+                isOpen
+            );
+
+            eggTitle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        }
+
+        function onTileClick() {
+
+            const isOpen =
+                eggContent.classList.contains("is-open");
+
+            setEggExpanded(!isOpen);
+
+        }
+
+        eggTitle.addEventListener(
+            "click",
+            onTileClick
+        );
+
+
+        /* ======================================== */
+        /* 04. 栏目切换功能                          */
         /* ======================================== */
 
         function showSection() {
 
-            const sections = [
-                "home",
-                "research",
-                "cv",
-                "data"
-            ];
+            /*
+               自动识别已存在的栏目。
 
-            let current = window.location.hash.slice(1);
+               将来取消 Teaching 的两处 HTML 注释后，
+               不需要再修改 JavaScript。
+            */
 
-            // 默认显示 Home
+            const sections =
+                Array.from(pageSections).map(
+                    section => section.id
+                );
 
-            if (!sections.includes(current)) {
-                current = "home";
+            let current =
+                window.location.hash.slice(1);
+
+
+            /* 兼容原网页的 Data 链接 */
+
+            if (current === "data") {
+
+                current = "spring";
+
+                window.history.replaceState(
+                    null,
+                    "",
+                    "#spring"
+                );
+
             }
 
-            // Home 始终显示
-            // 其余栏目仅在被选中时显示
 
-            document.querySelectorAll(".section").forEach(section => {
+            /* 默认显示 Home */
 
-                section.hidden = (
-                    section.id !== "home" &&
-                    section.id !== current
-                );
+            if (!sections.includes(current)) {
+
+                current = "home";
+
+            }
+
+
+            /* 更新右侧正文 */
+
+            pageSections.forEach(section => {
+
+                section.hidden =
+                    section.id !== current;
 
             });
 
-            // 更新导航栏选中状态
 
-            document.querySelectorAll(".sidebar-nav a").forEach(link => {
+            /* 更新导航栏选中状态 */
 
-                const isActive = (
-                    link.getAttribute("href") === "#" + current
+            navigationLinks.forEach(link => {
+
+                const isActive =
+                    link.dataset.section === current;
+
+                link.classList.toggle(
+                    "active",
+                    isActive
                 );
-
-                link.classList.toggle("active", isActive);
 
                 if (isActive) {
 
-                    link.setAttribute("aria-current", "page");
+                    link.setAttribute(
+                        "aria-current",
+                        "page"
+                    );
 
                 } else {
 
-                    link.removeAttribute("aria-current");
+                    link.removeAttribute(
+                        "aria-current"
+                    );
 
                 }
 
             });
 
-            // 切换栏目后返回页面顶部
+
+            /* 左侧铭牌展开与收起 */
+
+            const isHome =
+                current === "home";
+
+
+            if (!isHome) {
+
+                /* 离开 Home 时同时关闭彩蛋 */
+
+                setEggExpanded(false);
+
+            }
+
+
+            setExpanded(
+                homeExtension,
+                isHome
+            );
+
+
+            /* 切换栏目后返回页面顶部 */
 
             window.scrollTo(0, 0);
 
@@ -715,43 +1285,57 @@
 
 
         /* ======================================== */
-        /* 导航栏点击事件                            */
+        /* 05. 标题与导航栏点击事件                  */
         /* ======================================== */
 
-        document.querySelectorAll(".sidebar-nav a").forEach(link => {
+        pageLinks.forEach(link => {
 
-            link.addEventListener("click", function(event) {
+            link.addEventListener(
+                "click",
+                function(event) {
 
-                // 保留 Ctrl / Command 点击等浏览器默认功能
+                    /*
+                       保留 Ctrl / Command 点击、
+                       Shift 点击等浏览器默认功能。
+                    */
 
-                if (
-                    event.ctrlKey ||
-                    event.metaKey ||
-                    event.shiftKey ||
-                    event.altKey
-                ) {
-                    return;
+                    if (
+                        event.ctrlKey ||
+                        event.metaKey ||
+                        event.shiftKey ||
+                        event.altKey ||
+                        event.button !== 0
+                    ) {
+
+                        return;
+
+                    }
+
+                    event.preventDefault();
+
+                    const target =
+                        this.getAttribute("href");
+
+                    if (window.location.hash !== target) {
+
+                        window.history.pushState(
+                            null,
+                            "",
+                            target
+                        );
+
+                    }
+
+                    showSection();
+
                 }
-
-                event.preventDefault();
-
-                const target = this.getAttribute("href");
-
-                if (window.location.hash !== target) {
-
-                    window.history.pushState(null, "", target);
-
-                }
-
-                showSection();
-
-            });
+            );
 
         });
 
 
         /* ======================================== */
-        /* 页面初始化及浏览器历史记录                */
+        /* 06. 页面初始化与浏览器历史记录            */
         /* ======================================== */
 
         document.addEventListener(
@@ -771,52 +1355,13 @@
 
 
         /* ======================================== */
-        /* 彩蛋展开与折叠                            */
-        /* ======================================== */
-
-        function onTileClick() {
-
-            const content = document.getElementById("content");
-
-            const isOpen = content.dataset.open === "true";
-
-            if (isOpen) {
-
-                content.style.height = "0px";
-                content.dataset.open = "false";
-
-            } else {
-
-                content.style.height = content.scrollHeight + "px";
-                content.dataset.open = "true";
-
-            }
-
-        }
-
-        // 屏幕尺寸变化时，自动调整已展开彩蛋的高度
-
-        window.addEventListener("resize", function() {
-
-            const content = document.getElementById("content");
-
-            if (content.dataset.open === "true") {
-
-                content.style.height =
-                    content.querySelector("form").offsetHeight + "px";
-
-            }
-
-        });
-
-
-        /* ======================================== */
-        /* 彩蛋答案验证                              */
+        /* 07. 彩蛋答案验证                          */
         /* ======================================== */
 
         function check() {
 
-            const pass = document.getElementById("pass").value;
+            const pass =
+                passInput.value;
 
             if (
                 pass === "10.1" ||
@@ -838,31 +1383,19 @@
         }
 
 
-        /* ======================================== */
-        /* 支持回车键提交                            */
-        /* ======================================== */
+        /* Confirm 按钮与 Enter 回车统一处理 */
 
-        document.addEventListener("DOMContentLoaded", function() {
+        eggForm.addEventListener(
+            "submit",
+            function(event) {
 
-            const passInput = document.getElementById("pass");
+                event.preventDefault();
 
-            if (passInput) {
-
-                passInput.addEventListener("keydown", function(event) {
-
-                    if (event.key === "Enter") {
-
-                        event.preventDefault();
-
-                        check();
-
-                    }
-
-                });
+                check();
 
             }
+        );
 
-        });
 
     </script>
 
