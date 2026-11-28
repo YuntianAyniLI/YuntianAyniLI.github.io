@@ -149,7 +149,7 @@
             border-color 0.15s ease;
     }
 
-    /* 鼠标悬停：松石绿细线，不使用背景色块 */
+    /* 鼠标悬停：松石绿细线 */
 
     .sidebar-nav a:hover {
         color: var(--primary-color);
@@ -254,7 +254,7 @@
         margin: 12px 0;
     }
 
-    /* 密码输入框 */
+    /* 密码输入框：深紫色边框 */
 
     input[type="password"] {
         width: 180px;
@@ -263,7 +263,7 @@
         font-size: 16px;
         color: var(--text-color);
         background-color: var(--background-color);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--primary-color);
         border-radius: 0;
     }
 
@@ -272,7 +272,7 @@
         border-color: var(--primary-color);
     }
 
-    /* Confirm 和 Reset 按钮 */
+    /* Confirm 和 Reset 按钮：深紫色边框 */
 
     input[type="button"],
     input[type="reset"] {
@@ -280,17 +280,23 @@
         font-size: 14px;
         color: var(--primary-color);
         background-color: var(--background-color);
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--primary-color);
         border-radius: 0;
         padding: 5px 15px;
         margin: 5px;
         cursor: pointer;
-        transition: border-color 0.15s ease;
+
+        transition:
+            border-color 0.15s ease,
+            background-color 0.15s ease;
     }
+
+    /* 按钮悬停：浅紫色背景 */
 
     input[type="button"]:hover,
     input[type="reset"]:hover {
         border-color: var(--primary-color);
+        background-color: var(--sidebar-color);
     }
 
 
