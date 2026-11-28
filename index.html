@@ -5,10 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
+
     <title>Yuntian LI</title>
 
     <style>
-    /* 加载自定义中文字体 */
+
+    /* ======================================== */
+    /* 01. 全局配色系统                          */
+    /* ======================================== */
+
+    :root {
+        --primary-color: #500650;
+        --secondary-color: #786778;
+        --muted-color: #948994;
+        --border-color: #e5dbe5;
+        --sidebar-color: #f7f3f7;
+        --background-color: #ffffff;
+        --text-color: #302a30;
+    }
+
+
+    /* ======================================== */
+    /* 02. 自定义中文字体                        */
+    /* ======================================== */
+
     @font-face {
         font-family: 'HYChangLiSongKeBenTrad';
         src: url('fonts/HYChangLiSongKeBenTrad.ttf') format('truetype');
@@ -25,78 +45,130 @@
         font-display: swap;
     }
 
-    /* 页面基础样式 */
+
+    /* ======================================== */
+    /* 03. 页面基础样式                          */
+    /* ======================================== */
+
+    * {
+        box-sizing: border-box;
+    }
+
     body {
         display: flex;
         flex-direction: column;
         font-family: "Times New Roman", Times, serif;
+        color: var(--text-color);
+        background-color: var(--background-color);
         margin: 0;
     }
 
-    /* 中文字体样式 */
     body *:lang(zh),
     body *:lang(zh-CN) {
-        font-family: 'HYChangLiSongKeBenTrad', 'ZYSongKeBen', "Times New Roman", Times, serif;
+        font-family: 'HYChangLiSongKeBenTrad',
+                     'ZYSongKeBen',
+                     "Times New Roman",
+                     Times,
+                     serif;
     }
 
-    /* 中文备用字体 */
     .fallback-font {
-        font-family: 'HYChangLiSongKeBenTrad', 'ZYSongKeBen', "Times New Roman", Times, serif;
+        font-family: 'HYChangLiSongKeBenTrad',
+                     'ZYSongKeBen',
+                     "Times New Roman",
+                     Times,
+                     serif;
     }
 
-    /* ==================== */
-    /* 侧边导航栏 - 桌面版   */
-    /* ==================== */
+    h1, h2 {
+        color: var(--primary-color);
+    }
+
+
+    /* ======================================== */
+    /* 04. 侧边导航栏 - 桌面端                   */
+    /* ======================================== */
 
     .sidebar {
         width: 150px;
-        height: auto;
-        min-height: 100vh;
-        background-color: #f6f5ff;
+        height: 100vh;
+        background-color: var(--sidebar-color);
         position: fixed;
+        top: 0;
+        left: 0;
         padding-top: 20px;
         text-align: center;
-        border-right: 2px solid #ccccff;
+        border-right: 1px solid var(--border-color);
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
         align-items: center;
+        overflow-y: auto;
     }
 
+    /* 图片大小：最初版本的36% */
+
     .sidebar-img {
-        max-width: 72px;
+        max-width: 43.2px;
         height: auto;
-        margin-bottom: 30px;
         margin-top: 10px;
+        margin-bottom: 25px;
     }
+
+    /* 导航菜单整体布局 */
 
     .sidebar-nav {
         display: flex;
         flex-direction: column;
         width: 100%;
+        gap: 6px;
     }
 
-    .sidebar a {
+    /* 普通导航栏目 */
+
+    .sidebar-nav a {
         display: block;
-        color: #500650;
+        width: 100%;
+        color: var(--secondary-color);
         text-decoration: none;
-        padding: 10px;
+        padding: 8px 0;
         font-size: 18px;
+        text-align: center;
+
+        border-left: 2px solid transparent;
+        border-right: 2px solid transparent;
+
+        transition:
+            color 0.15s ease,
+            border-color 0.15s ease;
     }
 
-    /* 鼠标悬停效果 */
-    .sidebar a:hover {
-        background-color: #d9d4ee;
+    /* 鼠标悬停：仅改变文字颜色 */
+
+    .sidebar-nav a:hover {
+        color: var(--primary-color);
     }
 
-    /* 当前选中的导航栏目 */
+    /* 当前选中的栏目：左侧细线 */
+
     .sidebar-nav a.active {
-        background-color: #d9d4ee;
+        color: var(--primary-color);
+        font-weight: bold;
+        border-left-color: var(--primary-color);
+        background-color: transparent;
     }
 
-    /* ==================== */
-    /* 右侧主页面内容        */
-    /* ==================== */
+    /* 键盘导航 */
+
+    .sidebar-nav a:focus-visible {
+        outline: 1px dotted var(--primary-color);
+        outline-offset: -3px;
+    }
+
+
+    /* ======================================== */
+    /* 05. 右侧主页面内容                        */
+    /* ======================================== */
 
     .main-content {
         margin-left: 220px;
@@ -107,56 +179,167 @@
 
     .section {
         padding: 30px 0;
-        border-bottom: 2px solid #ccccff;
+        border-bottom: 1px solid var(--border-color);
     }
 
     /* 隐藏未选中的栏目 */
+
     .section[hidden] {
         display: none;
     }
 
-    /* 按钮样式 */
+
+    /* ======================================== */
+    /* 06. 页脚                                  */
+    /* ======================================== */
+
+    .footer {
+        padding-top: 20px;
+        padding-bottom: 10px;
+        text-align: center;
+        color: var(--secondary-color);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .footer p {
+        margin: 8px 0;
+    }
+
+
+    /* ======================================== */
+    /* 07. 彩蛋                                  */
+    /* ======================================== */
+
+    .easter-egg {
+        text-align: center;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    #title {
+        width: 200px;
+        height: 20px;
+        margin: 0 auto;
+        color: var(--sidebar-color);
+        background-color: var(--background-color);
+        cursor: pointer;
+        user-select: none;
+        transition: color 0.2s ease;
+    }
+
+    #title:hover {
+        color: var(--muted-color);
+    }
+
+    #content {
+        height: 0;
+        overflow: hidden;
+        transition: height 0.2s ease;
+    }
+
+    .easter-egg-form {
+        padding: 10px 0 20px;
+    }
+
+    .easter-egg-form p {
+        margin: 12px 0;
+    }
+
+    /* 密码输入框 */
+
+    input[type="password"] {
+        width: 180px;
+        padding: 6px 10px;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 16px;
+        color: var(--text-color);
+        background-color: var(--background-color);
+        border: 1px solid var(--border-color);
+        border-radius: 0;
+    }
+
+    input[type="password"]:focus {
+        outline: none;
+        border-color: var(--primary-color);
+    }
+
+    /* Confirm 和 Reset 按钮 */
+
     input[type="button"],
     input[type="reset"] {
         font-family: "Times New Roman", Times, serif;
+        font-size: 14px;
+        color: var(--primary-color);
+        background-color: var(--background-color);
+        border: 1px solid var(--border-color);
+        border-radius: 0;
+        padding: 5px 15px;
+        margin: 5px;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
     }
 
-    /* ==================== */
-    /* 移动设备响应式设计    */
-    /* ==================== */
+    input[type="button"]:hover,
+    input[type="reset"]:hover {
+        border-color: var(--primary-color);
+    }
+
+
+    /* ======================================== */
+    /* 08. 移动设备响应式设计                    */
+    /* ======================================== */
 
     @media screen and (max-width: 768px) {
+
         body {
             flex-direction: column;
         }
+
+        /* 侧边栏改为顶部导航栏 */
 
         .sidebar {
             position: relative;
             width: 100%;
             height: auto;
-            min-height: auto;
             flex-direction: column;
             justify-content: center;
-            padding: 20px 0;
+            padding: 20px 0 10px;
             border-right: none;
-            border-bottom: 2px solid #d9d4ee;
+            border-bottom: 1px solid var(--border-color);
+            overflow-y: visible;
         }
 
         .sidebar-img {
-            max-width: 60px;
+            max-width: 36px;
+            margin-top: 5px;
             margin-bottom: 20px;
         }
+
+        /* 横向导航菜单 */
 
         .sidebar-nav {
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 5px;
+            gap: 12px;
         }
 
-        .sidebar a {
-            padding: 8px 20px;
+        .sidebar-nav a {
+            width: auto;
+            padding: 8px 12px;
             font-size: 16px;
+
+            border-left: none;
+            border-right: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        /* 移动端使用底部细线 */
+
+        .sidebar-nav a.active {
+            border-left: none;
+            border-bottom-color: var(--primary-color);
         }
 
         .main-content {
@@ -180,25 +363,34 @@
             font-size: 16px;
             line-height: 1.6;
         }
+
+        .footer p {
+            font-size: 13px;
+        }
     }
 
-    /* 更小的移动设备 */
+
+    /* ======================================== */
+    /* 09. 更小的移动设备                        */
+    /* ======================================== */
+
     @media screen and (max-width: 480px) {
+
         .sidebar {
-            padding: 15px 0;
+            padding: 15px 0 8px;
         }
 
         .sidebar-img {
-            max-width: 48px;
+            max-width: 28.8px;
             margin-bottom: 15px;
         }
 
         .sidebar-nav {
-            gap: 3px;
+            gap: 6px;
         }
 
-        .sidebar a {
-            padding: 6px 15px;
+        .sidebar-nav a {
+            padding: 6px 10px;
             font-size: 15px;
         }
 
@@ -219,7 +411,7 @@
         }
 
         #title {
-            width: 180px !important;
+            width: 180px;
             font-size: 14px;
         }
 
@@ -236,16 +428,18 @@
             margin: 5px;
         }
     }
+
     </style>
 </head>
 
+
 <body>
 
-    <!-- ==================== -->
-    <!-- 侧边导航栏            -->
-    <!-- ==================== -->
+    <!-- ======================================== -->
+    <!-- 01. 侧边导航栏                            -->
+    <!-- ======================================== -->
 
-    <div class="sidebar">
+    <aside class="sidebar">
 
         <img
             src="https://raw.githubusercontent.com/YuntianAyniLI/YuntianAyniLI.github.io/main/yuntian.png"
@@ -253,176 +447,208 @@
             class="sidebar-img"
         >
 
-        <div class="sidebar-nav">
-            <a href="#home" class="active" aria-current="page">Home</a>
-            <a href="#research">Research</a>
-            <!-- <a href="#teaching">Teaching</a> -->
-            <a href="#cv">CV</a>
-            <a href="#data">Data</a>
-        </div>
+        <nav class="sidebar-nav" aria-label="Main navigation">
 
-    </div>
+            <a href="#home" class="active" aria-current="page">
+                Home
+            </a>
 
-    <!-- ==================== -->
-    <!-- 右侧主页面内容        -->
-    <!-- ==================== -->
+            <a href="#research">
+                Research
+            </a>
 
-    <div class="main-content">
+            <!--
+            <a href="#teaching">
+                Teaching
+            </a>
+            -->
+
+            <a href="#cv">
+                CV
+            </a>
+
+            <a href="#data">
+                Data
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ======================================== -->
+    <!-- 02. 右侧主页面内容                        -->
+    <!-- ======================================== -->
+
+    <main class="main-content">
+
 
         <!-- Home: 在所有栏目中保持显示 -->
-        <div id="home" class="section">
 
-            <h1 style="color:#500650;">This is Yuntian LI.</h1>
+        <section id="home" class="section">
+
+            <h1>This is Yuntian LI.</h1>
 
             <p>I do political economy.</p>
 
-        </div>
+        </section>
+
 
         <!-- Research -->
-        <div id="research" class="section" hidden>
 
-            <h2 style="color:#500650;">Research</h2>
+        <section id="research" class="section" hidden>
+
+            <h2>Research</h2>
 
             <!-- 在此添加研究内容 -->
 
-        </div>
+        </section>
+
 
         <!-- Teaching: 暂未开放 -->
+
         <!--
-        <div id="teaching" class="section" hidden>
+        <section id="teaching" class="section" hidden>
 
-            <h2 style="color:#500650;">Teaching</h2>
+            <h2>Teaching</h2>
 
-        </div>
+        </section>
         -->
 
-        <!-- CV -->
-        <div id="cv" class="section" hidden>
 
-            <h2 style="color:#500650;">CV</h2>
+        <!-- CV -->
+
+        <section id="cv" class="section" hidden>
+
+            <h2>CV</h2>
 
             <!-- 在此添加个人简历 -->
 
-        </div>
+        </section>
+
 
         <!-- Data -->
-        <div id="data" class="section" hidden>
 
-            <h2 style="color:#500650;">Data</h2>
+        <section id="data" class="section" hidden>
+
+            <h2>Data</h2>
 
             <!-- 在此添加数据内容 -->
 
-        </div>
+        </section>
 
-        <!-- ==================== -->
-        <!-- 页脚                  -->
-        <!-- ==================== -->
 
-        <p></p>
+        <!-- ======================================== -->
+        <!-- 03. 页脚                                  -->
+        <!-- ======================================== -->
 
-        <div align="center">
-            <!-- Last updated by <span lang="zh-CN">李韵天</span> on September 2025 -->
-            Last updated by Yuntian Li on September 2025
-        </div>
+        <footer class="footer">
 
-        <p></p>
+            <p>
+                Last updated by Yuntian Li on September 2025
+            </p>
 
-        <div align="center">
-            © All rights reserved.
-        </div>
+            <p>
+                © All rights reserved.
+            </p>
 
-        <p></p>
+        </footer>
 
-        <!-- ==================== -->
-        <!-- Easter Egg / 彩蛋     -->
-        <!-- ==================== -->
 
-        <div align="center">
+        <!-- ======================================== -->
+        <!-- 04. Easter Egg / 彩蛋                     -->
+        <!-- ======================================== -->
 
-            <p></p>
+        <div class="easter-egg">
 
-            <div style="overflow: hidden;">
+            <div
+                id="title"
+                onclick="onTileClick()"
+            >
+                IF YOU ALREADY KNOW
+            </div>
 
-                <div
-                    id="title"
-                    style="width:200px;height:20px;color:#f6f5ff;background-color:#ffffff;"
-                    onclick="onTileClick()"
-                >
-                    IF YOU ALREADY KNOW
-                </div>
+            <div id="content">
 
-                <div
-                    id="content"
-                    style="height:0px;transition:height 0.2s;"
+                <form
+                    name="f"
+                    action=""
+                    class="easter-egg-form"
+                    onsubmit="event.preventDefault(); check();"
                 >
 
-                    <p></p>
+                    <p>
+                        Please Enter a four-digit number to answer the following question:
+                    </p>
 
-                    <form name="f" action="">
+                    <p>
+                        <span lang="zh-CN" class="fallback-font">
+                            舟如凫鹥，点破顷碧
+                        </span>
+                    </p>
 
-                        <center>
-                            Please Enter a four-digit number to answer the following question:
-                            <br>
-                        </center>
+                    <p>
+                        <input
+                            type="password"
+                            id="pass"
+                            aria-label="Answer"
+                        >
+                    </p>
 
-                        <p></p>
+                    <div>
 
-                        <center>
-                            <span lang="zh-CN" class="fallback-font">
-                                舟如凫鹥，点破顷碧
-                            </span>
-                            <br>
-                        </center>
+                        <input
+                            type="button"
+                            value="Confirm"
+                            onclick="check()"
+                        >
 
-                        <br>
+                        <input
+                            type="reset"
+                            value="Reset"
+                        >
 
-                        <p></p>
+                    </div>
 
-                        <center>
-                            <input type="password" name="" id="pass">
-                            <br>
-                        </center>
-
-                        <center>
-                            <input type="button" value="Confirm" onclick="check()">
-                            <input type="reset" value="Reset">
-                        </center>
-
-                    </form>
-
-                    <br>
-
-                </div>
+                </form>
 
             </div>
 
         </div>
 
-    </div>
+    </main>
 
-    <!-- ==================== -->
-    <!-- JavaScript            -->
-    <!-- ==================== -->
+
+    <!-- ======================================== -->
+    <!-- 05. JavaScript                            -->
+    <!-- ======================================== -->
 
     <script>
 
-        /* ==================== */
-        /* 栏目切换功能          */
-        /* ==================== */
+        /* ======================================== */
+        /* 栏目切换功能                              */
+        /* ======================================== */
 
         function showSection() {
 
-            const sections = ["home", "research", "cv", "data"];
+            const sections = [
+                "home",
+                "research",
+                "cv",
+                "data"
+            ];
 
             let current = window.location.hash.slice(1);
 
             // 默认显示 Home
+
             if (!sections.includes(current)) {
                 current = "home";
             }
 
             // Home 始终显示
-            // 其他栏目仅在被选中时显示
+            // 其余栏目仅在被选中时显示
+
             document.querySelectorAll(".section").forEach(section => {
 
                 section.hidden = (
@@ -433,6 +659,7 @@
             });
 
             // 更新导航栏选中状态
+
             document.querySelectorAll(".sidebar-nav a").forEach(link => {
 
                 const isActive = (
@@ -442,29 +669,51 @@
                 link.classList.toggle("active", isActive);
 
                 if (isActive) {
+
                     link.setAttribute("aria-current", "page");
+
                 } else {
+
                     link.removeAttribute("aria-current");
+
                 }
 
             });
 
             // 切换栏目后返回页面顶部
+
             window.scrollTo(0, 0);
 
         }
 
-        // 处理导航栏点击，避免浏览器自动跳转到锚点位置
+
+        /* ======================================== */
+        /* 导航栏点击事件                            */
+        /* ======================================== */
+
         document.querySelectorAll(".sidebar-nav a").forEach(link => {
 
             link.addEventListener("click", function(event) {
+
+                // 保留 Ctrl / Command 点击等浏览器默认功能
+
+                if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
 
                 event.preventDefault();
 
                 const target = this.getAttribute("href");
 
                 if (window.location.hash !== target) {
+
                     window.history.pushState(null, "", target);
+
                 }
 
                 showSection();
@@ -473,47 +722,85 @@
 
         });
 
-        // 页面加载时初始化
-        document.addEventListener("DOMContentLoaded", showSection);
 
-        // 直接修改 URL 锚点时更新栏目
-        window.addEventListener("hashchange", showSection);
+        /* ======================================== */
+        /* 页面初始化及浏览器历史记录                */
+        /* ======================================== */
 
-        // 支持浏览器前进与后退
-        window.addEventListener("popstate", showSection);
+        document.addEventListener(
+            "DOMContentLoaded",
+            showSection
+        );
+
+        window.addEventListener(
+            "hashchange",
+            showSection
+        );
+
+        window.addEventListener(
+            "popstate",
+            showSection
+        );
 
 
-        /* ==================== */
-        /* 彩蛋展开与折叠功能    */
-        /* ==================== */
+        /* ======================================== */
+        /* 彩蛋展开与折叠                            */
+        /* ======================================== */
 
         function onTileClick() {
 
             const content = document.getElementById("content");
 
-            content.style.height = content.offsetHeight === 0
-                ? content.scrollHeight + "px"
-                : "0px";
+            const isOpen = content.dataset.open === "true";
+
+            if (isOpen) {
+
+                content.style.height = "0px";
+                content.dataset.open = "false";
+
+            } else {
+
+                content.style.height = content.scrollHeight + "px";
+                content.dataset.open = "true";
+
+            }
 
         }
 
+        // 屏幕尺寸变化时，自动调整已展开彩蛋的高度
 
-        /* ==================== */
-        /* 彩蛋答案验证          */
-        /* ==================== */
+        window.addEventListener("resize", function() {
+
+            const content = document.getElementById("content");
+
+            if (content.dataset.open === "true") {
+
+                content.style.height =
+                    content.querySelector("form").offsetHeight + "px";
+
+            }
+
+        });
+
+
+        /* ======================================== */
+        /* 彩蛋答案验证                              */
+        /* ======================================== */
 
         function check() {
 
-            var pass = document.getElementById("pass").value;
+            const pass = document.getElementById("pass").value;
 
-            if (pass === "10.1" || pass === "10.10" || pass === "1000") {
+            if (
+                pass === "10.1" ||
+                pass === "10.10" ||
+                pass === "1000"
+            ) {
 
                 alert("Welcome!");
 
-                window.document.f.action =
+                window.location.href =
                     "https://sites.google.com/view/yuntian-li/home";
-
-                window.document.f.submit();
 
             } else {
 
@@ -524,13 +811,13 @@
         }
 
 
-        /* ==================== */
-        /* 支持回车键提交        */
-        /* ==================== */
+        /* ======================================== */
+        /* 支持回车键提交                            */
+        /* ======================================== */
 
         document.addEventListener("DOMContentLoaded", function() {
 
-            var passInput = document.getElementById("pass");
+            const passInput = document.getElementById("pass");
 
             if (passInput) {
 
