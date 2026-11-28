@@ -191,6 +191,8 @@
         gap: 10px;
     }
 
+    /* 网站标题：默认隐藏，悬停显色 */
+
     .brand-title {
         margin: 0;
 
@@ -198,13 +200,23 @@
         font-weight: bold;
         line-height: 1.2;
 
-        color: var(--primary-color);
+        color: var(--hidden-color);
+
+        transition: color 0.2s ease;
     }
 
     .brand-title a {
         color: inherit;
         text-decoration: none;
     }
+
+    .brand-title:hover,
+    .brand-title:focus-within {
+        color: var(--primary-color);
+    }
+
+
+    /* Slogan：整行默认隐藏，悬停显色 */
 
     .brand-tagline {
         margin: 0;
@@ -213,9 +225,15 @@
         font-weight: normal;
         line-height: 1.5;
 
-        color: var(--primary-color);
+        color: var(--hidden-color);
 
         white-space: nowrap;
+
+        transition: color 0.2s ease;
+    }
+
+    .brand-tagline:hover {
+        color: var(--primary-color);
     }
 
     .brand-tagline em {
@@ -280,6 +298,8 @@
 
         text-align: center;
     }
+
+    /* 姓名始终正常显示 */
 
     .personal-name {
         margin: 0;
@@ -355,8 +375,7 @@
     }
 
     /*
-       Wells on the Hill
-       独立排列在最右侧。
+       Wells 独立排列在最右侧。
     */
 
     .navigation-secondary {
@@ -741,7 +760,30 @@
 
 
     /* ======================================== */
-    /* 16. 无障碍：减少动画                       */
+    /* 16. 触屏设备的隐藏文字交互                */
+    /* ======================================== */
+
+    /*
+       触屏设备没有正常的鼠标悬停操作，
+       因此允许通过点击文字显色。
+
+       不改变文字字号、粗细或布局。
+    */
+
+    @media (hover: none) {
+
+        .brand-title:active,
+        .brand-tagline:active,
+        .personal-role:active,
+        .egg-title:active {
+            color: var(--primary-color);
+        }
+
+    }
+
+
+    /* ======================================== */
+    /* 17. 无障碍：减少动画                       */
     /* ======================================== */
 
     @media (prefers-reduced-motion: reduce) {
@@ -790,7 +832,7 @@
 
                         <span class="tagline-divider">|</span>
 
-                        <span lang="zh-CN" class="fallback-font">顾我盈亏略已通</span>
+                        <span lang="zh-CN" class="fallback-font">顾我盈亏略已通。</span>
 
                     </p>
 
@@ -962,7 +1004,7 @@
                             href="#wells"
                             data-section="wells"
                         >
-                            Other Wells on the Hill
+                            Wells
                         </a>
 
                     </div>
@@ -1028,7 +1070,7 @@
                     </section>
 
 
-                    <!-- Other Wells on the Hill -->
+                    <!-- Wells -->
 
                     <section
                         id="wells"
