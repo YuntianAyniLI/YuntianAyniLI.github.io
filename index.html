@@ -136,6 +136,8 @@
     }
 
     .site-layout {
+        position: relative;
+
         display: grid;
 
         grid-template-columns:
@@ -347,10 +349,9 @@
 
         display: flex;
         align-items: center;
+        justify-content: flex-end;
 
         padding: 0 24px 0 20px;
-
-        gap: 24px;
 
         border-bottom: 1px solid var(--border-color);
     }
@@ -359,23 +360,36 @@
        Home、Research、Teaching、Spring
        作为一个整体居中排列。
 
-       所有栏目采用统一间距。
+       居中基准是整个 .site-layout，
+       包括左侧浅紫色铭牌。
+
+       left: 50% 定位至整个页面中心；
+       translateX(-50%) 将导航组自身居中。
     */
 
     .navigation-primary {
-        display: flex;
+        position: absolute;
 
-        flex: 1;
-        min-width: 0;
+        top: 0;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        height: var(--header-height);
+
+        display: flex;
 
         align-items: center;
         justify-content: center;
 
         gap: var(--navigation-gap);
+
+        white-space: nowrap;
     }
 
     /*
-       Wells 独立排列在最右侧。
+       Wells 独立排列在最右侧，
+       不参与主要导航组的居中计算。
     */
 
     .navigation-secondary {
@@ -385,6 +399,8 @@
 
         align-items: center;
         justify-content: flex-end;
+
+        margin-left: auto;
     }
 
     .top-navigation a {
@@ -609,8 +625,6 @@
         .top-navigation {
             padding-left: 16px;
             padding-right: 16px;
-
-            gap: 18px;
         }
 
         .top-navigation a {
@@ -662,28 +676,66 @@
             padding: 18px 10px 6px;
         }
 
+
+        /*
+           移动端导航栏：
+
+           不再使用桌面端绝对定位。
+           采用 Flex 布局，使所有导航尽可能
+           保持在同一行。
+
+           主导航居中，Wells 保持靠右。
+        */
+
         .top-navigation {
+            position: relative;
+
             height: auto;
             min-height: 65px;
 
             padding: 18px 12px 14px;
 
-            flex-wrap: wrap;
-            justify-content: center;
+            display: flex;
 
-            column-gap: 24px;
-            row-gap: 10px;
+            flex-wrap: wrap;
+
+            align-items: center;
+            justify-content: space-between;
+
+            column-gap: 16px;
+            row-gap: 6px;
         }
 
         .navigation-primary {
-            flex: 0 1 auto;
+            position: static;
+
+            top: auto;
+            left: auto;
+
+            transform: none;
+
+            height: auto;
+
+            flex: 1 1 auto;
+
+            min-width: 0;
+
             flex-wrap: wrap;
 
+            align-items: center;
             justify-content: center;
+
+            gap: var(--navigation-gap);
         }
 
         .navigation-secondary {
-            justify-content: center;
+            flex: 0 0 auto;
+
+            width: auto;
+
+            margin-left: auto;
+
+            justify-content: flex-end;
         }
 
         .top-navigation a {
@@ -719,7 +771,13 @@
     @media screen and (max-width: 480px) {
 
         :root {
-            --navigation-gap: 20px;
+
+            /*
+               根据屏幕宽度动态缩小导航间距，
+               优先保持单行排列。
+            */
+
+            --navigation-gap: clamp(8px, 4vw, 20px);
 
             --brand-font-size: 26px;
             --name-font-size: 22px;
@@ -727,12 +785,29 @@
         }
 
         .top-navigation {
+            padding-left: 10px;
+            padding-right: 10px;
+
+            column-gap: 12px;
             row-gap: 4px;
         }
 
-        .navigation-primary,
+        .navigation-primary {
+            flex: 1 1 auto;
+
+            width: auto;
+
+            justify-content: center;
+        }
+
         .navigation-secondary {
-            width: 100%;
+            flex: 0 0 auto;
+
+            width: auto;
+
+            margin-left: auto;
+
+            justify-content: flex-end;
         }
 
         .top-navigation a {
@@ -760,7 +835,31 @@
 
 
     /* ======================================== */
-    /* 16. 触屏设备的隐藏文字交互                */
+    /* 16. 极窄屏幕                              */
+    /* ======================================== */
+
+    @media screen and (max-width: 320px) {
+
+        :root {
+            --navigation-gap: 8px;
+        }
+
+        .top-navigation {
+            padding-left: 8px;
+            padding-right: 8px;
+
+            column-gap: 8px;
+        }
+
+        .navigation-primary {
+            gap: var(--navigation-gap);
+        }
+
+    }
+
+
+    /* ======================================== */
+    /* 17. 触屏设备的隐藏文字交互                */
     /* ======================================== */
 
     /*
@@ -783,7 +882,7 @@
 
 
     /* ======================================== */
-    /* 17. 无障碍：减少动画                       */
+    /* 18. 无障碍：减少动画                       */
     /* ======================================== */
 
     @media (prefers-reduced-motion: reduce) {
@@ -895,7 +994,7 @@
                                     >
 
                                         <p>
-                                            Please enter a four-digit number:
+                                            Please Enter a four-digit number to answer the following question:
                                         </p>
 
                                         <p class="egg-question">
