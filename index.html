@@ -7,17 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
 
-    <title>Perpetual Noria</title>
+    <title>Yuntian Li</title>
 
     <style>
 
     /* ======================================== */
-    /* 01. 全局配色与尺寸                        */
+    /* 01. 全局配色、字号与动画参数              */
     /* ======================================== */
 
     :root {
         --primary-color: #500650;
-        --secondary-color: #500650;
         --muted-color: #555555;
 
         --border-color: #32B2AA;
@@ -25,25 +24,42 @@
         --shadow-color: #E0DCFF;
         --background-color: #F8FCFB;
         --text-color: #000000;
-
         --hidden-color: #C6C6FA;
+
+        --moon-color: #FFF2AE;
+
+        /* 页面尺寸 */
 
         --plaque-width: 30%;
         --header-height: 110px;
         --navigation-gap: 35px;
 
+        /* 阴影 */
+
         --shadow-x: 5px;
         --shadow-y: 6px;
         --shadow-blur: 2px;
 
-        --expand-duration: 0.48s;
-        --expand-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
-
-        /* 标题、姓名及 slogan 字号 */
+        /* 字号 */
 
         --brand-font-size: clamp(24px, 2.5vw, 36px);
         --name-font-size: clamp(20px, 2vw, 29px);
-        --tagline-font-size: clamp(16px, 1.5vw, 22px);
+        --tagline-font-size: clamp(12px, 1.25vw, 18px);
+
+        --navigation-font-size: 18px;
+        --body-font-size: 16px;
+
+        --egg-title-font-size: 11px;
+        --egg-font-size: 12px;
+        --egg-question-font-size: 14px;
+
+        /* 动画 */
+
+        --expand-duration: 0.65s;
+        --page-turn-duration: 0.85s;
+        --poem-duration: 0.85s;
+
+        --expand-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
 
@@ -92,10 +108,10 @@
         min-height: 100vh;
 
         font-family: "Times New Roman", Times, serif;
-        font-size: 16px;
+        font-size: var(--body-font-size);
 
-        color: var(--text-color);
         background-color: var(--background-color);
+        color: var(--text-color);
     }
 
     a {
@@ -103,13 +119,13 @@
         text-decoration: none;
     }
 
-    h1, h2 {
-        color: var(--primary-color);
-    }
-
     button,
     input {
         font-family: inherit;
+    }
+
+    button {
+        -webkit-tap-highlight-color: transparent;
     }
 
     [hidden] {
@@ -152,7 +168,7 @@
 
 
     /* ======================================== */
-    /* 05. 左上角悬浮铭牌                        */
+    /* 05. 左侧藏书票                            */
     /* ======================================== */
 
     .plaque {
@@ -160,13 +176,16 @@
         z-index: 2;
 
         min-width: 0;
+        min-height: var(--header-height);
+
+        padding: 0 12px;
 
         background-color: var(--plaque-color);
         color: var(--primary-color);
 
         text-align: center;
 
-        /* 整个铭牌共用一层连续投影 */
+        /* 整张藏书票共用连续投影 */
 
         box-shadow:
             var(--shadow-x)
@@ -177,89 +196,8 @@
 
 
     /* ======================================== */
-    /* 06. 固定标题区域                          */
+    /* 06. 通用展开与收起动画                    */
     /* ======================================== */
-
-    .brand {
-        height: var(--header-height);
-
-        padding: 12px 10px;
-
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-
-        gap: 10px;
-    }
-
-    /* 网站标题：默认隐藏，悬停显色 */
-
-    .brand-title {
-        margin: 0;
-
-        font-size: var(--brand-font-size);
-        font-weight: bold;
-        line-height: 1.2;
-
-        color: var(--hidden-color);
-
-        transition: color 0.2s ease;
-    }
-
-    .brand-title a {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .brand-title:hover,
-    .brand-title:focus-within {
-        color: var(--primary-color);
-    }
-
-
-    /* Slogan：整行默认隐藏，悬停显色 */
-
-    .brand-tagline {
-        margin: 0;
-
-        font-size: var(--tagline-font-size);
-        font-weight: normal;
-        line-height: 1.5;
-
-        color: var(--hidden-color);
-
-        white-space: nowrap;
-
-        transition: color 0.2s ease;
-    }
-
-    .brand-tagline:hover {
-        color: var(--primary-color);
-    }
-
-    .brand-tagline em {
-        font-style: italic;
-    }
-
-    .tagline-divider {
-        margin: 0 3px;
-    }
-
-
-    /* ======================================== */
-    /* 07. 通用展开与收起动画                    */
-    /* ======================================== */
-
-    /*
-       使用 CSS Grid 实现自动高度动画。
-
-       关闭：0fr
-       展开：1fr
-
-       无须手动计算内容高度。
-       个人介绍和彩蛋共用这一套动画机制。
-    */
 
     .expandable {
         display: grid;
@@ -273,7 +211,7 @@
             var(--expand-easing),
 
             opacity
-            0.25s ease;
+            0.5s ease;
     }
 
     .expandable.is-open {
@@ -288,56 +226,544 @@
 
 
     /* ======================================== */
-    /* 08. Home 状态下的个人介绍                 */
+    /* 07. Perpetual Noria 翻书动画               */
     /* ======================================== */
 
-    .home-extension {
-        background-color: var(--plaque-color);
+    .brand-area {
+        display: grid;
+        grid-template-rows: 0fr;
+
+        perspective: 500px;
+
+        transition:
+            grid-template-rows
+            var(--page-turn-duration)
+            var(--expand-easing);
     }
 
-    .personal-intro {
-        padding: 22px 10px 8px;
-
-        text-align: center;
+    .brand-area .expandable-inner {
+        overflow: hidden;
     }
 
-    /* 姓名始终正常显示 */
+    .brand-title {
+        display: block;
 
-    .personal-name {
         margin: 0;
+        padding: 24px 0 12px;
 
-        font-size: var(--name-font-size);
+        font-size: var(--brand-font-size);
         font-weight: bold;
-        line-height: 1.5;
+        line-height: 1.2;
 
         color: var(--primary-color);
+
+        white-space: nowrap;
+
+        transform-origin: top center;
+        transform: rotateX(-92deg);
+
+        backface-visibility: hidden;
+
+        opacity: 0;
+
+        transition:
+            transform
+            var(--page-turn-duration)
+            cubic-bezier(0.18, 0.7, 0.3, 1),
+
+            opacity
+            0.6s ease;
+    }
+
+    .brand-title a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .plaque.magic .brand-area {
+        grid-template-rows: 1fr;
+    }
+
+    .plaque.magic .brand-title {
+        transform: rotateX(0deg);
+        opacity: 1;
+    }
+
+
+    /* ======================================== */
+    /* 08. 作者姓名与身份                        */
+    /* ======================================== */
+
+    .identity {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 23px 0 9px;
+
+        font-size: var(--name-font-size);
+        line-height: 1.5;
+
+        white-space: nowrap;
+
+        transition:
+            padding
+            var(--expand-duration)
+            var(--expand-easing);
+    }
+
+    .plaque.magic .identity {
+        padding-top: 10px;
     }
 
     /*
-       Millwright 与姓名使用相同字体、
-       字号及字重。
+       默认状态：
+       Yuntian Li 加粗。
 
-       默认接近背景颜色，
-       鼠标悬停时恢复深紫色。
+       显影状态：
+       Millwright: Yuntian Li
+       两者完全相同的常规字重。
     */
 
-    .personal-role {
-        font-size: inherit;
-        font-weight: inherit;
-        font-family: inherit;
+    .name-group {
+        display: flex;
+
+        justify-content: center;
+        align-items: baseline;
+
+        min-height: 1.5em;
+
+        font-weight: 700;
+    }
+
+    .plaque.magic .name-group {
+        font-weight: 400;
+    }
+
+    .personal-name {
+        font: inherit;
+        flex-shrink: 0;
+    }
+
+
+    /* Millwright 的收起动画 */
+
+    .role-clip {
+        display: grid;
+        grid-template-columns: 0fr;
+
+        opacity: 0;
+
+        transition:
+            grid-template-columns
+            var(--expand-duration)
+            var(--expand-easing),
+
+            opacity
+            0.35s ease;
+    }
+
+    .role-inner {
+        min-width: 0;
+        overflow: hidden;
+
+        white-space: nowrap;
+    }
+
+    .role-inner span {
+        display: inline-block;
+        padding-right: 0.25em;
+
+        font: inherit;
+    }
+
+    .plaque.magic .role-clip {
+        grid-template-columns: 1fr;
+        opacity: 1;
+    }
+
+
+    /* ======================================== */
+    /* 09. 打字机动画                            */
+    /* ======================================== */
+
+    .typed-name {
+        display: none;
+
+        position: relative;
+
+        min-height: 1.5em;
+
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    .identity.is-typing .name-group {
+        display: none;
+    }
+
+    .identity.is-typing .typed-name {
+        display: inline-block;
+    }
+
+    .typed-name.cursor::after {
+        content: "";
+
+        display: inline-block;
+
+        width: 1px;
+        height: 0.85em;
+
+        margin-left: 2px;
+
+        background-color: var(--primary-color);
+
+        animation: cursor-blink 0.65s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+
+    /* ======================================== */
+    /* 10. Take a drink 题签                     */
+    /* ======================================== */
+
+    .slogan {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        margin: 3px auto 18px;
+
+        min-height: 38px;
+
+        font-size: var(--tagline-font-size);
+
+        white-space: nowrap;
+    }
+
+    .drink {
+        position: relative;
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        gap: 4px;
+
+        padding: 5px 8px;
+
+        border: none;
+
+        background: transparent;
+        color: var(--primary-color);
+
+        font: inherit;
+        font-style: italic;
+
+        cursor: pointer;
+
+        transition:
+            padding
+            var(--expand-duration)
+            var(--expand-easing);
+    }
+
+    .plaque.magic .drink {
+        padding-left: 0;
+        padding-right: 7px;
+    }
+
+    /*
+       其他学术栏目保持默认状态，
+       不触发显影。
+    */
+
+    .plaque.away .drink {
+        cursor: default;
+    }
+
+
+    /* ======================================== */
+    /* 11. 单层古典曲线边框                      */
+    /* ======================================== */
+
+    .ornament {
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        overflow: visible;
+
+        pointer-events: none;
+    }
+
+    .ornament-path {
+        fill: none;
+
+        stroke: var(--primary-color);
+        stroke-width: 0.85;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        transition: opacity 0.4s ease;
+    }
+
+    .plaque.magic .ornament-path {
+        opacity: 0;
+    }
+
+    /*
+       右侧边缘单独存在。
+
+       显影时其他边框消散，
+       右侧边缘保留为中英文分隔线。
+    */
+
+    .frame-right {
+        position: absolute;
+
+        top: calc(50% - 5px);
+        bottom: calc(50% - 5px);
+
+        right: 0;
+
+        width: 1px;
+
+        background-color: var(--primary-color);
+
+        pointer-events: none;
+
+        transition:
+            top var(--expand-duration),
+            bottom var(--expand-duration);
+    }
+
+    .plaque.magic .frame-right {
+        top: calc(50% - 0.5em);
+        bottom: calc(50% - 0.5em);
+    }
+
+    .grain {
+        pointer-events: none;
+    }
+
+
+    /* ======================================== */
+    /* 12. 淡黄色月牙                            */
+    /* ======================================== */
+
+    .moon {
+        width: 11px;
+        height: 12px;
+
+        flex-shrink: 0;
+
+        filter:
+            drop-shadow(
+                0 0 1.5px
+                var(--moon-color)
+            );
+    }
+
+    .moon path {
+        fill: var(--moon-color);
+    }
+
+
+    /* ======================================== */
+    /* 13. 中文诗句滑出动画                      */
+    /* ======================================== */
+
+    .poem-clip {
+        display: grid;
+        grid-template-columns: 0fr;
+
+        opacity: 0;
+
+        transition:
+            grid-template-columns
+            var(--poem-duration)
+            var(--expand-easing),
+
+            opacity
+            0.5s ease;
+    }
+
+    .poem-window {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .poem {
+        display: block;
+
+        padding-left: 0.5em;
+
+        font-style: normal;
+
+        white-space: nowrap;
+
+        transform: translateX(-100%);
+
+        transition:
+            transform
+            var(--poem-duration)
+            var(--expand-easing);
+    }
+
+    .plaque.magic .poem-clip {
+        grid-template-columns: 1fr;
+        opacity: 1;
+    }
+
+    .plaque.magic .poem {
+        transform: translateX(0);
+    }
+
+
+    /* ======================================== */
+    /* 14. Easter Egg / 隐藏彩蛋                 */
+    /* ======================================== */
+
+    .easter-egg {
+        text-align: center;
+    }
+
+    .egg-title {
+        display: block;
+
+        width: 100%;
+
+        margin: 0;
+        padding: 4px 0 13px;
+
+        font-size: var(--egg-title-font-size);
+        font-weight: normal;
 
         color: var(--hidden-color);
+
+        background: transparent;
+
+        border: none;
+
+        cursor: pointer;
+        user-select: none;
 
         transition: color 0.2s ease;
     }
 
-    .personal-role:hover {
+    .egg-title:hover,
+    .egg-title:focus-visible,
+    .egg-title[aria-expanded="true"] {
         color: var(--primary-color);
     }
 
 
     /* ======================================== */
-    /* 09. 右侧横向导航栏                        */
+    /* 15. 彩蛋表单：紧凑版                      */
+    /* ======================================== */
+
+    .easter-egg-form {
+        padding: 0 5px 15px;
+
+        font-size: var(--egg-font-size);
+    }
+
+    .easter-egg-form p {
+        margin: 6px 0;
+
+        font-size: var(--egg-font-size);
+        line-height: 1.4;
+
+        color: var(--primary-color);
+    }
+
+    .easter-egg-form .egg-question {
+        margin: 7px 0;
+
+        font-size: var(--egg-question-font-size);
+    }
+
+
+    /* 输入框：采用藏书票阴影色 */
+
+    .egg-input {
+        width: 140px;
+        max-width: 90%;
+
+        padding: 4px 7px;
+
+        font-size: var(--egg-font-size);
+        line-height: 1.3;
+
+        color: var(--primary-color);
+
+        background-color: var(--shadow-color);
+
+        border: 1px solid var(--primary-color);
+        border-radius: 0;
+    }
+
+    .egg-input:focus {
+        outline: 1px solid var(--primary-color);
+        outline-offset: 1px;
+    }
+
+
+    /* Confirm / Reset */
+
+    .egg-buttons {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        flex-wrap: wrap;
+
+        gap: 7px;
+
+        margin-top: 8px;
+    }
+
+    .egg-buttons button {
+        padding: 3px 11px;
+
+        font-size: var(--egg-font-size);
+        line-height: 1.4;
+
+        background-color: var(--shadow-color);
+        color: var(--primary-color);
+
+        border: 1px solid var(--primary-color);
+        border-radius: 0;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.15s ease,
+            color 0.15s ease;
+    }
+
+    .egg-buttons button:hover {
+        background-color: var(--plaque-color);
+    }
+
+
+    /* ======================================== */
+    /* 16. 右侧横向导航栏                        */
     /* ======================================== */
 
     .right-column {
@@ -348,6 +774,7 @@
         height: var(--header-height);
 
         display: flex;
+
         align-items: center;
         justify-content: flex-end;
 
@@ -356,15 +783,10 @@
         border-bottom: 1px solid var(--border-color);
     }
 
+
     /*
-       Home、Research、Teaching、Spring
-       作为一个整体居中排列。
-
-       居中基准是整个 .site-layout，
-       包括左侧浅紫色铭牌。
-
-       left: 50% 定位至整个页面中心；
-       translateX(-50%) 将导航组自身居中。
+       主要导航以整个网页为居中基准，
+       包括左侧藏书票。
     */
 
     .navigation-primary {
@@ -387,10 +809,8 @@
         white-space: nowrap;
     }
 
-    /*
-       Wells 独立排列在最右侧，
-       不参与主要导航组的居中计算。
-    */
+
+    /* Wells 独立靠右 */
 
     .navigation-secondary {
         display: flex;
@@ -404,14 +824,12 @@
     }
 
     .top-navigation a {
-        position: relative;
-
         display: block;
 
-        font-size: 18px;
-        line-height: 1.4;
-
         padding: 6px 0;
+
+        font-size: var(--navigation-font-size);
+        line-height: 1.4;
 
         white-space: nowrap;
 
@@ -425,23 +843,21 @@
             border-color 0.15s ease;
     }
 
-    /* 鼠标悬停 */
-
     .top-navigation a:hover {
         border-bottom-color: var(--border-color);
     }
 
-    /* 当前选中的栏目 */
-
     .top-navigation a.active {
         font-weight: bold;
+
         border-bottom-color: var(--border-color);
+
         background-color: transparent;
     }
 
 
     /* ======================================== */
-    /* 10. 右侧主页面内容                        */
+    /* 17. 右侧正文                              */
     /* ======================================== */
 
     .main-content {
@@ -467,7 +883,7 @@
 
     .section p,
     .section li {
-        font-size: 16px;
+        font-size: var(--body-font-size);
         line-height: 1.7;
     }
 
@@ -477,124 +893,13 @@
 
 
     /* ======================================== */
-    /* 11. Easter Egg / 彩蛋                     */
-    /* ======================================== */
-
-    .easter-egg {
-        text-align: center;
-
-        padding: 10px 10px 0;
-    }
-
-    .egg-title {
-        display: block;
-
-        width: 100%;
-
-        padding: 8px 0 16px;
-        margin: 0;
-
-        font-size: 13px;
-        font-weight: normal;
-
-        color: var(--hidden-color);
-        background-color: transparent;
-
-        border: none;
-
-        cursor: pointer;
-        user-select: none;
-
-        transition: color 0.2s ease;
-    }
-
-    .egg-title:hover,
-    .egg-title:focus-visible,
-    .egg-title[aria-expanded="true"] {
-        color: var(--primary-color);
-    }
-
-    .easter-egg-form {
-        padding: 0 5px 20px;
-    }
-
-    .easter-egg-form p {
-        margin: 12px 0;
-
-        font-size: 14px;
-        line-height: 1.6;
-
-        color: var(--primary-color);
-    }
-
-    .egg-question {
-        font-size: 16px !important;
-    }
-
-
-    /* 密码输入框 */
-
-    input[type="password"] {
-        width: 180px;
-        max-width: 100%;
-
-        padding: 6px 10px;
-
-        font-size: 16px;
-
-        color: var(--text-color);
-        background-color: var(--background-color);
-
-        border: 1px solid var(--primary-color);
-        border-radius: 0;
-    }
-
-    input[type="password"]:focus {
-        outline: 1px solid var(--primary-color);
-    }
-
-
-    /* Confirm 和 Reset 按钮 */
-
-    .egg-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-
-        gap: 10px;
-    }
-
-    .egg-buttons button {
-        padding: 5px 15px;
-
-        font-size: 14px;
-
-        color: var(--primary-color);
-        background-color: var(--background-color);
-
-        border: 1px solid var(--primary-color);
-        border-radius: 0;
-
-        cursor: pointer;
-
-        transition:
-            background-color 0.15s ease;
-    }
-
-    .egg-buttons button:hover {
-        background-color: var(--shadow-color);
-    }
-
-
-    /* ======================================== */
-    /* 12. 页脚                                  */
+    /* 18. 页脚                                  */
     /* ======================================== */
 
     .footer {
         margin: 40px 40px 0;
 
-        padding-top: 20px;
-        padding-bottom: 20px;
+        padding: 20px 0;
 
         border-top: 1px solid var(--border-color);
 
@@ -612,7 +917,7 @@
 
 
     /* ======================================== */
-    /* 13. 较小的桌面屏幕和平板电脑              */
+    /* 19. 较小桌面屏幕及平板                    */
     /* ======================================== */
 
     @media screen and (max-width: 1100px) {
@@ -620,6 +925,17 @@
         :root {
             --header-height: 100px;
             --navigation-gap: 24px;
+
+            --navigation-font-size: 16px;
+
+            --brand-font-size: clamp(22px, 2.5vw, 30px);
+            --name-font-size: clamp(17px, 2vw, 24px);
+            --tagline-font-size: clamp(11px, 1.25vw, 15px);
+        }
+
+        .plaque {
+            padding-left: 8px;
+            padding-right: 8px;
         }
 
         .top-navigation {
@@ -627,23 +943,15 @@
             padding-right: 16px;
         }
 
-        .top-navigation a {
-            font-size: 16px;
-        }
-
         .main-content {
             padding: 25px 35px;
-        }
-
-        .brand-tagline {
-            white-space: normal;
         }
 
     }
 
 
     /* ======================================== */
-    /* 14. 移动设备                              */
+    /* 20. 移动设备                              */
     /* ======================================== */
 
     @media screen and (max-width: 768px) {
@@ -659,33 +967,35 @@
             --shadow-blur: 2px;
 
             --brand-font-size: 28px;
-            --name-font-size: 24px;
-            --tagline-font-size: 19px;
+            --name-font-size: 26px;
+            --tagline-font-size: 16px;
+
+            --navigation-font-size: 16px;
         }
 
         .site-layout {
             grid-template-columns: minmax(0, 1fr);
+
             min-height: 350px;
         }
 
         .plaque {
             width: 100%;
+
+            padding-left: 18px;
+            padding-right: 18px;
         }
 
-        .personal-intro {
-            padding: 18px 10px 6px;
+        .identity {
+            padding-top: 18px;
+        }
+
+        .plaque.magic .identity {
+            padding-top: 8px;
         }
 
 
-        /*
-           移动端导航栏：
-
-           不再使用桌面端绝对定位。
-           采用 Flex 布局，使所有导航尽可能
-           保持在同一行。
-
-           主导航居中，Wells 保持靠右。
-        */
+        /* 导航优先保持单行 */
 
         .top-navigation {
             position: relative;
@@ -695,14 +1005,11 @@
 
             padding: 18px 12px 14px;
 
-            display: flex;
-
             flex-wrap: wrap;
 
-            align-items: center;
             justify-content: space-between;
 
-            column-gap: 16px;
+            column-gap: 14px;
             row-gap: 6px;
         }
 
@@ -717,15 +1024,12 @@
             height: auto;
 
             flex: 1 1 auto;
-
             min-width: 0;
 
             flex-wrap: wrap;
 
             align-items: center;
             justify-content: center;
-
-            gap: var(--navigation-gap);
         }
 
         .navigation-secondary {
@@ -738,12 +1042,9 @@
             justify-content: flex-end;
         }
 
-        .top-navigation a {
-            font-size: 16px;
-        }
-
         .main-content {
             min-height: 220px;
+
             padding: 25px 20px;
         }
 
@@ -753,11 +1054,12 @@
 
         .footer {
             margin: 25px 20px 0;
+
             font-size: 13px;
         }
 
         .easter-egg-form {
-            max-width: 350px;
+            max-width: 300px;
             margin: 0 auto;
         }
 
@@ -765,23 +1067,20 @@
 
 
     /* ======================================== */
-    /* 15. 更小的移动设备                        */
+    /* 21. 小屏幕移动设备                        */
     /* ======================================== */
 
     @media screen and (max-width: 480px) {
 
         :root {
-
-            /*
-               根据屏幕宽度动态缩小导航间距，
-               优先保持单行排列。
-            */
-
             --navigation-gap: clamp(8px, 4vw, 20px);
 
             --brand-font-size: 26px;
-            --name-font-size: 22px;
-            --tagline-font-size: 17px;
+            --name-font-size: 23px;
+            --tagline-font-size: 14px;
+
+            --navigation-font-size: 15px;
+            --body-font-size: 15px;
         }
 
         .top-navigation {
@@ -792,56 +1091,39 @@
             row-gap: 4px;
         }
 
-        .navigation-primary {
-            flex: 1 1 auto;
-
-            width: auto;
-
-            justify-content: center;
-        }
-
-        .navigation-secondary {
-            flex: 0 0 auto;
-
-            width: auto;
-
-            margin-left: auto;
-
-            justify-content: flex-end;
-        }
-
-        .top-navigation a {
-            font-size: 15px;
+        .plaque {
+            padding-left: 10px;
+            padding-right: 10px;
         }
 
         .main-content {
             padding: 20px 15px;
         }
 
-        .section p,
-        .section li {
-            font-size: 15px;
-        }
-
         .section h2 {
             font-size: 18px;
-        }
-
-        input[type="password"] {
-            width: 150px;
         }
 
     }
 
 
     /* ======================================== */
-    /* 16. 极窄屏幕                              */
+    /* 22. 极窄屏幕                              */
     /* ======================================== */
 
-    @media screen and (max-width: 320px) {
+    @media screen and (max-width: 340px) {
 
         :root {
             --navigation-gap: 8px;
+
+            --brand-font-size: 24px;
+            --name-font-size: 21px;
+            --tagline-font-size: 12px;
+        }
+
+        .plaque {
+            padding-left: 7px;
+            padding-right: 7px;
         }
 
         .top-navigation {
@@ -851,29 +1133,15 @@
             column-gap: 8px;
         }
 
-        .navigation-primary {
-            gap: var(--navigation-gap);
-        }
-
     }
 
 
     /* ======================================== */
-    /* 17. 触屏设备的隐藏文字交互                */
+    /* 23. 触屏设备                              */
     /* ======================================== */
-
-    /*
-       触屏设备没有正常的鼠标悬停操作，
-       因此允许通过点击文字显色。
-
-       不改变文字字号、粗细或布局。
-    */
 
     @media (hover: none) {
 
-        .brand-title:active,
-        .brand-tagline:active,
-        .personal-role:active,
         .egg-title:active {
             color: var(--primary-color);
         }
@@ -882,7 +1150,7 @@
 
 
     /* ======================================== */
-    /* 18. 无障碍：减少动画                       */
+    /* 24. 无障碍：减少动画                       */
     /* ======================================== */
 
     @media (prefers-reduced-motion: reduce) {
@@ -907,64 +1175,192 @@
 
         <div class="site-layout">
 
+
             <!-- ======================================== -->
-            <!-- 01. 左上角可伸缩悬浮铭牌                  -->
+            <!-- 01. 左上角藏书票                          -->
             <!-- ======================================== -->
 
-            <aside class="plaque">
-
-                <!-- 固定显示的小方块 -->
-
-                <header class="brand">
-
-                    <h1 class="brand-title">
-
-                        <a href="#home" data-section="home">
-                            Perpetual Noria
-                        </a>
-
-                    </h1>
-
-                    <p class="brand-tagline">
-
-                        <em>Take a drink.</em>
-
-                        <span class="tagline-divider">|</span>
-
-                        <span lang="zh-CN" class="fallback-font">顾我盈亏略已通。</span>
-
-                    </p>
-
-                </header>
+            <aside class="plaque" id="plaque">
 
 
-                <!-- ======================================== -->
-                <!-- Home 时向下展开的部分                    -->
-                <!-- ======================================== -->
+                <!-- Perpetual Noria：翻书显影 -->
 
                 <div
-                    id="home-extension"
-                    class="home-extension expandable is-open"
-                    aria-hidden="false"
+                    id="brand-area"
+                    class="brand-area"
+                    aria-hidden="true"
+                    inert
                 >
 
                     <div class="expandable-inner">
 
-                        <div class="personal-intro">
+                        <h1 class="brand-title">
 
-                            <p class="personal-name">
+                            <a href="#home" data-section="home">
+                                Perpetual Noria
+                            </a>
 
-                                <span class="personal-role">Millwright:</span>
-                                Yuntian Li
+                        </h1>
 
-                            </p>
+                    </div>
 
-                        </div>
+                </div>
 
 
-                        <!-- ======================================== -->
-                        <!-- Easter Egg / 彩蛋                         -->
-                        <!-- ======================================== -->
+                <!-- 姓名及隐藏身份 -->
+
+                <div class="identity" id="identity">
+
+                    <div class="name-group">
+
+                        <span
+                            class="role-clip"
+                            id="role-clip"
+                            aria-hidden="true"
+                        >
+
+                            <span class="role-inner">
+
+                                <span>Millwright:</span>
+
+                            </span>
+
+                        </span>
+
+                        <span class="personal-name">
+                            Yuntian Li
+                        </span>
+
+                    </div>
+
+                    <!-- 打字机专用文字区域 -->
+
+                    <span
+                        class="typed-name"
+                        id="typed-name"
+                        aria-hidden="true"
+                    ></span>
+
+                </div>
+
+
+                <!-- Take a drink：显影机关 -->
+
+                <div class="slogan">
+
+                    <button
+                        type="button"
+                        id="drink"
+                        class="drink"
+                        aria-expanded="false"
+                        aria-label="Take a drink"
+                        aria-controls="brand-area magic-extra poem-clip"
+                    >
+
+                        <!-- 单层古典曲线边框 -->
+
+                        <svg
+                            class="ornament"
+                            viewBox="0 0 130 28"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                id="ornament-path"
+                                class="ornament-path"
+                                d="
+                                    M130 9
+                                    C124 9 125 2 116 2
+                                    C100 2 82 3 65 2
+                                    C48 3 30 2 14 2
+                                    C5 2 8 9 0 11
+                                    L0 17
+                                    C8 19 5 26 14 26
+                                    C30 26 48 25 65 26
+                                    C82 25 100 26 116 26
+                                    C125 26 124 19 130 19
+                                "
+                            />
+
+                            <!-- 沙化粒子容器 -->
+
+                            <g id="particles"></g>
+
+                        </svg>
+
+
+                        <!-- 英文题签 -->
+
+                        <span>Take a drink</span>
+
+
+                        <!-- 淡黄色发光月牙 -->
+
+                        <svg
+                            class="moon"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                d="
+                                    M15 2.5
+                                    A10 10 0 1 0 21.7 17.7
+                                    A9.3 9.3 0 0 1 15 2.5
+                                    Z
+                                "
+                            />
+
+                        </svg>
+
+
+                        <!-- 保留的右侧分隔线 -->
+
+                        <span
+                            class="frame-right"
+                            aria-hidden="true"
+                        ></span>
+
+                    </button>
+
+
+                    <!-- 中文诗句从分隔线后滑出 -->
+
+                    <span
+                        class="poem-clip"
+                        id="poem-clip"
+                        aria-hidden="true"
+                    >
+
+                        <span class="poem-window">
+
+                            <span
+                                class="poem fallback-font"
+                                lang="zh-CN"
+                            >
+                                顾我盈亏略已通。
+                            </span>
+
+                        </span>
+
+                    </span>
+
+                </div>
+
+
+                <!-- ======================================== -->
+                <!-- 02. 显影后出现的隐藏彩蛋                  -->
+                <!-- ======================================== -->
+
+                <div
+                    class="expandable"
+                    id="magic-extra"
+                    aria-hidden="true"
+                    inert
+                >
+
+                    <div class="expandable-inner">
 
                         <div class="easter-egg">
 
@@ -977,6 +1373,9 @@
                             >
                                 IF YOU ALREADY KNOW
                             </button>
+
+
+                            <!-- 彩蛋需要再次独立点击展开 -->
 
                             <div
                                 id="egg-content"
@@ -994,18 +1393,14 @@
                                     >
 
                                         <p>
-                                            Please Enter a four-digit number to answer the following question:
+                                            Please enter a 4-digit number to the question
                                         </p>
 
-                                        <p class="egg-question">
-
-                                            <span
-                                                lang="zh-CN"
-                                                class="fallback-font"
-                                            >
-                                                舟如凫鹥，点破顷碧
-                                            </span>
-
+                                        <p
+                                            class="egg-question fallback-font"
+                                            lang="zh-CN"
+                                        >
+                                            舟如凫鹥，点破顷碧
                                         </p>
 
                                         <p>
@@ -1013,6 +1408,7 @@
                                             <input
                                                 type="password"
                                                 id="pass"
+                                                class="egg-input"
                                                 aria-label="Answer"
                                                 autocomplete="off"
                                             >
@@ -1047,13 +1443,10 @@
 
 
             <!-- ======================================== -->
-            <!-- 02. 右侧导航栏与内容区                    -->
+            <!-- 03. 导航栏及右侧正文                      -->
             <!-- ======================================== -->
 
             <div class="right-column">
-
-
-                <!-- 横向导航栏 -->
 
                 <nav
                     class="top-navigation"
@@ -1097,6 +1490,8 @@
                     </div>
 
 
+                    <!-- Wells 独立靠右 -->
+
                     <div class="navigation-secondary">
 
                         <a
@@ -1112,7 +1507,7 @@
 
 
                 <!-- ======================================== -->
-                <!-- 03. 主页面内容                            -->
+                <!-- 04. 各栏目正文                            -->
                 <!-- ======================================== -->
 
                 <main class="main-content">
@@ -1177,7 +1572,7 @@
                         hidden
                     >
 
-                        <!-- 在此添加其他作品或友情链接 -->
+                        <!-- 在此添加其他作品 -->
 
                     </section>
 
@@ -1189,7 +1584,7 @@
 
 
         <!-- ======================================== -->
-        <!-- 04. 页脚                                  -->
+        <!-- 05. 页脚                                  -->
         <!-- ======================================== -->
 
         <footer class="footer">
@@ -1208,7 +1603,7 @@
 
 
     <!-- ======================================== -->
-    <!-- 05. JavaScript                            -->
+    <!-- 06. JavaScript                            -->
     <!-- ======================================== -->
 
     <script>
@@ -1218,14 +1613,41 @@
         /* 01. 获取页面元素                          */
         /* ======================================== */
 
-        const homeExtension =
-            document.getElementById("home-extension");
+        const plaque =
+            document.getElementById("plaque");
 
-        const eggContent =
-            document.getElementById("egg-content");
+        const drink =
+            document.getElementById("drink");
+
+        const brandArea =
+            document.getElementById("brand-area");
+
+        const identity =
+            document.getElementById("identity");
+
+        const typedName =
+            document.getElementById("typed-name");
+
+        const roleClip =
+            document.getElementById("role-clip");
+
+        const poemClip =
+            document.getElementById("poem-clip");
+
+        const magicExtra =
+            document.getElementById("magic-extra");
+
+        const ornamentPath =
+            document.getElementById("ornament-path");
+
+        const particles =
+            document.getElementById("particles");
 
         const eggTitle =
             document.getElementById("egg-title");
+
+        const eggContent =
+            document.getElementById("egg-content");
 
         const eggForm =
             document.getElementById("egg-form");
@@ -1234,17 +1656,43 @@
             document.getElementById("pass");
 
         const navigationLinks =
-            document.querySelectorAll(".top-navigation a[data-section]");
+            document.querySelectorAll(
+                ".top-navigation a[data-section]"
+            );
 
         const pageLinks =
-            document.querySelectorAll("a[data-section]");
+            document.querySelectorAll(
+                "a[data-section]"
+            );
 
         const pageSections =
-            document.querySelectorAll(".main-content .section");
+            document.querySelectorAll(
+                ".main-content .section"
+            );
+
+        const reduceMotion =
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
 
 
         /* ======================================== */
-        /* 02. 通用展开与收起功能                    */
+        /* 02. 全局交互状态                          */
+        /* ======================================== */
+
+        let currentSection = "home";
+
+        let revealed = false;
+
+        let typingTimer;
+        let typingGeneration = 0;
+
+        let particleFrame;
+        let particleGeneration = 0;
+
+
+        /* ======================================== */
+        /* 03. 通用展开与收起                        */
         /* ======================================== */
 
         function setExpanded(element, isOpen) {
@@ -1265,7 +1713,355 @@
 
 
         /* ======================================== */
-        /* 03. 彩蛋展开与收起                        */
+        /* 04. 清除沙化粒子                          */
+        /* ======================================== */
+
+        function clearParticles() {
+
+            cancelAnimationFrame(particleFrame);
+
+            particleGeneration++;
+
+            particles.replaceChildren();
+
+        }
+
+
+        /* ======================================== */
+        /* 05. 边框沙化与颗粒聚拢                    */
+        /* ======================================== */
+
+        function dissolve(reverse = false) {
+
+            clearParticles();
+
+            if (reduceMotion.matches) {
+                return;
+            }
+
+            const token =
+                particleGeneration;
+
+            const pathLength =
+                ornamentPath.getTotalLength();
+
+            /*
+               粒子沿真实 SVG 曲线生成。
+
+               右侧竖线独立于 SVG 路径，
+               因此不会参与消散。
+            */
+
+            const particleCount = 220;
+
+            const grains = [];
+
+
+            for (let i = 0; i < particleCount; i++) {
+
+                const distance =
+                    pathLength *
+                    (i + 0.35 * Math.random()) /
+                    particleCount;
+
+                const point =
+                    ornamentPath.getPointAtLength(
+                        distance
+                    );
+
+                const grain =
+                    document.createElementNS(
+                        "http://www.w3.org/2000/svg",
+                        "circle"
+                    );
+
+                const radius =
+                    0.24 + Math.random() * 0.38;
+
+
+                grain.setAttribute("cx", point.x);
+
+                grain.setAttribute("cy", point.y);
+
+                grain.setAttribute("r", radius);
+
+                grain.setAttribute(
+                    "fill",
+                    "#500650"
+                );
+
+                grain.setAttribute(
+                    "opacity",
+                    reverse ? "0" : "0.85"
+                );
+
+                grain.setAttribute(
+                    "class",
+                    "grain"
+                );
+
+                particles.appendChild(grain);
+
+
+                grains.push({
+
+                    node: grain,
+
+                    x: point.x,
+                    y: point.y,
+
+                    radius: radius,
+
+                    dx:
+                        (Math.random() - 0.3) * 22,
+
+                    dy:
+                        (point.y < 14 ? -1 : 1) *
+                        (5 + Math.random() * 17),
+
+                    delay:
+                        Math.random() * 260,
+
+                    life:
+                        450 + Math.random() * 380,
+
+                    phase:
+                        Math.random() * Math.PI * 2
+
+                });
+
+            }
+
+
+            const start =
+                performance.now();
+
+
+            function frame(now) {
+
+                if (token !== particleGeneration) {
+                    return;
+                }
+
+                let alive = false;
+
+
+                grains.forEach(grain => {
+
+                    const progress =
+                        Math.max(
+                            0,
+                            Math.min(
+                                1,
+                                (
+                                    now -
+                                    start -
+                                    grain.delay
+                                ) / grain.life
+                            )
+                        );
+
+                    const t =
+                        reverse
+                        ? 1 - progress
+                        : progress;
+
+                    const ease =
+                        t * t;
+
+                    const sway =
+                        Math.sin(
+                            t * 5 + grain.phase
+                        ) * 3 * t;
+
+
+                    grain.node.setAttribute(
+                        "cx",
+                        grain.x +
+                        grain.dx * ease +
+                        sway
+                    );
+
+                    grain.node.setAttribute(
+                        "cy",
+                        grain.y +
+                        grain.dy * ease
+                    );
+
+                    grain.node.setAttribute(
+                        "r",
+                        grain.radius *
+                        (1 - 0.65 * t)
+                    );
+
+                    grain.node.setAttribute(
+                        "opacity",
+                        0.85 *
+                        Math.pow(1 - t, 1.25)
+                    );
+
+
+                    if (progress < 1) {
+                        alive = true;
+                    }
+
+                });
+
+
+                if (alive) {
+
+                    particleFrame =
+                        requestAnimationFrame(frame);
+
+                } else {
+
+                    particles.replaceChildren();
+
+                }
+
+            }
+
+
+            particleFrame =
+                requestAnimationFrame(frame);
+
+        }
+
+
+        /* ======================================== */
+        /* 06. 停止打字机                            */
+        /* ======================================== */
+
+        function stopTyping() {
+
+            clearTimeout(typingTimer);
+
+            typingGeneration++;
+
+            typedName.classList.remove(
+                "cursor"
+            );
+
+            identity.classList.remove(
+                "is-typing"
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 07. 打字机：仅用于显影                    */
+        /* ======================================== */
+
+        function typeIdentity() {
+
+            stopTyping();
+
+            if (reduceMotion.matches) {
+                return;
+            }
+
+            const token =
+                typingGeneration;
+
+            const value =
+                "Millwright: Yuntian Li";
+
+
+            /*
+               固定最终文字的占位宽度，
+               避免逐字输入时整行不断左右晃动。
+            */
+
+            const measuringCanvas =
+                document.createElement("canvas");
+
+            const context =
+                measuringCanvas.getContext("2d");
+
+            const identityStyle =
+                window.getComputedStyle(identity);
+
+
+            if (context) {
+
+                context.font =
+                    "400 " +
+                    identityStyle.fontSize +
+                    " " +
+                    identityStyle.fontFamily;
+
+                typedName.style.width =
+                    context.measureText(value).width +
+                    4 +
+                    "px";
+
+                typedName.style.textAlign =
+                    "left";
+
+            }
+
+
+            typedName.textContent = "";
+
+            identity.classList.add(
+                "is-typing"
+            );
+
+            typedName.classList.add(
+                "cursor"
+            );
+
+
+            let i = 0;
+
+
+            function next() {
+
+                if (token !== typingGeneration) {
+                    return;
+                }
+
+                i++;
+
+                typedName.textContent =
+                    value.slice(0, i);
+
+
+                if (i < value.length) {
+
+                    typingTimer =
+                        setTimeout(next, 65);
+
+                } else {
+
+                    typingTimer =
+                        setTimeout(() => {
+
+                            if (
+                                token ===
+                                typingGeneration
+                            ) {
+
+                                stopTyping();
+
+                            }
+
+                        }, 350);
+
+                }
+
+            }
+
+
+            typingTimer =
+                setTimeout(next, 180);
+
+        }
+
+
+        /* ======================================== */
+        /* 08. 彩蛋展开与关闭                        */
         /* ======================================== */
 
         function setEggExpanded(isOpen) {
@@ -1282,14 +2078,22 @@
 
         }
 
+
         function onTileClick() {
 
+            if (!revealed) {
+                return;
+            }
+
             const isOpen =
-                eggContent.classList.contains("is-open");
+                eggContent.classList.contains(
+                    "is-open"
+                );
 
             setEggExpanded(!isOpen);
 
         }
+
 
         eggTitle.addEventListener(
             "click",
@@ -1298,16 +2102,161 @@
 
 
         /* ======================================== */
-        /* 04. 栏目切换功能                          */
+        /* 09. 藏书票显影与恢复                      */
         /* ======================================== */
 
-        function showSection() {
+        function showMagic(
+            isOpen,
+            animate = true
+        ) {
+
+            const wasRevealed =
+                revealed;
+
+            revealed =
+                isOpen;
+
 
             /*
-               自动识别已存在的栏目。
+               开启：
+               古典边框散成细沙。
 
-               将来取消 Teaching 的两处 HTML 注释后，
-               不需要再修改 JavaScript。
+               关闭：
+               粒子反向聚拢。
+            */
+
+            if (
+                animate &&
+                wasRevealed !== isOpen
+            ) {
+
+                dissolve(!isOpen);
+
+            } else {
+
+                clearParticles();
+
+            }
+
+
+            if (isOpen) {
+
+                /*
+                   显影：
+                   1. 标题翻书展开
+                   2. 姓名变为常规字重
+                   3. 打字机重新写出身份
+                   4. 中文从竖线后滑出
+                */
+
+                plaque.classList.add(
+                    "magic"
+                );
+
+                if (animate) {
+
+                    typeIdentity();
+
+                } else {
+
+                    stopTyping();
+
+                }
+
+            } else {
+
+                /*
+                   恢复：
+                   不再使用打字机。
+
+                   Millwright 向左收起，
+                   Yuntian Li 滑回中央，
+                   同时恢复加粗。
+                */
+
+                stopTyping();
+
+                plaque.classList.remove(
+                    "magic"
+                );
+
+                setEggExpanded(false);
+
+            }
+
+
+            setExpanded(
+                magicExtra,
+                isOpen
+            );
+
+
+            brandArea.inert =
+                !isOpen;
+
+            brandArea.setAttribute(
+                "aria-hidden",
+                String(!isOpen)
+            );
+
+
+            drink.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            roleClip.setAttribute(
+                "aria-hidden",
+                String(!isOpen)
+            );
+
+            poemClip.setAttribute(
+                "aria-hidden",
+                String(!isOpen)
+            );
+
+        }
+
+
+        /* Take a drink 点击事件 */
+
+        drink.addEventListener(
+            "click",
+            function() {
+
+                /*
+                   仅 Home 可以触发显影。
+
+                   其他栏目保留未显影的藏书票。
+                */
+
+                if (
+                    currentSection !== "home"
+                ) {
+
+                    return;
+
+                }
+
+                showMagic(!revealed);
+
+            }
+        );
+
+
+        /* ======================================== */
+        /* 10. 页面切换                              */
+        /* ======================================== */
+
+        function showSection(
+            animate = true
+        ) {
+
+            /*
+               自动识别现有栏目。
+
+               将来启用 Teaching 时，
+               取消导航及正文两处注释即可。
             */
 
             const sections =
@@ -1315,11 +2264,12 @@
                     section => section.id
                 );
 
+
             let current =
                 window.location.hash.slice(1);
 
 
-            /* 兼容原网页的 Data 链接 */
+            /* 兼容原网页 Data 链接 */
 
             if (current === "data") {
 
@@ -1334,7 +2284,7 @@
             }
 
 
-            /* 默认显示 Home */
+            /* 默认进入 Home */
 
             if (!sections.includes(current)) {
 
@@ -1343,7 +2293,11 @@
             }
 
 
-            /* 更新右侧正文 */
+            currentSection =
+                current;
+
+
+            /* 更新正文 */
 
             pageSections.forEach(section => {
 
@@ -1353,7 +2307,7 @@
             });
 
 
-            /* 更新导航栏选中状态 */
+            /* 更新导航选中状态 */
 
             navigationLinks.forEach(link => {
 
@@ -1383,28 +2337,37 @@
             });
 
 
-            /* 左侧铭牌展开与收起 */
+            /*
+               所有栏目均保留：
+
+               Yuntian Li
+               Take a drink + 月牙
+
+               离开 Home 时自动恢复默认状态。
+            */
 
             const isHome =
                 current === "home";
 
 
-            if (!isHome) {
+            if (!isHome && revealed) {
 
-                /* 离开 Home 时同时关闭彩蛋 */
-
-                setEggExpanded(false);
+                showMagic(false, animate);
 
             }
 
 
-            setExpanded(
-                homeExtension,
-                isHome
+            plaque.classList.toggle(
+                "away",
+                !isHome
             );
 
 
-            /* 切换栏目后返回页面顶部 */
+            drink.disabled =
+                !isHome;
+
+
+            /* 返回页面顶部 */
 
             window.scrollTo(0, 0);
 
@@ -1412,7 +2375,7 @@
 
 
         /* ======================================== */
-        /* 05. 标题与导航栏点击事件                  */
+        /* 11. 标题及导航链接                        */
         /* ======================================== */
 
         pageLinks.forEach(link => {
@@ -1422,8 +2385,10 @@
                 function(event) {
 
                     /*
-                       保留 Ctrl / Command 点击、
-                       Shift 点击等浏览器默认功能。
+                       保留浏览器原生的：
+                       Ctrl / Command 点击
+                       Shift 点击
+                       新标签页等操作
                     */
 
                     if (
@@ -1438,12 +2403,18 @@
 
                     }
 
+
                     event.preventDefault();
+
 
                     const target =
                         this.getAttribute("href");
 
-                    if (window.location.hash !== target) {
+
+                    if (
+                        window.location.hash !==
+                        target
+                    ) {
 
                         window.history.pushState(
                             null,
@@ -1452,6 +2423,7 @@
                         );
 
                     }
+
 
                     showSection();
 
@@ -1462,33 +2434,50 @@
 
 
         /* ======================================== */
-        /* 06. 页面初始化与浏览器历史记录            */
+        /* 12. 初始化与浏览器历史记录                */
         /* ======================================== */
 
         document.addEventListener(
             "DOMContentLoaded",
-            showSection
+            function() {
+
+                showMagic(false, false);
+
+                showSection(false);
+
+            }
         );
+
 
         window.addEventListener(
             "hashchange",
-            showSection
+            function() {
+
+                showSection();
+
+            }
         );
+
 
         window.addEventListener(
             "popstate",
-            showSection
+            function() {
+
+                showSection();
+
+            }
         );
 
 
         /* ======================================== */
-        /* 07. 彩蛋答案验证                          */
+        /* 13. 原有彩蛋验证与跳转                    */
         /* ======================================== */
 
         function check() {
 
             const pass =
                 passInput.value;
+
 
             if (
                 pass === "10.1" ||
@@ -1510,7 +2499,10 @@
         }
 
 
-        /* Confirm 按钮与 Enter 回车统一处理 */
+        /*
+           Confirm 按钮与 Enter 回车
+           使用同一提交事件。
+        */
 
         eggForm.addEventListener(
             "submit",
