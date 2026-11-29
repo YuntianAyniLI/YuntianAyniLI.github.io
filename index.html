@@ -352,6 +352,8 @@
         display: grid;
         grid-template-columns: 0fr;
 
+        min-width: 0;
+
         opacity: 0;
 
         transition:
@@ -491,6 +493,11 @@
         cursor: default;
     }
 
+    .drink:disabled {
+        opacity: 1;
+        color: var(--primary-color);
+    }
+
 
     /* ======================================== */
     /* 11. 单层古典曲线边框                      */
@@ -590,6 +597,8 @@
     .poem-clip {
         display: grid;
         grid-template-columns: 0fr;
+
+        min-width: 0;
 
         opacity: 0;
 
@@ -1150,8 +1159,22 @@
 
 
     /* ======================================== */
-    /* 24. 无障碍：减少动画                       */
+    /* 24. 无动画状态与无障碍                    */
     /* ======================================== */
+
+    /*
+       直接打开 #noria 时，
+       可以立即显示完整藏书票，
+       而不必重新播放显影动画。
+    */
+
+    .plaque.no-animation,
+    .plaque.no-animation *,
+    .plaque.no-animation *::before,
+    .plaque.no-animation *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1183,7 +1206,9 @@
             <aside class="plaque" id="plaque">
 
 
-                <!-- Perpetual Noria：翻书显影 -->
+                <!-- ======================================== -->
+                <!-- Perpetual Noria：独立显影入口             -->
+                <!-- ======================================== -->
 
                 <div
                     id="brand-area"
@@ -1196,7 +1221,12 @@
 
                         <h1 class="brand-title">
 
-                            <a href="#home" data-section="home">
+                            <!--
+                                #noria 指向显影后的 Home，
+                                不再指向普通 #home。
+                            -->
+
+                            <a href="#noria" data-route="noria">
                                 Perpetual Noria
                             </a>
 
@@ -1457,6 +1487,7 @@
 
                         <a
                             href="#home"
+                            data-route="home"
                             data-section="home"
                             class="active"
                             aria-current="page"
@@ -1466,6 +1497,7 @@
 
                         <a
                             href="#research"
+                            data-route="research"
                             data-section="research"
                         >
                             Research
@@ -1474,6 +1506,7 @@
                         <!--
                         <a
                             href="#teaching"
+                            data-route="teaching"
                             data-section="teaching"
                         >
                             Teaching
@@ -1482,6 +1515,7 @@
 
                         <a
                             href="#spring"
+                            data-route="spring"
                             data-section="spring"
                         >
                             Spring
@@ -1496,6 +1530,7 @@
 
                         <a
                             href="#wells"
+                            data-route="wells"
                             data-section="wells"
                         >
                             Wells
@@ -1513,7 +1548,11 @@
                 <main class="main-content">
 
 
-                    <!-- Home -->
+                    <!--
+                        普通 Home 与显影后的 #noria
+                        共享同一份 Home 正文，
+                        不需要重复维护内容。
+                    -->
 
                     <section
                         id="home"
@@ -1662,7 +1701,7 @@
 
         const pageLinks =
             document.querySelectorAll(
-                "a[data-section]"
+                "a[data-route]"
             );
 
         const pageSections =
@@ -1679,6 +1718,23 @@
         /* ======================================== */
         /* 02. 全局交互状态                          */
         /* ======================================== */
+
+        /*
+           currentRoute 表示实际 URL 状态：
+
+           home     = 普通 Home
+           noria    = 显影 Home
+           research = Research
+           spring   = Spring
+           wells    = Wells
+
+           currentSection 表示正文栏目。
+
+           因此 #home 与 #noria 的
+           currentSection 都是 home。
+        */
+
+        let currentRoute = null;
 
         let currentSection = "home";
 
@@ -1969,8 +2025,9 @@
 
 
             /*
-               固定最终文字的占位宽度，
-               避免逐字输入时整行不断左右晃动。
+               固定最终文字占位宽度，
+               保证文字从左向右逐字出现，
+               而不是随着输入反复居中。
             */
 
             const measuringCanvas =
@@ -2105,6 +2162,16 @@
         /* 09. 藏书票显影与恢复                      */
         /* ======================================== */
 
+        /*
+           showMagic 只负责视觉状态，
+           不负责修改 URL。
+
+           URL 统一由 navigateTo 管理。
+
+           这样可以避免 URL、导航栏
+           与藏书票状态之间出现冲突。
+        */
+
         function showMagic(
             isOpen,
             animate = true
@@ -2118,11 +2185,8 @@
 
 
             /*
-               开启：
-               古典边框散成细沙。
-
-               关闭：
-               粒子反向聚拢。
+               开启：古典边框沙化飞散。
+               关闭：粒子反向聚拢。
             */
 
             if (
@@ -2153,11 +2217,14 @@
                     "magic"
                 );
 
-                if (animate) {
+                if (
+                    animate &&
+                    !wasRevealed
+                ) {
 
                     typeIdentity();
 
-                } else {
+                } else if (!animate) {
 
                     stopTyping();
 
@@ -2218,62 +2285,35 @@
         }
 
 
-        /* Take a drink 点击事件 */
-
-        drink.addEventListener(
-            "click",
-            function() {
-
-                /*
-                   仅 Home 可以触发显影。
-
-                   其他栏目保留未显影的藏书票。
-                */
-
-                if (
-                    currentSection !== "home"
-                ) {
-
-                    return;
-
-                }
-
-                showMagic(!revealed);
-
-            }
-        );
-
-
         /* ======================================== */
-        /* 10. 页面切换                              */
+        /* 10. URL 路由识别                          */
         /* ======================================== */
 
-        function showSection(
-            animate = true
-        ) {
+        /*
+           所有有效栏目自动从 HTML 读取。
 
-            /*
-               自动识别现有栏目。
+           noria 是一个独立路由，
+           但共享 home 的正文。
 
-               将来启用 Teaching 时，
-               取消导航及正文两处注释即可。
-            */
+           data 保留为 spring 的旧地址。
+        */
+
+        function getRoute() {
 
             const sections =
                 Array.from(pageSections).map(
                     section => section.id
                 );
 
-
-            let current =
+            let route =
                 window.location.hash.slice(1);
 
 
-            /* 兼容原网页 Data 链接 */
+            /* 兼容原网页的 Data 链接 */
 
-            if (current === "data") {
+            if (route === "data") {
 
-                current = "spring";
+                route = "spring";
 
                 window.history.replaceState(
                     null,
@@ -2284,17 +2324,77 @@
             }
 
 
-            /* 默认进入 Home */
+            /* 显影后的 Home */
 
-            if (!sections.includes(current)) {
+            if (route === "noria") {
 
-                current = "home";
+                return {
+                    route: "noria",
+                    section: "home",
+                    revealed: true
+                };
 
             }
 
 
+            /*
+               空 hash 或无效地址，
+               一律返回普通 Home。
+            */
+
+            if (!sections.includes(route)) {
+
+                route = "home";
+
+            }
+
+
+            return {
+                route: route,
+                section: route,
+                revealed: false
+            };
+
+        }
+
+
+        /* ======================================== */
+        /* 11. 根据 URL 更新整个页面                 */
+        /* ======================================== */
+
+        function renderRoute(
+            animate = true
+        ) {
+
+            const target =
+                getRoute();
+
+
+            /*
+               防止 popstate 和 hashchange
+               对同一个地址重复触发动画。
+            */
+
+            if (
+                currentRoute === target.route &&
+                currentSection === target.section &&
+                revealed === target.revealed
+            ) {
+
+                return;
+
+            }
+
+
+            const previousSection =
+                currentSection;
+
+
+            currentRoute =
+                target.route;
+
             currentSection =
-                current;
+                target.section;
 
 
             /* 更新正文 */
@@ -2302,17 +2402,22 @@
             pageSections.forEach(section => {
 
                 section.hidden =
-                    section.id !== current;
+                    section.id !==
+                    currentSection;
 
             });
 
 
-            /* 更新导航选中状态 */
+            /*
+               #noria 与 #home 使用相同正文，
+               因此两种状态下 Home 均为选中。
+            */
 
             navigationLinks.forEach(link => {
 
                 const isActive =
-                    link.dataset.section === current;
+                    link.dataset.section ===
+                    currentSection;
 
                 link.classList.toggle(
                     "active",
@@ -2337,46 +2442,178 @@
             });
 
 
-            /*
-               所有栏目均保留：
-
-               Yuntian Li
-               Take a drink + 月牙
-
-               离开 Home 时自动恢复默认状态。
-            */
+            /* 判断是否为 Home 正文 */
 
             const isHome =
-                current === "home";
+                currentSection === "home";
 
 
-            if (!isHome && revealed) {
+            /*
+               所有页面保留默认藏书票。
 
-                showMagic(false, animate);
-
-            }
-
+               仅 Home 的两种状态
+               允许使用显影机关。
+            */
 
             plaque.classList.toggle(
                 "away",
                 !isHome
             );
 
-
             drink.disabled =
                 !isHome;
 
 
-            /* 返回页面顶部 */
+            /*
+               根据 URL 决定显影状态。
 
-            window.scrollTo(0, 0);
+               直接打开 #noria：
+               立即显示完整藏书票。
+
+               点击 Take a drink：
+               播放显影或恢复动画。
+            */
+
+            if (!animate) {
+
+                plaque.classList.add(
+                    "no-animation"
+                );
+
+            }
+
+
+            showMagic(
+                target.revealed,
+                animate
+            );
+
+
+            if (!animate) {
+
+                /*
+                   强制完成样式计算后，
+                   恢复后续动画功能。
+                */
+
+                void plaque.offsetHeight;
+
+                plaque.classList.remove(
+                    "no-animation"
+                );
+
+            }
+
+
+            /*
+               仅实际切换正文栏目时回到顶部。
+
+               #home 与 #noria 之间切换，
+               不强制改变滚动位置。
+            */
+
+            if (
+                previousSection !==
+                currentSection
+            ) {
+
+                window.scrollTo(0, 0);
+
+            }
 
         }
 
 
         /* ======================================== */
-        /* 11. 标题及导航链接                        */
+        /* 12. 统一导航函数                          */
         /* ======================================== */
+
+        /*
+           通过 pushState 将状态记录到浏览器。
+
+           因此浏览器前进、后退能够恢复
+           对应的正文和显影状态。
+        */
+
+        function navigateTo(
+            route,
+            animate = true
+        ) {
+
+            const target =
+                "#" + route;
+
+
+            if (
+                window.location.hash !==
+                target
+            ) {
+
+                window.history.pushState(
+                    null,
+                    "",
+                    target
+                );
+
+            }
+
+
+            renderRoute(animate);
+
+        }
+
+
+        /* ======================================== */
+        /* 13. Take a drink 点击事件                 */
+        /* ======================================== */
+
+        drink.addEventListener(
+            "click",
+            function() {
+
+                if (
+                    currentSection !== "home"
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                   未显影：
+                   #home -> #noria
+
+                   已显影：
+                   #noria -> #home
+                */
+
+                if (revealed) {
+
+                    navigateTo("home");
+
+                } else {
+
+                    navigateTo("noria");
+
+                }
+
+            }
+        );
+
+
+        /* ======================================== */
+        /* 14. 标题及导航链接                        */
+        /* ======================================== */
+
+        /*
+           普通 Home 指向 #home。
+
+           Perpetual Noria 指向 #noria。
+
+           Ctrl / Command 点击标题时，
+           可直接在新标签页打开显影后的 Home。
+        */
 
         pageLinks.forEach(link => {
 
@@ -2407,25 +2644,11 @@
                     event.preventDefault();
 
 
-                    const target =
-                        this.getAttribute("href");
+                    const route =
+                        this.dataset.route;
 
 
-                    if (
-                        window.location.hash !==
-                        target
-                    ) {
-
-                        window.history.pushState(
-                            null,
-                            "",
-                            target
-                        );
-
-                    }
-
-
-                    showSection();
+                    navigateTo(route);
 
                 }
             );
@@ -2434,43 +2657,63 @@
 
 
         /* ======================================== */
-        /* 12. 初始化与浏览器历史记录                */
+        /* 15. 初始化与浏览器历史记录                */
         /* ======================================== */
 
         document.addEventListener(
             "DOMContentLoaded",
             function() {
 
-                showMagic(false, false);
+                /*
+                   直接访问网站根目录：
+                   普通 Home。
 
-                showSection(false);
+                   直接访问 /#home：
+                   普通 Home。
+
+                   直接访问 /#noria：
+                   显影后的 Home。
+
+                   首次载入不播放动画。
+                */
+
+                renderRoute(false);
 
             }
         );
 
+
+        /*
+           处理手动修改 URL hash，
+           或浏览器内部链接变化。
+        */
 
         window.addEventListener(
             "hashchange",
             function() {
 
-                showSection();
+                renderRoute(true);
 
             }
         );
 
 
+        /*
+           浏览器前进、后退。
+        */
+
         window.addEventListener(
             "popstate",
             function() {
 
-                showSection();
+                renderRoute(true);
 
             }
         );
 
 
         /* ======================================== */
-        /* 13. 原有彩蛋验证与跳转                    */
+        /* 16. 原有彩蛋验证与跳转                    */
         /* ======================================== */
 
         function check() {
