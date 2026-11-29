@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -16,16 +16,17 @@
     /* ======================================== */
 
     :root {
+
         --primary-color: #500650;
         --muted-color: #555555;
-
         --border-color: #32B2AA;
+
         --plaque-color: #CCCCFF;
         --shadow-color: #E0DCFF;
         --background-color: #F8FCFB;
+
         --text-color: #000000;
         --hidden-color: #C6C6FA;
-
         --moon-color: #FFF2AE;
 
         /* 页面尺寸 */
@@ -53,13 +54,15 @@
         --egg-font-size: 12px;
         --egg-question-font-size: 14px;
 
-        /* 动画 */
+        /* 动画参数 */
 
         --expand-duration: 0.65s;
         --page-turn-duration: 0.85s;
-        --poem-duration: 0.85s;
+        --poem-duration: 1.65s;
+        --sand-duration: 1.9s;
 
         --expand-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+
     }
 
 
@@ -68,30 +71,43 @@
     /* ======================================== */
 
     @font-face {
+
         font-family: 'HYChangLiSongKeBenTrad';
-        src: url('fonts/HYChangLiSongKeBenTrad.ttf') format('truetype');
+
+        src: url('fonts/HYChangLiSongKeBenTrad.ttf')
+             format('truetype');
+
         font-weight: normal;
         font-style: normal;
         font-display: swap;
+
     }
 
     @font-face {
+
         font-family: 'ZYSongKeBen';
-        src: url('fonts/ZYSongKeBen.otf') format('opentype');
+
+        src: url('fonts/ZYSongKeBen.otf')
+             format('opentype');
+
         font-weight: normal;
         font-style: normal;
         font-display: swap;
+
     }
 
     body *:lang(zh),
     body *:lang(zh-CN),
     body *:lang(zh-TW),
     .fallback-font {
-        font-family: 'HYChangLiSongKeBenTrad',
-                     'ZYSongKeBen',
-                     "Times New Roman",
-                     Times,
-                     serif;
+
+        font-family:
+            'HYChangLiSongKeBenTrad',
+            'ZYSongKeBen',
+            "Times New Roman",
+            Times,
+            serif;
+
     }
 
 
@@ -104,6 +120,7 @@
     }
 
     body {
+
         margin: 0;
         min-height: 100vh;
 
@@ -112,11 +129,14 @@
 
         background-color: var(--background-color);
         color: var(--text-color);
+
     }
 
     a {
+
         color: var(--primary-color);
         text-decoration: none;
+
     }
 
     button,
@@ -134,8 +154,10 @@
 
     a:focus-visible,
     button:focus-visible {
+
         outline: 1px dotted var(--primary-color);
         outline-offset: 4px;
+
     }
 
 
@@ -144,14 +166,17 @@
     /* ======================================== */
 
     .site-shell {
+
         width: 100%;
         min-height: 100vh;
 
         display: flex;
         flex-direction: column;
+
     }
 
     .site-layout {
+
         position: relative;
 
         display: grid;
@@ -164,6 +189,7 @@
 
         flex: 1;
         min-height: 400px;
+
     }
 
 
@@ -172,6 +198,7 @@
     /* ======================================== */
 
     .plaque {
+
         position: relative;
         z-index: 2;
 
@@ -185,13 +212,12 @@
 
         text-align: center;
 
-        /* 整张藏书票共用连续投影 */
-
         box-shadow:
             var(--shadow-x)
             var(--shadow-y)
             var(--shadow-blur)
             var(--shadow-color);
+
     }
 
 
@@ -200,28 +226,35 @@
     /* ======================================== */
 
     .expandable {
+
         display: grid;
         grid-template-rows: 0fr;
 
         opacity: 0;
 
         transition:
+
             grid-template-rows
             var(--expand-duration)
             var(--expand-easing),
 
             opacity
             0.5s ease;
+
     }
 
     .expandable.is-open {
+
         grid-template-rows: 1fr;
         opacity: 1;
+
     }
 
     .expandable-inner {
+
         min-height: 0;
         overflow: hidden;
+
     }
 
 
@@ -230,15 +263,18 @@
     /* ======================================== */
 
     .brand-area {
+
         display: grid;
         grid-template-rows: 0fr;
 
         perspective: 500px;
 
         transition:
+
             grid-template-rows
             var(--page-turn-duration)
             var(--expand-easing);
+
     }
 
     .brand-area .expandable-inner {
@@ -246,6 +282,7 @@
     }
 
     .brand-title {
+
         display: block;
 
         margin: 0;
@@ -267,17 +304,21 @@
         opacity: 0;
 
         transition:
+
             transform
             var(--page-turn-duration)
             cubic-bezier(0.18, 0.7, 0.3, 1),
 
             opacity
             0.6s ease;
+
     }
 
     .brand-title a {
+
         color: inherit;
         text-decoration: none;
+
     }
 
     .plaque.magic .brand-area {
@@ -285,17 +326,33 @@
     }
 
     .plaque.magic .brand-title {
+
         transform: rotateX(0deg);
         opacity: 1;
+
     }
 
 
     /* ======================================== */
-    /* 08. 作者姓名与身份                        */
+    /* 08. 作者姓名与 FACIEBAT 署名              */
     /* ======================================== */
 
+    /*
+        未显影：
+
+        Yuntian Li
+        首字母大写，粗体。
+
+        显影：
+
+        YUNTIAN LI FACIEBAT
+        全部大写，常规字重。
+    */
+
     .identity {
+
         display: flex;
+
         justify-content: center;
         align-items: center;
 
@@ -307,25 +364,22 @@
         white-space: nowrap;
 
         transition:
+
             padding
             var(--expand-duration)
             var(--expand-easing);
+
     }
 
     .plaque.magic .identity {
+
+        font-size: min(var(--name-font-size), 1.8vw);
         padding-top: 10px;
+
     }
 
-    /*
-       默认状态：
-       Yuntian Li 加粗。
-
-       显影状态：
-       Millwright: Yuntian Li
-       两者完全相同的常规字重。
-    */
-
     .name-group {
+
         display: flex;
 
         justify-content: center;
@@ -334,6 +388,7 @@
         min-height: 1.5em;
 
         font-weight: 700;
+
     }
 
     .plaque.magic .name-group {
@@ -341,14 +396,21 @@
     }
 
     .personal-name {
+
         font: inherit;
         flex-shrink: 0;
+
+    }
+
+    .plaque.magic .personal-name {
+        text-transform: uppercase;
     }
 
 
-    /* Millwright 的收起动画 */
+    /* FACIEBAT 后缀的展开和收缩 */
 
     .role-clip {
+
         display: grid;
         grid-template-columns: 0fr;
 
@@ -357,39 +419,49 @@
         opacity: 0;
 
         transition:
+
             grid-template-columns
             var(--expand-duration)
             var(--expand-easing),
 
             opacity
             0.35s ease;
+
     }
 
     .role-inner {
+
         min-width: 0;
         overflow: hidden;
 
         white-space: nowrap;
+
     }
 
     .role-inner span {
+
         display: inline-block;
-        padding-right: 0.25em;
+
+        padding-left: 0.25em;
 
         font: inherit;
+
     }
 
     .plaque.magic .role-clip {
+
         grid-template-columns: 1fr;
         opacity: 1;
+
     }
 
 
     /* ======================================== */
-    /* 09. 打字机动画                            */
+    /* 09. 完整署名打字机动画                    */
     /* ======================================== */
 
     .typed-name {
+
         display: none;
 
         position: relative;
@@ -397,7 +469,9 @@
         min-height: 1.5em;
 
         font-weight: 400;
+
         white-space: nowrap;
+
     }
 
     .identity.is-typing .name-group {
@@ -409,6 +483,7 @@
     }
 
     .typed-name.cursor::after {
+
         content: "";
 
         display: inline-block;
@@ -421,12 +496,15 @@
         background-color: var(--primary-color);
 
         animation: cursor-blink 0.65s step-end infinite;
+
     }
 
     @keyframes cursor-blink {
+
         50% {
             opacity: 0;
         }
+
     }
 
 
@@ -435,6 +513,7 @@
     /* ======================================== */
 
     .slogan {
+
         display: flex;
 
         justify-content: center;
@@ -447,9 +526,11 @@
         font-size: var(--tagline-font-size);
 
         white-space: nowrap;
+
     }
 
     .drink {
+
         position: relative;
 
         display: inline-flex;
@@ -474,36 +555,52 @@
         cursor: pointer;
 
         transition:
+
             padding
             var(--expand-duration)
             var(--expand-easing);
-    }
 
-    .plaque.magic .drink {
-        padding-left: 0;
-        padding-right: 7px;
     }
 
     /*
-       其他学术栏目保持默认状态，
-       不触发显影。
+        显影时缓慢向左移动。
+
+        收起时直接回到中心，
+        不播放反向的风沙动画。
     */
+
+    .plaque:not(.magic) .drink,
+    .plaque:not(.magic) .frame-right {
+        transition: none;
+    }
+
+    .plaque.magic .drink {
+
+        transition-duration: var(--poem-duration);
+
+        padding-left: 0;
+        padding-right: 7px;
+
+    }
 
     .plaque.away .drink {
         cursor: default;
     }
 
     .drink:disabled {
+
         opacity: 1;
         color: var(--primary-color);
+
     }
 
 
     /* ======================================== */
-    /* 11. 单层古典曲线边框                      */
+    /* 11. 古典曲线边框及风沙消散                */
     /* ======================================== */
 
     .ornament {
+
         position: absolute;
 
         inset: 0;
@@ -514,9 +611,11 @@
         overflow: visible;
 
         pointer-events: none;
+
     }
 
     .ornament-path {
+
         fill: none;
 
         stroke: var(--primary-color);
@@ -525,21 +624,32 @@
         stroke-linecap: round;
         stroke-linejoin: round;
 
-        transition: opacity 0.4s ease;
+        transition:
+
+            opacity
+            var(--sand-duration)
+            ease-out;
+
+    }
+
+    .plaque:not(.magic) .ornament-path {
+        transition: none;
     }
 
     .plaque.magic .ornament-path {
         opacity: 0;
     }
 
-    /*
-       右侧边缘单独存在。
 
-       显影时其他边框消散，
-       右侧边缘保留为中英文分隔线。
+    /*
+        边框右侧独立存在。
+
+        显影时转化为中英文分隔线，
+        不参与风沙消散。
     */
 
     .frame-right {
+
         position: absolute;
 
         top: calc(50% - 5px);
@@ -554,13 +664,20 @@
         pointer-events: none;
 
         transition:
+
             top var(--expand-duration),
+
             bottom var(--expand-duration);
+
     }
 
     .plaque.magic .frame-right {
+
+        transition-duration: var(--poem-duration);
+
         top: calc(50% - 0.5em);
         bottom: calc(50% - 0.5em);
+
     }
 
     .grain {
@@ -573,16 +690,19 @@
     /* ======================================== */
 
     .moon {
+
         width: 11px;
         height: 12px;
 
         flex-shrink: 0;
 
         filter:
+
             drop-shadow(
                 0 0 1.5px
                 var(--moon-color)
             );
+
     }
 
     .moon path {
@@ -591,10 +711,11 @@
 
 
     /* ======================================== */
-    /* 13. 中文诗句滑出动画                      */
+    /* 13. 中文题词显影                          */
     /* ======================================== */
 
     .poem-clip {
+
         display: grid;
         grid-template-columns: 0fr;
 
@@ -603,20 +724,25 @@
         opacity: 0;
 
         transition:
+
             grid-template-columns
             var(--poem-duration)
             var(--expand-easing),
 
             opacity
             0.5s ease;
+
     }
 
     .poem-window {
+
         min-width: 0;
         overflow: hidden;
+
     }
 
     .poem {
+
         display: block;
 
         padding-left: 0.5em;
@@ -628,18 +754,36 @@
         transform: translateX(-100%);
 
         transition:
+
             transform
             var(--poem-duration)
             var(--expand-easing);
+
     }
 
     .plaque.magic .poem-clip {
+
         grid-template-columns: 1fr;
         opacity: 1;
+
     }
 
     .plaque.magic .poem {
         transform: translateX(0);
+    }
+
+    /*
+        收起时中文题词立即消失。
+
+        不播放中文向左退回的动画。
+        Take a drink 直接回到中央。
+    */
+
+    .plaque:not(.magic) .poem-clip,
+    .plaque:not(.magic) .poem {
+
+        transition: none;
+
     }
 
 
@@ -652,6 +796,7 @@
     }
 
     .egg-title {
+
         display: block;
 
         width: 100%;
@@ -665,51 +810,60 @@
         color: var(--hidden-color);
 
         background: transparent;
-
         border: none;
 
         cursor: pointer;
         user-select: none;
 
         transition: color 0.2s ease;
+
     }
 
     .egg-title:hover,
     .egg-title:focus-visible,
     .egg-title[aria-expanded="true"] {
+
         color: var(--primary-color);
+
     }
 
 
     /* ======================================== */
-    /* 15. 彩蛋表单：紧凑版                      */
+    /* 15. 彩蛋表单                              */
     /* ======================================== */
 
     .easter-egg-form {
+
         padding: 0 5px 15px;
 
         font-size: var(--egg-font-size);
+
     }
 
     .easter-egg-form p {
+
         margin: 6px 0;
 
         font-size: var(--egg-font-size);
         line-height: 1.4;
 
         color: var(--primary-color);
+
     }
 
     .easter-egg-form .egg-question {
+
         margin: 7px 0;
 
         font-size: var(--egg-question-font-size);
+
     }
 
 
-    /* 输入框：采用藏书票阴影色 */
+    /* 输入框 */
 
     .egg-input {
+
         width: 140px;
         max-width: 90%;
 
@@ -719,22 +873,25 @@
         line-height: 1.3;
 
         color: var(--primary-color);
-
         background-color: var(--shadow-color);
 
         border: 1px solid var(--primary-color);
         border-radius: 0;
+
     }
 
     .egg-input:focus {
+
         outline: 1px solid var(--primary-color);
         outline-offset: 1px;
+
     }
 
 
     /* Confirm / Reset */
 
     .egg-buttons {
+
         display: flex;
 
         justify-content: center;
@@ -745,9 +902,11 @@
         gap: 7px;
 
         margin-top: 8px;
+
     }
 
     .egg-buttons button {
+
         padding: 3px 11px;
 
         font-size: var(--egg-font-size);
@@ -762,8 +921,11 @@
         cursor: pointer;
 
         transition:
+
             background-color 0.15s ease,
+
             color 0.15s ease;
+
     }
 
     .egg-buttons button:hover {
@@ -780,6 +942,7 @@
     }
 
     .top-navigation {
+
         height: var(--header-height);
 
         display: flex;
@@ -790,15 +953,19 @@
         padding: 0 24px 0 20px;
 
         border-bottom: 1px solid var(--border-color);
+
     }
 
 
     /*
-       主要导航以整个网页为居中基准，
-       包括左侧藏书票。
+        Home、Research、Spring
+        以整个网页为居中基准。
+
+        Wells 独立靠右。
     */
 
     .navigation-primary {
+
         position: absolute;
 
         top: 0;
@@ -816,12 +983,11 @@
         gap: var(--navigation-gap);
 
         white-space: nowrap;
+
     }
 
-
-    /* Wells 独立靠右 */
-
     .navigation-secondary {
+
         display: flex;
 
         flex-shrink: 0;
@@ -830,9 +996,11 @@
         justify-content: flex-end;
 
         margin-left: auto;
+
     }
 
     .top-navigation a {
+
         display: block;
 
         padding: 6px 0;
@@ -848,20 +1016,27 @@
         border-bottom: 2px solid transparent;
 
         transition:
+
             color 0.15s ease,
+
             border-color 0.15s ease;
+
     }
 
     .top-navigation a:hover {
+
         border-bottom-color: var(--border-color);
+
     }
 
     .top-navigation a.active {
+
         font-weight: bold;
 
         border-bottom-color: var(--border-color);
 
         background-color: transparent;
+
     }
 
 
@@ -870,11 +1045,13 @@
     /* ======================================== */
 
     .main-content {
+
         min-height: 280px;
 
         padding: 30px 50px;
 
         background-color: var(--background-color);
+
     }
 
     .section {
@@ -882,18 +1059,22 @@
     }
 
     .section h2 {
+
         margin: 0 0 20px;
 
         font-size: 24px;
         font-weight: normal;
 
         color: var(--primary-color);
+
     }
 
     .section p,
     .section li {
+
         font-size: var(--body-font-size);
         line-height: 1.7;
+
     }
 
     #home p {
@@ -906,6 +1087,7 @@
     /* ======================================== */
 
     .footer {
+
         margin: 40px 40px 0;
 
         padding: 20px 0;
@@ -918,10 +1100,19 @@
 
         font-size: 14px;
         line-height: 1.6;
+
     }
 
     .footer p {
         margin: 8px 0;
+    }
+
+    .footer-item {
+        display: inline;
+    }
+
+    .footer-separator {
+        padding: 0 0.35em;
     }
 
 
@@ -932,6 +1123,7 @@
     @media screen and (max-width: 1100px) {
 
         :root {
+
             --header-height: 100px;
             --navigation-gap: 24px;
 
@@ -940,16 +1132,21 @@
             --brand-font-size: clamp(22px, 2.5vw, 30px);
             --name-font-size: clamp(17px, 2vw, 24px);
             --tagline-font-size: clamp(11px, 1.25vw, 15px);
+
         }
 
         .plaque {
+
             padding-left: 8px;
             padding-right: 8px;
+
         }
 
         .top-navigation {
+
             padding-left: 16px;
             padding-right: 16px;
+
         }
 
         .main-content {
@@ -966,6 +1163,7 @@
     @media screen and (max-width: 768px) {
 
         :root {
+
             --plaque-width: 100%;
             --header-height: 95px;
 
@@ -980,19 +1178,24 @@
             --tagline-font-size: 16px;
 
             --navigation-font-size: 16px;
+
         }
 
         .site-layout {
+
             grid-template-columns: minmax(0, 1fr);
 
             min-height: 350px;
+
         }
 
         .plaque {
+
             width: 100%;
 
             padding-left: 18px;
             padding-right: 18px;
+
         }
 
         .identity {
@@ -1000,13 +1203,15 @@
         }
 
         .plaque.magic .identity {
+
+            font-size: var(--name-font-size);
+
             padding-top: 8px;
+
         }
 
-
-        /* 导航优先保持单行 */
-
         .top-navigation {
+
             position: relative;
 
             height: auto;
@@ -1020,9 +1225,11 @@
 
             column-gap: 14px;
             row-gap: 6px;
+
         }
 
         .navigation-primary {
+
             position: static;
 
             top: auto;
@@ -1039,9 +1246,11 @@
 
             align-items: center;
             justify-content: center;
+
         }
 
         .navigation-secondary {
+
             flex: 0 0 auto;
 
             width: auto;
@@ -1049,12 +1258,15 @@
             margin-left: auto;
 
             justify-content: flex-end;
+
         }
 
         .main-content {
+
             min-height: 220px;
 
             padding: 25px 20px;
+
         }
 
         .section h2 {
@@ -1062,14 +1274,19 @@
         }
 
         .footer {
+
             margin: 25px 20px 0;
 
             font-size: 13px;
+
         }
 
         .easter-egg-form {
+
             max-width: 300px;
+
             margin: 0 auto;
+
         }
 
     }
@@ -1082,6 +1299,7 @@
     @media screen and (max-width: 480px) {
 
         :root {
+
             --navigation-gap: clamp(8px, 4vw, 20px);
 
             --brand-font-size: 26px;
@@ -1090,19 +1308,30 @@
 
             --navigation-font-size: 15px;
             --body-font-size: 15px;
+
+        }
+
+        .plaque.magic .identity {
+
+            font-size: min(var(--name-font-size), 6vw);
+
         }
 
         .top-navigation {
+
             padding-left: 10px;
             padding-right: 10px;
 
             column-gap: 12px;
             row-gap: 4px;
+
         }
 
         .plaque {
+
             padding-left: 10px;
             padding-right: 10px;
+
         }
 
         .main-content {
@@ -1123,23 +1352,29 @@
     @media screen and (max-width: 340px) {
 
         :root {
+
             --navigation-gap: 8px;
 
             --brand-font-size: 24px;
             --name-font-size: 21px;
             --tagline-font-size: 12px;
+
         }
 
         .plaque {
+
             padding-left: 7px;
             padding-right: 7px;
+
         }
 
         .top-navigation {
+
             padding-left: 8px;
             padding-right: 8px;
 
             column-gap: 8px;
+
         }
 
     }
@@ -1152,7 +1387,9 @@
     @media (hover: none) {
 
         .egg-title:active {
+
             color: var(--primary-color);
+
         }
 
     }
@@ -1163,17 +1400,19 @@
     /* ======================================== */
 
     /*
-       直接打开 #noria 时，
-       可以立即显示完整藏书票，
-       而不必重新播放显影动画。
+        直接访问 #noria 时立即显示完整藏书票。
+
+        不重新播放翻书、打字机和风沙动画。
     */
 
     .plaque.no-animation,
     .plaque.no-animation *,
     .plaque.no-animation *::before,
     .plaque.no-animation *::after {
+
         transition: none !important;
         animation: none !important;
+
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1181,8 +1420,10 @@
         *,
         *::before,
         *::after {
+
             transition: none !important;
             animation: none !important;
+
         }
 
     }
@@ -1206,9 +1447,7 @@
             <aside class="plaque" id="plaque">
 
 
-                <!-- ======================================== -->
-                <!-- Perpetual Noria：独立显影入口             -->
-                <!-- ======================================== -->
+                <!-- Perpetual Noria：独立显影入口 -->
 
                 <div
                     id="brand-area"
@@ -1221,11 +1460,6 @@
 
                         <h1 class="brand-title">
 
-                            <!--
-                                #noria 指向显影后的 Home，
-                                不再指向普通 #home。
-                            -->
-
                             <a href="#noria" data-route="noria">
                                 Perpetual Noria
                             </a>
@@ -1237,11 +1471,15 @@
                 </div>
 
 
-                <!-- 姓名及隐藏身份 -->
+                <!-- 作者姓名与 FACIEBAT 署名 -->
 
                 <div class="identity" id="identity">
 
                     <div class="name-group">
+
+                        <span class="personal-name">
+                            Yuntian Li
+                        </span>
 
                         <span
                             class="role-clip"
@@ -1251,19 +1489,16 @@
 
                             <span class="role-inner">
 
-                                <span>Millwright:</span>
+                                <span lang="la">FACIEBAT</span>
 
                             </span>
 
                         </span>
 
-                        <span class="personal-name">
-                            Yuntian Li
-                        </span>
-
                     </div>
 
-                    <!-- 打字机专用文字区域 -->
+
+                    <!-- 完整署名的打字机动画 -->
 
                     <span
                         class="typed-name"
@@ -1274,7 +1509,7 @@
                 </div>
 
 
-                <!-- Take a drink：显影机关 -->
+                <!-- Take a drink 显影机关 -->
 
                 <div class="slogan">
 
@@ -1286,6 +1521,7 @@
                         aria-label="Take a drink"
                         aria-controls="brand-area magic-extra poem-clip"
                     >
+
 
                         <!-- 单层古典曲线边框 -->
 
@@ -1313,7 +1549,8 @@
                                 "
                             />
 
-                            <!-- 沙化粒子容器 -->
+
+                            <!-- 风沙粒子容器 -->
 
                             <g id="particles"></g>
 
@@ -1345,7 +1582,7 @@
                         </svg>
 
 
-                        <!-- 保留的右侧分隔线 -->
+                        <!-- 显影后保留的右侧分隔线 -->
 
                         <span
                             class="frame-right"
@@ -1355,7 +1592,7 @@
                     </button>
 
 
-                    <!-- 中文诗句从分隔线后滑出 -->
+                    <!-- 中文题词 -->
 
                     <span
                         class="poem-clip"
@@ -1380,7 +1617,7 @@
 
 
                 <!-- ======================================== -->
-                <!-- 02. 显影后出现的隐藏彩蛋                  -->
+                <!-- 02. 显影后的隐藏彩蛋                      -->
                 <!-- ======================================== -->
 
                 <div
@@ -1405,7 +1642,7 @@
                             </button>
 
 
-                            <!-- 彩蛋需要再次独立点击展开 -->
+                            <!-- 彩蛋需要独立点击展开 -->
 
                             <div
                                 id="egg-content"
@@ -1548,11 +1785,7 @@
                 <main class="main-content">
 
 
-                    <!--
-                        普通 Home 与显影后的 #noria
-                        共享同一份 Home 正文，
-                        不需要重复维护内容。
-                    -->
+                    <!-- 普通 Home 和显影 Home 共享正文 -->
 
                     <section
                         id="home"
@@ -1577,7 +1810,7 @@
                     </section>
 
 
-                    <!-- Teaching: 暂未开放 -->
+                    <!-- Teaching：暂未开放 -->
 
                     <!--
                     <section
@@ -1629,11 +1862,20 @@
         <footer class="footer">
 
             <p>
-                Last updated by Yuntian Li on September 2025
-            </p>
 
-            <p>
-                © All rights reserved.
+                <span class="footer-item">
+                    Last updated by Yuntian Li in September 2025
+                </span>
+
+                <span
+                    class="footer-separator"
+                    aria-hidden="true"
+                >·</span>
+
+                <span class="footer-item">
+                    With thanks to nattraven for the inspiration.
+                </span>
+
             </p>
 
         </footer>
@@ -1720,18 +1962,15 @@
         /* ======================================== */
 
         /*
-           currentRoute 表示实际 URL 状态：
+            currentRoute 表示实际 URL 状态。
 
-           home     = 普通 Home
-           noria    = 显影 Home
-           research = Research
-           spring   = Spring
-           wells    = Wells
+            home     = 普通 Home
+            noria    = 显影 Home
+            research = Research
+            spring   = Spring
+            wells    = Wells
 
-           currentSection 表示正文栏目。
-
-           因此 #home 与 #noria 的
-           currentSection 都是 home。
+            currentSection 表示正文栏目。
         */
 
         let currentRoute = null;
@@ -1741,9 +1980,11 @@
         let revealed = false;
 
         let typingTimer;
+
         let typingGeneration = 0;
 
         let particleFrame;
+
         let particleGeneration = 0;
 
 
@@ -1769,7 +2010,7 @@
 
 
         /* ======================================== */
-        /* 04. 清除沙化粒子                          */
+        /* 04. 清除旧粒子动画                        */
         /* ======================================== */
 
         function clearParticles() {
@@ -1784,10 +2025,24 @@
 
 
         /* ======================================== */
-        /* 05. 边框沙化与颗粒聚拢                    */
+        /* 05. 边框风沙消散动画                      */
         /* ======================================== */
 
-        function dissolve(reverse = false) {
+        /*
+            显影时：
+
+            沿真实 SVG 边框生成细小粒子。
+
+            粒子逐渐脱离原有边框，
+            随风向外飘散。
+
+            右侧边框不参与消散。
+
+            收起时不反向播放，
+            直接恢复原有边框。
+        */
+
+        function dissolve() {
 
             clearParticles();
 
@@ -1801,14 +2056,10 @@
             const pathLength =
                 ornamentPath.getTotalLength();
 
-            /*
-               粒子沿真实 SVG 曲线生成。
 
-               右侧竖线独立于 SVG 路径，
-               因此不会参与消散。
-            */
+            /* 增加粒子数量，使风沙更加细腻 */
 
-            const particleCount = 220;
+            const particleCount = 340;
 
             const grains = [];
 
@@ -1816,30 +2067,50 @@
             for (let i = 0; i < particleCount; i++) {
 
                 const distance =
+
                     pathLength *
+
                     (i + 0.35 * Math.random()) /
+
                     particleCount;
 
+
                 const point =
+
                     ornamentPath.getPointAtLength(
                         distance
                     );
 
+
                 const grain =
+
                     document.createElementNS(
                         "http://www.w3.org/2000/svg",
                         "circle"
                     );
 
+
+                /* 采用较细小的颗粒 */
+
                 const radius =
-                    0.24 + Math.random() * 0.38;
+
+                    0.16 + Math.random() * 0.30;
 
 
-                grain.setAttribute("cx", point.x);
+                grain.setAttribute(
+                    "cx",
+                    point.x
+                );
 
-                grain.setAttribute("cy", point.y);
+                grain.setAttribute(
+                    "cy",
+                    point.y
+                );
 
-                grain.setAttribute("r", radius);
+                grain.setAttribute(
+                    "r",
+                    radius
+                );
 
                 grain.setAttribute(
                     "fill",
@@ -1848,7 +2119,7 @@
 
                 grain.setAttribute(
                     "opacity",
-                    reverse ? "0" : "0.85"
+                    "0.85"
                 );
 
                 grain.setAttribute(
@@ -1859,29 +2130,44 @@
                 particles.appendChild(grain);
 
 
+                /*
+                    粒子具有统一的偏右风向，
+                    同时存在随机上下浮动。
+
+                    延长随机启动时间及寿命，
+                    让边框逐渐风化，而非瞬间爆散。
+                */
+
                 grains.push({
 
                     node: grain,
 
                     x: point.x,
+
                     y: point.y,
 
                     radius: radius,
 
                     dx:
-                        (Math.random() - 0.3) * 22,
+
+                        8 + Math.random() * 35,
 
                     dy:
+
                         (point.y < 14 ? -1 : 1) *
-                        (5 + Math.random() * 17),
+
+                        (3 + Math.random() * 15),
 
                     delay:
-                        Math.random() * 260,
+
+                        Math.random() * 650,
 
                     life:
-                        450 + Math.random() * 380,
+
+                        1050 + Math.random() * 850,
 
                     phase:
+
                         Math.random() * Math.PI * 2
 
                 });
@@ -1905,60 +2191,102 @@
                 grains.forEach(grain => {
 
                     const progress =
+
                         Math.max(
+
                             0,
+
                             Math.min(
+
                                 1,
+
                                 (
                                     now -
                                     start -
                                     grain.delay
                                 ) / grain.life
+
                             )
+
                         );
 
-                    const t =
-                        reverse
-                        ? 1 - progress
-                        : progress;
+
+                    const t = progress;
+
+
+                    /* 缓慢启动，逐渐随风加速 */
 
                     const ease =
-                        t * t;
+
+                        Math.pow(t, 1.65);
+
+
+                    /* 细微的风向扰动 */
 
                     const sway =
+
                         Math.sin(
-                            t * 5 + grain.phase
+                            t * 7 + grain.phase
                         ) * 3 * t;
 
 
+                    const flutter =
+
+                        Math.cos(
+                            t * 8 + grain.phase
+                        ) * 1.8 * t;
+
+
                     grain.node.setAttribute(
+
                         "cx",
+
                         grain.x +
                         grain.dx * ease +
                         sway
+
                     );
 
+
                     grain.node.setAttribute(
+
                         "cy",
+
                         grain.y +
-                        grain.dy * ease
+                        grain.dy * ease +
+                        flutter
+
                     );
 
+
+                    /* 粒子逐渐缩小 */
+
                     grain.node.setAttribute(
+
                         "r",
+
                         grain.radius *
                         (1 - 0.65 * t)
+
                     );
 
+
+                    /* 粒子逐渐淡出 */
+
                     grain.node.setAttribute(
+
                         "opacity",
+
                         0.85 *
-                        Math.pow(1 - t, 1.25)
+                        Math.pow(1 - t, 1.35)
+
                     );
 
 
                     if (progress < 1) {
+
                         alive = true;
+
                     }
 
                 });
@@ -1967,6 +2295,7 @@
                 if (alive) {
 
                     particleFrame =
+
                         requestAnimationFrame(frame);
 
                 } else {
@@ -1979,6 +2308,7 @@
 
 
             particleFrame =
+
                 requestAnimationFrame(frame);
 
         }
@@ -2006,8 +2336,18 @@
 
 
         /* ======================================== */
-        /* 07. 打字机：仅用于显影                    */
+        /* 07. 完整署名打字机动画                    */
         /* ======================================== */
+
+        /*
+            展开时重新打出完整署名：
+
+            YUNTIAN LI FACIEBAT
+
+            而不是只打出 FACIEBAT。
+
+            收起时不使用打字机。
+        */
 
         function typeIdentity() {
 
@@ -2021,45 +2361,60 @@
                 typingGeneration;
 
             const value =
-                "Millwright: Yuntian Li";
+                "YUNTIAN LI FACIEBAT";
 
 
             /*
-               固定最终文字占位宽度，
-               保证文字从左向右逐字出现，
-               而不是随着输入反复居中。
+                提前测量完整署名的宽度。
+
+                避免逐字输入时整行反复居中，
+                保持真正从左至右的打字效果。
             */
 
             const measuringCanvas =
+
                 document.createElement("canvas");
 
             const context =
+
                 measuringCanvas.getContext("2d");
 
             const identityStyle =
+
                 window.getComputedStyle(identity);
 
 
             if (context) {
 
                 context.font =
+
                     "400 " +
+
                     identityStyle.fontSize +
+
                     " " +
+
                     identityStyle.fontFamily;
 
+
                 typedName.style.width =
+
                     context.measureText(value).width +
+
                     4 +
+
                     "px";
 
+
                 typedName.style.textAlign =
+
                     "left";
 
             }
 
 
             typedName.textContent = "";
+
 
             identity.classList.add(
                 "is-typing"
@@ -2079,25 +2434,32 @@
                     return;
                 }
 
+
                 i++;
 
+
                 typedName.textContent =
+
                     value.slice(0, i);
 
 
                 if (i < value.length) {
 
                     typingTimer =
+
                         setTimeout(next, 65);
 
                 } else {
 
                     typingTimer =
+
                         setTimeout(() => {
 
                             if (
+
                                 token ===
                                 typingGeneration
+
                             ) {
 
                                 stopTyping();
@@ -2112,6 +2474,7 @@
 
 
             typingTimer =
+
                 setTimeout(next, 180);
 
         }
@@ -2124,13 +2487,19 @@
         function setEggExpanded(isOpen) {
 
             setExpanded(
+
                 eggContent,
+
                 isOpen
+
             );
 
             eggTitle.setAttribute(
+
                 "aria-expanded",
+
                 String(isOpen)
+
             );
 
         }
@@ -2143,6 +2512,7 @@
             }
 
             const isOpen =
+
                 eggContent.classList.contains(
                     "is-open"
                 );
@@ -2153,8 +2523,11 @@
 
 
         eggTitle.addEventListener(
+
             "click",
+
             onTileClick
+
         );
 
 
@@ -2163,13 +2536,11 @@
         /* ======================================== */
 
         /*
-           showMagic 只负责视觉状态，
-           不负责修改 URL。
+            showMagic 只负责视觉状态。
 
-           URL 统一由 navigateTo 管理。
+            URL 统一由 navigateTo 管理。
 
-           这样可以避免 URL、导航栏
-           与藏书票状态之间出现冲突。
+            展开与收起使用不同的动画逻辑。
         */
 
         function showMagic(
@@ -2185,16 +2556,21 @@
 
 
             /*
-               开启：古典边框沙化飞散。
-               关闭：粒子反向聚拢。
+                仅在开启显影时播放风沙消散。
+
+                关闭时清除所有残余粒子，
+                直接恢复完整边框。
             */
 
             if (
+
                 animate &&
-                wasRevealed !== isOpen
+                isOpen &&
+                !wasRevealed
+
             ) {
 
-                dissolve(!isOpen);
+                dissolve();
 
             } else {
 
@@ -2206,20 +2582,31 @@
             if (isOpen) {
 
                 /*
-                   显影：
-                   1. 标题翻书展开
-                   2. 姓名变为常规字重
-                   3. 打字机重新写出身份
-                   4. 中文从竖线后滑出
+                    显影：
+
+                    1. Perpetual Noria 向下翻开。
+
+                    2. 原有姓名消失。
+
+                    3. 完整署名通过打字机显示。
+
+                    4. 古典边框缓慢风沙化。
+
+                    5. Take a drink 向左移动。
+
+                    6. 中文题词缓慢显现。
                 */
 
                 plaque.classList.add(
                     "magic"
                 );
 
+
                 if (
+
                     animate &&
                     !wasRevealed
+
                 ) {
 
                     typeIdentity();
@@ -2230,15 +2617,27 @@
 
                 }
 
+
             } else {
 
                 /*
-                   恢复：
-                   不再使用打字机。
+                    收起：
 
-                   Millwright 向左收起，
-                   Yuntian Li 滑回中央，
-                   同时恢复加粗。
+                    1. 不播放反向打字机。
+
+                    2. FACIEBAT 向右收缩消失。
+
+                    3. 姓名恢复为 Yuntian Li。
+
+                    4. 姓名回到中心并恢复粗体。
+
+                    5. 中文题词立即消失。
+
+                    6. Take a drink 直接回到中心。
+
+                    7. 古典边框直接恢复。
+
+                    8. 彩蛋自动关闭。
                 */
 
                 stopTyping();
@@ -2253,8 +2652,11 @@
 
 
             setExpanded(
+
                 magicExtra,
+
                 isOpen
+
             );
 
 
@@ -2262,24 +2664,38 @@
                 !isOpen;
 
             brandArea.setAttribute(
+
                 "aria-hidden",
+
                 String(!isOpen)
+
             );
 
 
             drink.setAttribute(
+
                 "aria-expanded",
+
                 String(isOpen)
+
             );
+
 
             roleClip.setAttribute(
+
                 "aria-hidden",
+
                 String(!isOpen)
+
             );
 
+
             poemClip.setAttribute(
+
                 "aria-hidden",
+
                 String(!isOpen)
+
             );
 
         }
@@ -2290,35 +2706,51 @@
         /* ======================================== */
 
         /*
-           所有有效栏目自动从 HTML 读取。
+            /         普通 Home
 
-           noria 是一个独立路由，
-           但共享 home 的正文。
+            /#home    普通 Home
 
-           data 保留为 spring 的旧地址。
+            /#noria   显影后的 Home
+
+            /#research
+
+            /#spring
+
+            /#wells
+
+            /#data    兼容旧地址，转换为 spring
         */
 
         function getRoute() {
 
             const sections =
+
                 Array.from(pageSections).map(
+
                     section => section.id
+
                 );
 
+
             let route =
+
                 window.location.hash.slice(1);
 
 
-            /* 兼容原网页的 Data 链接 */
+            /* 兼容原有 Data 链接 */
 
             if (route === "data") {
 
                 route = "spring";
 
                 window.history.replaceState(
+
                     null,
+
                     "",
+
                     "#spring"
+
                 );
 
             }
@@ -2329,18 +2761,19 @@
             if (route === "noria") {
 
                 return {
+
                     route: "noria",
+
                     section: "home",
+
                     revealed: true
+
                 };
 
             }
 
 
-            /*
-               空 hash 或无效地址，
-               一律返回普通 Home。
-            */
+            /* 无效地址或空 hash 返回普通 Home */
 
             if (!sections.includes(route)) {
 
@@ -2350,9 +2783,13 @@
 
 
             return {
+
                 route: route,
+
                 section: route,
+
                 revealed: false
+
             };
 
         }
@@ -2371,14 +2808,18 @@
 
 
             /*
-               防止 popstate 和 hashchange
-               对同一个地址重复触发动画。
+                防止 popstate 和 hashchange
+                重复触发同一个页面状态。
             */
 
             if (
+
                 currentRoute === target.route &&
+
                 currentSection === target.section &&
+
                 revealed === target.revealed
+
             ) {
 
                 return;
@@ -2402,6 +2843,7 @@
             pageSections.forEach(section => {
 
                 section.hidden =
+
                     section.id !==
                     currentSection;
 
@@ -2409,26 +2851,36 @@
 
 
             /*
-               #noria 与 #home 使用相同正文，
-               因此两种状态下 Home 均为选中。
+                #noria 与 #home 共享正文。
+
+                两种状态下均选中 Home 导航。
             */
 
             navigationLinks.forEach(link => {
 
                 const isActive =
+
                     link.dataset.section ===
                     currentSection;
 
+
                 link.classList.toggle(
+
                     "active",
+
                     isActive
+
                 );
+
 
                 if (isActive) {
 
                     link.setAttribute(
+
                         "aria-current",
+
                         "page"
+
                     );
 
                 } else {
@@ -2442,36 +2894,36 @@
             });
 
 
-            /* 判断是否为 Home 正文 */
+            /* 判断是否为 Home */
 
             const isHome =
+
                 currentSection === "home";
 
 
             /*
-               所有页面保留默认藏书票。
-
-               仅 Home 的两种状态
-               允许使用显影机关。
+                非 Home 页面保留普通藏书票，
+                但不允许触发显影。
             */
 
             plaque.classList.toggle(
+
                 "away",
+
                 !isHome
+
             );
+
 
             drink.disabled =
                 !isHome;
 
 
             /*
-               根据 URL 决定显影状态。
+                首次加载页面时不播放动画。
 
-               直接打开 #noria：
-               立即显示完整藏书票。
-
-               点击 Take a drink：
-               播放显影或恢复动画。
+                直接访问 #noria，
+                立即显示完整的显影状态。
             */
 
             if (!animate) {
@@ -2484,17 +2936,15 @@
 
 
             showMagic(
+
                 target.revealed,
+
                 animate
+
             );
 
 
             if (!animate) {
-
-                /*
-                   强制完成样式计算后，
-                   恢复后续动画功能。
-                */
 
                 void plaque.offsetHeight;
 
@@ -2506,15 +2956,17 @@
 
 
             /*
-               仅实际切换正文栏目时回到顶部。
+                仅在实际切换正文栏目时返回顶部。
 
-               #home 与 #noria 之间切换，
-               不强制改变滚动位置。
+                普通 Home 和显影 Home 之间切换，
+                不强制改变滚动位置。
             */
 
             if (
+
                 previousSection !==
                 currentSection
+
             ) {
 
                 window.scrollTo(0, 0);
@@ -2528,31 +2980,31 @@
         /* 12. 统一导航函数                          */
         /* ======================================== */
 
-        /*
-           通过 pushState 将状态记录到浏览器。
-
-           因此浏览器前进、后退能够恢复
-           对应的正文和显影状态。
-        */
-
         function navigateTo(
             route,
             animate = true
         ) {
 
             const target =
+
                 "#" + route;
 
 
             if (
+
                 window.location.hash !==
                 target
+
             ) {
 
                 window.history.pushState(
+
                     null,
+
                     "",
+
                     target
+
                 );
 
             }
@@ -2568,11 +3020,15 @@
         /* ======================================== */
 
         drink.addEventListener(
+
             "click",
+
             function() {
 
                 if (
+
                     currentSection !== "home"
+
                 ) {
 
                     return;
@@ -2581,11 +3037,9 @@
 
 
                 /*
-                   未显影：
-                   #home -> #noria
+                    未显影：#home → #noria
 
-                   已显影：
-                   #noria -> #home
+                    已显影：#noria → #home
                 */
 
                 if (revealed) {
@@ -2599,6 +3053,7 @@
                 }
 
             }
+
         );
 
 
@@ -2607,33 +3062,34 @@
         /* ======================================== */
 
         /*
-           普通 Home 指向 #home。
+            普通 Home 指向 #home。
 
-           Perpetual Noria 指向 #noria。
+            Perpetual Noria 指向 #noria。
 
-           Ctrl / Command 点击标题时，
-           可直接在新标签页打开显影后的 Home。
+            保留 Ctrl / Command 点击、
+            新标签页打开等浏览器原生功能。
         */
 
         pageLinks.forEach(link => {
 
             link.addEventListener(
+
                 "click",
+
                 function(event) {
 
-                    /*
-                       保留浏览器原生的：
-                       Ctrl / Command 点击
-                       Shift 点击
-                       新标签页等操作
-                    */
-
                     if (
+
                         event.ctrlKey ||
+
                         event.metaKey ||
+
                         event.shiftKey ||
+
                         event.altKey ||
+
                         event.button !== 0
+
                     ) {
 
                         return;
@@ -2645,12 +3101,14 @@
 
 
                     const route =
+
                         this.dataset.route;
 
 
                     navigateTo(route);
 
                 }
+
             );
 
         });
@@ -2661,59 +3119,50 @@
         /* ======================================== */
 
         document.addEventListener(
+
             "DOMContentLoaded",
+
             function() {
-
-                /*
-                   直接访问网站根目录：
-                   普通 Home。
-
-                   直接访问 /#home：
-                   普通 Home。
-
-                   直接访问 /#noria：
-                   显影后的 Home。
-
-                   首次载入不播放动画。
-                */
 
                 renderRoute(false);
 
             }
+
         );
 
 
-        /*
-           处理手动修改 URL hash，
-           或浏览器内部链接变化。
-        */
+        /* 手动修改 URL hash */
 
         window.addEventListener(
+
             "hashchange",
+
             function() {
 
                 renderRoute(true);
 
             }
+
         );
 
 
-        /*
-           浏览器前进、后退。
-        */
+        /* 浏览器前进及后退 */
 
         window.addEventListener(
+
             "popstate",
+
             function() {
 
                 renderRoute(true);
 
             }
+
         );
 
 
         /* ======================================== */
-        /* 16. 原有彩蛋验证与跳转                    */
+        /* 16. 原有彩蛋验证及跳转                    */
         /* ======================================== */
 
         function check() {
@@ -2723,14 +3172,19 @@
 
 
             if (
+
                 pass === "10.1" ||
+
                 pass === "10.10" ||
+
                 pass === "1000"
+
             ) {
 
                 alert("Welcome!");
 
                 window.location.href =
+
                     "https://sites.google.com/view/yuntian-li/home";
 
             } else {
@@ -2743,12 +3197,14 @@
 
 
         /*
-           Confirm 按钮与 Enter 回车
-           使用同一提交事件。
+            Confirm 按钮与 Enter 回车
+            使用同一个提交事件。
         */
 
         eggForm.addEventListener(
+
             "submit",
+
             function(event) {
 
                 event.preventDefault();
@@ -2756,10 +3212,12 @@
                 check();
 
             }
+
         );
 
 
     </script>
 
 </body>
+
 </html>
