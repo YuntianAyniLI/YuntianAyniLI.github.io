@@ -22,6 +22,8 @@
         --border-color: #32B2AA;
 
         --plaque-color: #CCCCFF;
+        --plaque-opacity: 0.85;
+
         --shadow-color: #E0DCFF;
         --background-color: #F8FCFB;
 
@@ -34,6 +36,33 @@
         --plaque-width: 30%;
         --header-height: 110px;
         --navigation-gap: 35px;
+
+        /*
+            藏书票垂直布局。
+
+            未显影：
+            姓名行 + Take a drink 行 = 导航栏高度。
+
+            显影：
+            Perpetual Noria 行 + FACIEBAT 署名行
+            = 导航栏高度。
+
+            因此两种状态共用同一根水平分割线。
+        */
+
+        --closed-name-height: 56px;
+        --open-brand-height: 56px;
+
+        --closed-drink-height:
+            calc(var(--header-height) - var(--closed-name-height));
+
+        --open-name-height:
+            calc(var(--header-height) - var(--open-brand-height));
+
+        --open-drink-height: 55px;
+
+        --closed-bottom-space: 10px;
+        --underline-gap: 7px;
 
         /* 阴影 */
 
@@ -61,7 +90,8 @@
         --poem-duration: 1.65s;
         --sand-duration: 1.9s;
 
-        --expand-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --expand-easing:
+            cubic-bezier(0.22, 0.61, 0.36, 1);
 
     }
 
@@ -178,6 +208,7 @@
     .site-layout {
 
         position: relative;
+        isolation: isolate;
 
         display: grid;
 
@@ -194,7 +225,48 @@
 
 
     /* ======================================== */
-    /* 05. 左侧藏书票                            */
+    /* 05. 贯穿整页的青绿色水平分割线            */
+    /* ======================================== */
+
+    /*
+        分割线不再属于右侧导航栏。
+
+        它独立存在于 site-layout 中，
+        贯穿整个页面宽度。
+
+        图层顺序：
+
+        z-index: 0  青绿色分割线
+        z-index: 1  右侧导航及正文
+        z-index: 2  半透明藏书票
+
+        藏书票使用半透明背景，
+        因此左侧线条会自然产生叠色效果。
+    */
+
+    .site-layout::before {
+
+        content: "";
+
+        position: absolute;
+
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+
+        height: 1px;
+
+        background-color: var(--border-color);
+
+        z-index: 0;
+
+        pointer-events: none;
+
+    }
+
+
+    /* ======================================== */
+    /* 06. 左侧半透明藏书票                      */
     /* ======================================== */
 
     .plaque {
@@ -203,11 +275,28 @@
         z-index: 2;
 
         min-width: 0;
-        min-height: var(--header-height);
 
-        padding: 0 12px;
+        min-height:
+            calc(
+                var(--header-height) +
+                var(--closed-bottom-space)
+            );
 
-        background-color: var(--plaque-color);
+        padding:
+            0
+            12px
+            var(--closed-bottom-space);
+
+        /*
+            只改变背景透明度。
+
+            不使用 opacity 属性，
+            避免文字、月牙及阴影一并透明。
+        */
+
+        background-color:
+            rgba(204, 204, 255, var(--plaque-opacity));
+
         color: var(--primary-color);
 
         text-align: center;
@@ -218,11 +307,23 @@
             var(--shadow-blur)
             var(--shadow-color);
 
+        transition:
+
+            padding-bottom
+            var(--expand-duration)
+            var(--expand-easing);
+
+    }
+
+    .plaque.magic {
+
+        padding-bottom: 0;
+
     }
 
 
     /* ======================================== */
-    /* 06. 通用展开与收起动画                    */
+    /* 07. 通用展开与收起动画                    */
     /* ======================================== */
 
     .expandable {
@@ -259,12 +360,13 @@
 
 
     /* ======================================== */
-    /* 07. Perpetual Noria 翻书动画               */
+    /* 08. Perpetual Noria 翻书动画               */
     /* ======================================== */
 
     .brand-area {
 
         display: grid;
+
         grid-template-rows: 0fr;
 
         perspective: 500px;
@@ -278,15 +380,24 @@
     }
 
     .brand-area .expandable-inner {
+
+        min-height: 0;
         overflow: hidden;
+
     }
 
     .brand-title {
 
-        display: block;
+        display: flex;
+
+        justify-content: center;
+        align-items: flex-end;
+
+        height: var(--open-brand-height);
 
         margin: 0;
-        padding: 24px 0 12px;
+
+        padding: 10px 0 2px;
 
         font-size: var(--brand-font-size);
         font-weight: bold;
@@ -322,7 +433,9 @@
     }
 
     .plaque.magic .brand-area {
+
         grid-template-rows: 1fr;
+
     }
 
     .plaque.magic .brand-title {
@@ -334,7 +447,7 @@
 
 
     /* ======================================== */
-    /* 08. 作者姓名与 FACIEBAT 署名              */
+    /* 09. 作者姓名与 FACIEBAT 署名              */
     /* ======================================== */
 
     /*
@@ -347,6 +460,9 @@
 
         YUNTIAN LI FACIEBAT
         全部大写，常规字重。
+
+        显影后姓名行的底部与全局绿线对齐，
+        通过 underline-gap 控制文字与线条的间距。
     */
 
     .identity {
@@ -354,9 +470,11 @@
         display: flex;
 
         justify-content: center;
-        align-items: center;
+        align-items: flex-end;
 
-        padding: 23px 0 9px;
+        height: var(--closed-name-height);
+
+        padding: 0 0 2px;
 
         font-size: var(--name-font-size);
         line-height: 1.5;
@@ -364,6 +482,10 @@
         white-space: nowrap;
 
         transition:
+
+            height
+            var(--page-turn-duration)
+            var(--expand-easing),
 
             padding
             var(--expand-duration)
@@ -373,8 +495,12 @@
 
     .plaque.magic .identity {
 
-        font-size: min(var(--name-font-size), 1.8vw);
-        padding-top: 10px;
+        height: var(--open-name-height);
+
+        font-size:
+            min(var(--name-font-size), 1.8vw);
+
+        padding-bottom: var(--underline-gap);
 
     }
 
@@ -392,7 +518,9 @@
     }
 
     .plaque.magic .name-group {
+
         font-weight: 400;
+
     }
 
     .personal-name {
@@ -403,15 +531,18 @@
     }
 
     .plaque.magic .personal-name {
+
         text-transform: uppercase;
+
     }
 
 
-    /* FACIEBAT 后缀的展开和收缩 */
+    /* FACIEBAT 后缀的展开与收缩 */
 
     .role-clip {
 
         display: grid;
+
         grid-template-columns: 0fr;
 
         min-width: 0;
@@ -432,6 +563,7 @@
     .role-inner {
 
         min-width: 0;
+
         overflow: hidden;
 
         white-space: nowrap;
@@ -451,13 +583,14 @@
     .plaque.magic .role-clip {
 
         grid-template-columns: 1fr;
+
         opacity: 1;
 
     }
 
 
     /* ======================================== */
-    /* 09. 完整署名打字机动画                    */
+    /* 10. 完整署名打字机动画                    */
     /* ======================================== */
 
     .typed-name {
@@ -475,16 +608,22 @@
     }
 
     .identity.is-typing .name-group {
+
         display: none;
+
     }
 
     .identity.is-typing .typed-name {
+
         display: inline-block;
+
     }
 
     .typed-name.cursor::after {
 
         content: "";
+
+        position: absolute;
 
         display: inline-block;
 
@@ -493,9 +632,12 @@
 
         margin-left: 2px;
 
+        top: 0.32em;
+
         background-color: var(--primary-color);
 
-        animation: cursor-blink 0.65s step-end infinite;
+        animation:
+            cursor-blink 0.65s step-end infinite;
 
     }
 
@@ -509,23 +651,62 @@
 
 
     /* ======================================== */
-    /* 10. Take a drink 题签                     */
+    /* 11. Take a drink 题签                     */
     /* ======================================== */
+
+    /*
+        未显影时：
+
+        identity 高度 + slogan 高度
+        恰好等于 header-height。
+
+        Take a drink 位于全局绿线上方。
+
+        显影时：
+
+        brand-area + identity
+        恰好等于 header-height。
+
+        Take a drink 移动到绿线下方，
+        使绿线成为署名的下划线。
+    */
 
     .slogan {
 
         display: flex;
 
         justify-content: center;
-        align-items: center;
+        align-items: flex-end;
 
-        margin: 3px auto 18px;
+        height: var(--closed-drink-height);
 
-        min-height: 38px;
+        margin: 0 auto;
+
+        padding-bottom: var(--underline-gap);
 
         font-size: var(--tagline-font-size);
 
         white-space: nowrap;
+
+        transition:
+
+            height
+            var(--page-turn-duration)
+            var(--expand-easing),
+
+            padding
+            var(--expand-duration)
+            var(--expand-easing);
+
+    }
+
+    .plaque.magic .slogan {
+
+        height: var(--open-drink-height);
+
+        align-items: center;
+
+        padding-bottom: 0;
 
     }
 
@@ -547,6 +728,7 @@
         border: none;
 
         background: transparent;
+
         color: var(--primary-color);
 
         font: inherit;
@@ -566,12 +748,14 @@
         显影时缓慢向左移动。
 
         收起时直接回到中心，
-        不播放反向的风沙动画。
+        不播放反向风沙动画。
     */
 
     .plaque:not(.magic) .drink,
     .plaque:not(.magic) .frame-right {
+
         transition: none;
+
     }
 
     .plaque.magic .drink {
@@ -584,19 +768,22 @@
     }
 
     .plaque.away .drink {
+
         cursor: default;
+
     }
 
     .drink:disabled {
 
         opacity: 1;
+
         color: var(--primary-color);
 
     }
 
 
     /* ======================================== */
-    /* 11. 古典曲线边框及风沙消散                */
+    /* 12. 古典曲线边框及风沙消散                */
     /* ======================================== */
 
     .ornament {
@@ -633,16 +820,20 @@
     }
 
     .plaque:not(.magic) .ornament-path {
+
         transition: none;
+
     }
 
     .plaque.magic .ornament-path {
+
         opacity: 0;
+
     }
 
 
     /*
-        边框右侧独立存在。
+        右侧边框独立存在。
 
         显影时转化为中英文分隔线，
         不参与风沙消散。
@@ -681,12 +872,14 @@
     }
 
     .grain {
+
         pointer-events: none;
+
     }
 
 
     /* ======================================== */
-    /* 12. 淡黄色月牙                            */
+    /* 13. 淡黄色月牙                            */
     /* ======================================== */
 
     .moon {
@@ -706,22 +899,27 @@
     }
 
     .moon path {
+
         fill: var(--moon-color);
+
     }
 
 
     /* ======================================== */
-    /* 13. 中文题词显影                          */
+    /* 14. 中文题词显影                          */
     /* ======================================== */
 
     .poem-clip {
 
         display: grid;
+
         grid-template-columns: 0fr;
 
         min-width: 0;
 
         opacity: 0;
+
+        align-self: center;
 
         transition:
 
@@ -737,6 +935,7 @@
     .poem-window {
 
         min-width: 0;
+
         overflow: hidden;
 
     }
@@ -764,13 +963,17 @@
     .plaque.magic .poem-clip {
 
         grid-template-columns: 1fr;
+
         opacity: 1;
 
     }
 
     .plaque.magic .poem {
+
         transform: translateX(0);
+
     }
+
 
     /*
         收起时中文题词立即消失。
@@ -788,11 +991,13 @@
 
 
     /* ======================================== */
-    /* 14. Easter Egg / 隐藏彩蛋                 */
+    /* 15. Easter Egg / 隐藏彩蛋                 */
     /* ======================================== */
 
     .easter-egg {
+
         text-align: center;
+
     }
 
     .egg-title {
@@ -810,6 +1015,7 @@
         color: var(--hidden-color);
 
         background: transparent;
+
         border: none;
 
         cursor: pointer;
@@ -829,7 +1035,7 @@
 
 
     /* ======================================== */
-    /* 15. 彩蛋表单                              */
+    /* 16. 彩蛋表单                              */
     /* ======================================== */
 
     .easter-egg-form {
@@ -865,6 +1071,7 @@
     .egg-input {
 
         width: 140px;
+
         max-width: 90%;
 
         padding: 4px 7px;
@@ -873,9 +1080,11 @@
         line-height: 1.3;
 
         color: var(--primary-color);
+
         background-color: var(--shadow-color);
 
         border: 1px solid var(--primary-color);
+
         border-radius: 0;
 
     }
@@ -883,6 +1092,7 @@
     .egg-input:focus {
 
         outline: 1px solid var(--primary-color);
+
         outline-offset: 1px;
 
     }
@@ -913,9 +1123,11 @@
         line-height: 1.4;
 
         background-color: var(--shadow-color);
+
         color: var(--primary-color);
 
         border: 1px solid var(--primary-color);
+
         border-radius: 0;
 
         cursor: pointer;
@@ -929,16 +1141,22 @@
     }
 
     .egg-buttons button:hover {
+
         background-color: var(--plaque-color);
+
     }
 
 
     /* ======================================== */
-    /* 16. 右侧横向导航栏                        */
+    /* 17. 右侧横向导航栏                        */
     /* ======================================== */
 
     .right-column {
+
         min-width: 0;
+
+        z-index: 1;
+
     }
 
     .top-navigation {
@@ -952,7 +1170,16 @@
 
         padding: 0 24px 0 20px;
 
-        border-bottom: 1px solid var(--border-color);
+        /*
+            删除原有 border-bottom。
+
+            桌面端分割线现在由
+            site-layout::before 统一负责。
+        */
+
+        border-bottom: none;
+
+        background-color: transparent;
 
     }
 
@@ -969,6 +1196,7 @@
         position: absolute;
 
         top: 0;
+
         left: 50%;
 
         transform: translateX(-50%);
@@ -1011,6 +1239,7 @@
         white-space: nowrap;
 
         color: var(--primary-color);
+
         text-decoration: none;
 
         border-bottom: 2px solid transparent;
@@ -1041,7 +1270,7 @@
 
 
     /* ======================================== */
-    /* 17. 右侧正文                              */
+    /* 18. 右侧正文                              */
     /* ======================================== */
 
     .main-content {
@@ -1050,12 +1279,21 @@
 
         padding: 30px 50px;
 
+        /*
+            保留 1px 空间，
+            避免正文背景覆盖贯穿页面的分割线。
+        */
+
+        margin-top: 1px;
+
         background-color: var(--background-color);
 
     }
 
     .section {
+
         padding: 0;
+
     }
 
     .section h2 {
@@ -1063,6 +1301,7 @@
         margin: 0 0 20px;
 
         font-size: 24px;
+
         font-weight: normal;
 
         color: var(--primary-color);
@@ -1073,17 +1312,20 @@
     .section li {
 
         font-size: var(--body-font-size);
+
         line-height: 1.7;
 
     }
 
     #home p {
+
         margin-top: 0;
+
     }
 
 
     /* ======================================== */
-    /* 18. 页脚                                  */
+    /* 19. 页脚                                  */
     /* ======================================== */
 
     .footer {
@@ -1099,25 +1341,32 @@
         color: var(--muted-color);
 
         font-size: 14px;
+
         line-height: 1.6;
 
     }
 
     .footer p {
+
         margin: 8px 0;
+
     }
 
     .footer-item {
+
         display: inline;
+
     }
 
     .footer-separator {
+
         padding: 0 0.35em;
+
     }
 
 
     /* ======================================== */
-    /* 19. 较小桌面屏幕及平板                    */
+    /* 20. 较小桌面屏幕及平板                    */
     /* ======================================== */
 
     @media screen and (max-width: 1100px) {
@@ -1125,19 +1374,33 @@
         :root {
 
             --header-height: 100px;
+
             --navigation-gap: 24px;
 
             --navigation-font-size: 16px;
 
             --brand-font-size: clamp(22px, 2.5vw, 30px);
+
             --name-font-size: clamp(17px, 2vw, 24px);
+
             --tagline-font-size: clamp(11px, 1.25vw, 15px);
+
+            /* 同步调整藏书票内部的垂直布局 */
+
+            --closed-name-height: 51px;
+
+            --open-brand-height: 51px;
+
+            --open-drink-height: 50px;
+
+            --underline-gap: 6px;
 
         }
 
         .plaque {
 
             padding-left: 8px;
+
             padding-right: 8px;
 
         }
@@ -1145,19 +1408,22 @@
         .top-navigation {
 
             padding-left: 16px;
+
             padding-right: 16px;
 
         }
 
         .main-content {
+
             padding: 25px 35px;
+
         }
 
     }
 
 
     /* ======================================== */
-    /* 20. 移动设备                              */
+    /* 21. 移动设备                              */
     /* ======================================== */
 
     @media screen and (max-width: 768px) {
@@ -1165,16 +1431,21 @@
         :root {
 
             --plaque-width: 100%;
+
             --header-height: 95px;
 
             --navigation-gap: 22px;
 
             --shadow-x: 0px;
+
             --shadow-y: 5px;
+
             --shadow-blur: 2px;
 
             --brand-font-size: 28px;
+
             --name-font-size: 26px;
+
             --tagline-font-size: 16px;
 
             --navigation-font-size: 16px;
@@ -1189,32 +1460,93 @@
 
         }
 
+
+        /*
+            移动端的导航栏位于藏书票下方。
+
+            不使用桌面端贯穿左右栏的全局绿线，
+            恢复原有导航栏底部分割线。
+        */
+
+        .site-layout::before {
+
+            display: none;
+
+        }
+
         .plaque {
 
             width: 100%;
 
-            padding-left: 18px;
-            padding-right: 18px;
+            min-height: var(--header-height);
+
+            padding: 0 18px;
+
+        }
+
+        .brand-title {
+
+            display: block;
+
+            height: auto;
+
+            padding: 24px 0 12px;
 
         }
 
         .identity {
-            padding-top: 18px;
+
+            height: auto;
+
+            align-items: center;
+
+            padding: 18px 0 9px;
+
         }
 
         .plaque.magic .identity {
 
+            height: auto;
+
             font-size: var(--name-font-size);
 
-            padding-top: 8px;
+            padding: 8px 0 9px;
 
         }
+
+        .slogan {
+
+            height: auto;
+
+            min-height: 38px;
+
+            margin: 3px auto 18px;
+
+            padding: 0;
+
+            align-items: center;
+
+        }
+
+        .plaque.magic .slogan {
+
+            height: auto;
+
+            min-height: 38px;
+
+            padding: 0;
+
+        }
+
+
+        /* 导航优先保持单行 */
 
         .top-navigation {
 
             position: relative;
 
             height: auto;
+
             min-height: 65px;
 
             padding: 18px 12px 14px;
@@ -1224,7 +1556,11 @@
             justify-content: space-between;
 
             column-gap: 14px;
+
             row-gap: 6px;
+
+            border-bottom:
+                1px solid var(--border-color);
 
         }
 
@@ -1240,6 +1576,7 @@
             height: auto;
 
             flex: 1 1 auto;
+
             min-width: 0;
 
             flex-wrap: wrap;
@@ -1265,12 +1602,16 @@
 
             min-height: 220px;
 
+            margin-top: 0;
+
             padding: 25px 20px;
 
         }
 
         .section h2 {
+
             font-size: 20px;
+
         }
 
         .footer {
@@ -1293,7 +1634,7 @@
 
 
     /* ======================================== */
-    /* 21. 小屏幕移动设备                        */
+    /* 22. 小屏幕移动设备                        */
     /* ======================================== */
 
     @media screen and (max-width: 480px) {
@@ -1303,26 +1644,32 @@
             --navigation-gap: clamp(8px, 4vw, 20px);
 
             --brand-font-size: 26px;
+
             --name-font-size: 23px;
+
             --tagline-font-size: 14px;
 
             --navigation-font-size: 15px;
+
             --body-font-size: 15px;
 
         }
 
         .plaque.magic .identity {
 
-            font-size: min(var(--name-font-size), 6vw);
+            font-size:
+                min(var(--name-font-size), 6vw);
 
         }
 
         .top-navigation {
 
             padding-left: 10px;
+
             padding-right: 10px;
 
             column-gap: 12px;
+
             row-gap: 4px;
 
         }
@@ -1330,23 +1677,28 @@
         .plaque {
 
             padding-left: 10px;
+
             padding-right: 10px;
 
         }
 
         .main-content {
+
             padding: 20px 15px;
+
         }
 
         .section h2 {
+
             font-size: 18px;
+
         }
 
     }
 
 
     /* ======================================== */
-    /* 22. 极窄屏幕                              */
+    /* 23. 极窄屏幕                              */
     /* ======================================== */
 
     @media screen and (max-width: 340px) {
@@ -1356,7 +1708,9 @@
             --navigation-gap: 8px;
 
             --brand-font-size: 24px;
+
             --name-font-size: 21px;
+
             --tagline-font-size: 12px;
 
         }
@@ -1364,6 +1718,7 @@
         .plaque {
 
             padding-left: 7px;
+
             padding-right: 7px;
 
         }
@@ -1371,6 +1726,7 @@
         .top-navigation {
 
             padding-left: 8px;
+
             padding-right: 8px;
 
             column-gap: 8px;
@@ -1381,7 +1737,7 @@
 
 
     /* ======================================== */
-    /* 23. 触屏设备                              */
+    /* 24. 触屏设备                              */
     /* ======================================== */
 
     @media (hover: none) {
@@ -1396,7 +1752,7 @@
 
 
     /* ======================================== */
-    /* 24. 无动画状态与无障碍                    */
+    /* 25. 无动画状态与无障碍                    */
     /* ======================================== */
 
     /*
@@ -1411,6 +1767,7 @@
     .plaque.no-animation *::after {
 
         transition: none !important;
+
         animation: none !important;
 
     }
@@ -1422,6 +1779,7 @@
         *::after {
 
             transition: none !important;
+
             animation: none !important;
 
         }
@@ -1441,7 +1799,7 @@
 
 
             <!-- ======================================== -->
-            <!-- 01. 左上角藏书票                          -->
+            <!-- 01. 左上角半透明藏书票                    -->
             <!-- ======================================== -->
 
             <aside class="plaque" id="plaque">
@@ -1461,7 +1819,9 @@
                         <h1 class="brand-title">
 
                             <a href="#noria" data-route="noria">
+
                                 Perpetual Noria
+
                             </a>
 
                         </h1>
@@ -1478,7 +1838,9 @@
                     <div class="name-group">
 
                         <span class="personal-name">
+
                             Yuntian Li
+
                         </span>
 
                         <span
@@ -1685,11 +2047,15 @@
                                         <div class="egg-buttons">
 
                                             <button type="submit">
+
                                                 Confirm
+
                                             </button>
 
                                             <button type="reset">
+
                                                 Reset
+
                                             </button>
 
                                         </div>
@@ -1864,7 +2230,9 @@
             <p>
 
                 <span class="footer-item">
+
                     Last updated by Yuntian Li in September 2025
+
                 </span>
 
                 <span
@@ -1873,7 +2241,9 @@
                 >·</span>
 
                 <span class="footer-item">
+
                     With thanks to nattraven for the inspiration.
+
                 </span>
 
             </p>
@@ -2047,7 +2417,9 @@
             clearParticles();
 
             if (reduceMotion.matches) {
+
                 return;
+
             }
 
             const token =
@@ -2057,7 +2429,7 @@
                 ornamentPath.getTotalLength();
 
 
-            /* 增加粒子数量，使风沙更加细腻 */
+            /* 细小风沙粒子 */
 
             const particleCount = 340;
 
@@ -2089,8 +2461,6 @@
                         "circle"
                     );
 
-
-                /* 采用较细小的颗粒 */
 
                 const radius =
 
@@ -2182,7 +2552,9 @@
             function frame(now) {
 
                 if (token !== particleGeneration) {
+
                     return;
+
                 }
 
                 let alive = false;
@@ -2344,8 +2716,6 @@
 
             YUNTIAN LI FACIEBAT
 
-            而不是只打出 FACIEBAT。
-
             收起时不使用打字机。
         */
 
@@ -2354,7 +2724,9 @@
             stopTyping();
 
             if (reduceMotion.matches) {
+
                 return;
+
             }
 
             const token =
@@ -2401,8 +2773,6 @@
 
                     context.measureText(value).width +
 
-                    4 +
-
                     "px";
 
 
@@ -2431,7 +2801,9 @@
             function next() {
 
                 if (token !== typingGeneration) {
+
                     return;
+
                 }
 
 
@@ -2508,7 +2880,9 @@
         function onTileClick() {
 
             if (!revealed) {
+
                 return;
+
             }
 
             const isOpen =
@@ -2540,7 +2914,11 @@
 
             URL 统一由 navigateTo 管理。
 
-            展开与收起使用不同的动画逻辑。
+            全局青绿色分割线始终固定，
+            不参与显影动画。
+
+            藏书票内部的标题、姓名及题签
+            通过 CSS 自动调整与分割线的位置关系。
         */
 
         function showMagic(
@@ -2590,11 +2968,13 @@
 
                     3. 完整署名通过打字机显示。
 
-                    4. 古典边框缓慢风沙化。
+                    4. 署名与全局分割线对齐。
 
-                    5. Take a drink 向左移动。
+                    5. 古典边框缓慢风沙化。
 
-                    6. 中文题词缓慢显现。
+                    6. Take a drink 向左移动。
+
+                    7. 中文题词缓慢显现。
                 */
 
                 plaque.classList.add(
@@ -2625,7 +3005,7 @@
 
                     1. 不播放反向打字机。
 
-                    2. FACIEBAT 向右收缩消失。
+                    2. FACIEBAT 平滑收缩消失。
 
                     3. 姓名恢复为 Yuntian Li。
 
@@ -2633,11 +3013,13 @@
 
                     5. 中文题词立即消失。
 
-                    6. Take a drink 直接回到中心。
+                    6. Take a drink 回到中心。
 
                     7. 古典边框直接恢复。
 
-                    8. 彩蛋自动关闭。
+                    8. Take a drink 恢复至绿线上方。
+
+                    9. 彩蛋自动关闭。
                 */
 
                 stopTyping();
