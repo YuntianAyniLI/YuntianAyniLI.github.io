@@ -36,13 +36,11 @@
         --hidden-color: #C6C6FA;
         --moon-color: #FFF2AE;
 
-
         /* 页面尺寸 */
 
         --plaque-width: 27%;
         --header-height: 110px;
         --navigation-gap: 35px;
-
 
         /* 藏书票垂直布局 */
 
@@ -67,18 +65,15 @@
         --underline-gap: 7px;
         --closed-drink-bottom-gap: 12px;
 
-
         /* 隐藏彩蛋入口 */
 
         --egg-entry-offset: 15px;
-
 
         /* 藏书票阴影 */
 
         --shadow-x: 5px;
         --shadow-y: 6px;
         --shadow-blur: 2px;
-
 
         /* 字号 */
 
@@ -100,10 +95,7 @@
         --egg-title-font-size: 11px;
         --egg-font-size: 12px;
 
-
-        /* ======================================== */
-        /* 彩蛋砖墙：低对比度浅浮雕                 */
-        /* ======================================== */
+        /* 彩蛋砖墙：低对比度浅浮雕 */
 
         --brick-wall-width: 315px;
 
@@ -127,18 +119,7 @@
         --brick-input-shadow:
             rgba(80, 6, 80, 0.12);
 
-
-        /*
-            第一排英文：
-
-            最大字号由 13px 提升至 15px。
-
-            优先通过字距微调适配砖块。
-            必要时统一缩小字号。
-        */
-
         --brick-instruction-font-size: 15px;
-
         --brick-question-font-size: 15px;
         --brick-button-font-size: 12px;
 
@@ -148,7 +129,6 @@
 
         --brick-wall-top-space: 0px;
         --brick-wall-bottom-space: 22px;
-
 
         /* 动画参数 */
 
@@ -384,6 +364,7 @@
     .expandable {
 
         display: grid;
+
         grid-template-rows: 0fr;
 
         opacity: 0;
@@ -567,7 +548,6 @@
     .plaque.magic .personal-name {
         text-transform: uppercase;
     }
-
 
     /* FACIEBAT 后缀展开及收起 */
 
@@ -821,7 +801,6 @@
     .plaque.magic .ornament-path {
         opacity: 0;
     }
-
 
     /*
         右侧边框不参与风沙消散。
@@ -1183,13 +1162,6 @@
 
         text-align: center;
 
-        /*
-            保持低对比度浅浮雕效果。
-
-            砖块的视觉质感尽可能接近
-            藏书票本身的表面。
-        */
-
         box-shadow:
 
             inset 1px 1px 0
@@ -1225,7 +1197,6 @@
         grid-column: 5 / span 2;
     }
 
-
     /* 第二行：两块砖 */
 
     .brick-4 {
@@ -1237,7 +1208,6 @@
         grid-row: 2;
         grid-column: 4 / span 2;
     }
-
 
     /* 第三行：空砖、输入框、空砖 */
 
@@ -1255,7 +1225,6 @@
         grid-row: 3;
         grid-column: 5 / span 2;
     }
-
 
     /* 第四行：Confirm 和 Reset */
 
@@ -1276,17 +1245,13 @@
 
     /*
         Please enter a
-        four-digit number
+        4 - digit number
         to the question
 
-        本次调整：
+        三段文字严格居中，
+        使用统一字号、字重、字距及基线。
 
-        1. 最大字号提升至 15px。
-        2. 三块砖全部严格居中。
-        3. 统一字体、字号、字重和基线。
-        4. 适当缩小字距，提高空间利用率。
-        5. 任何字符不得跨过砖块边界。
-        6. 不改变砖块尺寸。
+        不允许字符跨过砖块边界。
     */
 
     .brick-instruction {
@@ -1321,14 +1286,6 @@
 
     }
 
-
-    /*
-        不再使用第一块靠右、
-        第三块靠左的设计。
-
-        三块砖全部使用相同的居中规范。
-    */
-
     .brick-instruction-first,
     .brick-instruction-middle,
     .brick-instruction-last {
@@ -1337,14 +1294,6 @@
         text-align: center;
 
     }
-
-
-    /*
-        第一排英文使用独立文字容器。
-
-        文字自身可以进行少量字距调整，
-        但不能跨越砖块边界。
-    */
 
     .brick-instruction-text {
 
@@ -1723,7 +1672,6 @@
             both;
 
     }
-
 
     @keyframes spring-glow {
 
@@ -2548,9 +2496,7 @@
                                         <div class="brick-grid">
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第一行：三块居中英文砖       -->
-                                            <!-- ============================ -->
+                                            <!-- 第一行：三块居中英文砖 -->
 
                                             <div
                                                 class="
@@ -2579,7 +2525,7 @@
 
                                                 <span
                                                     class="brick-instruction-text"
-                                                >four-digit number</span>
+                                                >4 - digit number</span>
 
                                             </div>
 
@@ -2600,9 +2546,7 @@
                                             </div>
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第二行：两块等宽中文砖       -->
-                                            <!-- ============================ -->
+                                            <!-- 第二行：两块等宽中文砖 -->
 
                                             <div
                                                 class="
@@ -2630,9 +2574,7 @@
                                             </div>
 
 
-                                            <!-- ============================ -->
                                             <!-- 第三行：空砖 / 输入砖 / 空砖 -->
-                                            <!-- ============================ -->
 
                                             <div
                                                 class="
@@ -2668,9 +2610,7 @@
                                             ></div>
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第四行：Confirm / Reset      -->
-                                            <!-- ============================ -->
+                                            <!-- 第四行：Confirm / Reset -->
 
                                             <button
                                                 type="submit"
@@ -3437,10 +3377,6 @@
         /* ======================================== */
 
         /*
-            本次重点修改。
-
-            目标：
-
             第一排文字尽可能大，
             三段文字严格居中，
             保持统一的字号及基线。
@@ -3678,7 +3614,7 @@
             /*
                 第二步：
 
-                如果最长的 four-digit number
+                如果最长的英文短语
                 仍然无法放入砖块，
 
                 再统一缩小三个文字区域的字号。
