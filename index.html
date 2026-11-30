@@ -4,17 +4,18 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <meta name="google-site-verification"
-          content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
+          content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo">
 
     <title>Yuntian Li</title>
 
     <style>
 
     /* ======================================== */
-    /* 01. 全局配色、布局及动画参数              */
+    /* 01. 全局配色及布局参数                    */
     /* ======================================== */
 
     :root {
@@ -35,11 +36,13 @@
         --hidden-color: #C6C6FA;
         --moon-color: #FFF2AE;
 
+
         /* 页面尺寸 */
 
         --plaque-width: 27%;
         --header-height: 110px;
         --navigation-gap: 35px;
+
 
         /* 藏书票垂直布局 */
 
@@ -47,10 +50,16 @@
         --open-brand-height: 56px;
 
         --closed-drink-height:
-            calc(var(--header-height) - var(--closed-name-height));
+            calc(
+                var(--header-height) -
+                var(--closed-name-height)
+            );
 
         --open-name-height:
-            calc(var(--header-height) - var(--open-brand-height));
+            calc(
+                var(--header-height) -
+                var(--open-brand-height)
+            );
 
         --open-drink-height: 55px;
 
@@ -58,9 +67,11 @@
         --underline-gap: 7px;
         --closed-drink-bottom-gap: 12px;
 
-        /* 彩蛋入口 */
+
+        /* 隐藏彩蛋入口 */
 
         --egg-entry-offset: 15px;
+
 
         /* 藏书票阴影 */
 
@@ -68,22 +79,26 @@
         --shadow-y: 6px;
         --shadow-blur: 2px;
 
+
         /* 字号 */
 
-        --brand-font-size: clamp(24px, 2.5vw, 36px);
-        --name-font-size: clamp(20px, 2vw, 29px);
+        --brand-font-size:
+            clamp(24px, 2.5vw, 36px);
+
+        --name-font-size:
+            clamp(20px, 2vw, 29px);
 
         --closed-name-font-size:
             calc(var(--name-font-size) + 3px);
 
-        --tagline-font-size: clamp(12px, 1.25vw, 18px);
+        --tagline-font-size:
+            clamp(12px, 1.25vw, 18px);
 
         --navigation-font-size: 18px;
         --body-font-size: 16px;
 
         --egg-title-font-size: 11px;
         --egg-font-size: 12px;
-        --egg-question-font-size: 14px;
 
 
         /* ======================================== */
@@ -94,11 +109,6 @@
 
         --brick-height: 30px;
         --brick-gap: 2px;
-
-        /*
-            砖块颜色更接近藏书票背景。
-            不再直接使用较亮的阴影色。
-        */
 
         --brick-color: #D3D0FC;
 
@@ -117,16 +127,30 @@
         --brick-input-shadow:
             rgba(80, 6, 80, 0.12);
 
-        --brick-instruction-font-size: 13px;
+
+        /*
+            第一排英文：
+
+            最大字号由 13px 提升至 15px。
+
+            优先通过字距微调适配砖块。
+            必要时统一缩小字号。
+        */
+
+        --brick-instruction-font-size: 15px;
+
         --brick-question-font-size: 15px;
         --brick-button-font-size: 12px;
 
-        --brick-text-inset: 3px;
+        --brick-text-inset: 1.5px;
+
+        --brick-instruction-min-spacing: -0.25px;
 
         --brick-wall-top-space: 0px;
         --brick-wall-bottom-space: 22px;
 
-        /* 动画 */
+
+        /* 动画参数 */
 
         --expand-duration: 0.65s;
         --page-turn-duration: 0.85s;
@@ -200,7 +224,9 @@
         margin: 0;
         min-height: 100vh;
 
-        font-family: "Times New Roman", Times, serif;
+        font-family:
+            "Times New Roman", Times, serif;
+
         font-size: var(--body-font-size);
 
         background-color: var(--background-color);
@@ -474,20 +500,6 @@
     /* ======================================== */
     /* 09. 作者姓名及 FACIEBAT 署名              */
     /* ======================================== */
-
-    /*
-        未显影：
-
-        Yuntian Li
-
-        首字母大写，粗体，较大字号。
-
-        显影：
-
-        YUNTIAN LI FACIEBAT
-
-        全部大写，常规字重。
-    */
 
     .identity {
 
@@ -814,7 +826,7 @@
     /*
         右侧边框不参与风沙消散。
 
-        显影时转化为中英文之间的竖线。
+        显影后成为中英文之间的分隔线。
     */
 
     .frame-right {
@@ -942,11 +954,6 @@
         transform: translateX(0);
     }
 
-    /*
-        收起时中文直接消失。
-        不播放反向滑出动画。
-    */
-
     .plaque:not(.magic) .poem-clip,
     .plaque:not(.magic) .poem {
         transition: none;
@@ -954,7 +961,7 @@
 
 
     /* ======================================== */
-    /* 15. 彩蛋入口                              */
+    /* 15. 隐藏彩蛋入口                          */
     /* ======================================== */
 
     .magic-extra {
@@ -1030,6 +1037,11 @@
         color: var(--primary-color);
 
     }
+
+    /*
+        点击彩蛋入口后完全消失，
+        不保留任何空间。
+    */
 
     .plaque.egg-open .egg-title {
         display: none;
@@ -1125,19 +1137,6 @@
     /* 17. 十块砖的统一尺寸及浅浮雕质感          */
     /* ======================================== */
 
-    /*
-        相比上一版：
-
-        1. 底色更接近藏书票。
-        2. 边框更淡。
-        3. 高光与暗边更弱。
-        4. 外部阴影更轻。
-        5. 砖缝缩小至 2px。
-
-        使砖墙像藏书票表面的浅浮雕，
-        而不是附加在上面的独立按钮。
-    */
-
     .brick {
 
         grid-column: span 2;
@@ -1185,9 +1184,10 @@
         text-align: center;
 
         /*
-            非常轻微的左上高光。
-            细小的右下暗边。
-            几乎不可察觉的外部阴影。
+            保持低对比度浅浮雕效果。
+
+            砖块的视觉质感尽可能接近
+            藏书票本身的表面。
         */
 
         box-shadow:
@@ -1211,105 +1211,90 @@
     /* 第一行：三块砖 */
 
     .brick-1 {
-
         grid-row: 1;
         grid-column: 1 / span 2;
-
     }
 
     .brick-2 {
-
         grid-row: 1;
         grid-column: 3 / span 2;
-
     }
 
     .brick-3 {
-
         grid-row: 1;
         grid-column: 5 / span 2;
-
     }
 
 
     /* 第二行：两块砖 */
 
     .brick-4 {
-
         grid-row: 2;
         grid-column: 2 / span 2;
-
     }
 
     .brick-5 {
-
         grid-row: 2;
         grid-column: 4 / span 2;
-
     }
 
 
     /* 第三行：空砖、输入框、空砖 */
 
     .brick-6 {
-
         grid-row: 3;
         grid-column: 1 / span 2;
-
     }
 
     .brick-7 {
-
         grid-row: 3;
         grid-column: 3 / span 2;
-
     }
 
     .brick-8 {
-
         grid-row: 3;
         grid-column: 5 / span 2;
-
     }
 
 
     /* 第四行：Confirm 和 Reset */
 
     .brick-9 {
-
         grid-row: 4;
         grid-column: 2 / span 2;
-
     }
 
     .brick-10 {
-
         grid-row: 4;
         grid-column: 4 / span 2;
-
     }
 
 
     /* ======================================== */
-    /* 19. 第一行：连续英文铭文                  */
+    /* 19. 第一行：居中且连贯的英文铭文          */
     /* ======================================== */
 
     /*
-        Please enter a | four-digit number | to the question
+        Please enter a
+        four-digit number
+        to the question
 
-        所有文字使用相同字号、字重及基线。
+        本次调整：
 
-        第一块：靠右。
-        第二块：居中。
-        第三块：靠左。
-
-        通过统一字号自动适配，
-        避免 four-digit number 溢出。
-
-        任何字符均不得跨越砖块边界。
+        1. 最大字号提升至 15px。
+        2. 三块砖全部严格居中。
+        3. 统一字体、字号、字重和基线。
+        4. 适当缩小字距，提高空间利用率。
+        5. 任何字符不得跨过砖块边界。
+        6. 不改变砖块尺寸。
     */
 
     .brick-instruction {
+
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
 
         font-size:
             var(--brick-instruction-font-size);
@@ -1317,7 +1302,7 @@
         font-size:
             min(
                 var(--brick-instruction-font-size),
-                3.65cqw
+                4.6cqw
             );
 
         font-weight: normal;
@@ -1326,49 +1311,60 @@
 
         line-height: 1.2;
 
+        text-align: center;
+
         padding:
-
             0
-
             var(--brick-text-inset);
 
         overflow: hidden;
 
     }
 
-    .brick-instruction-first {
 
-        justify-content: flex-end;
+    /*
+        不再使用第一块靠右、
+        第三块靠左的设计。
 
-        text-align: right;
+        三块砖全部使用相同的居中规范。
+    */
 
-    }
-
-    .brick-instruction-middle {
+    .brick-instruction-first,
+    .brick-instruction-middle,
+    .brick-instruction-last {
 
         justify-content: center;
-
         text-align: center;
 
     }
 
-    .brick-instruction-last {
 
-        justify-content: flex-start;
+    /*
+        第一排英文使用独立文字容器。
 
-        text-align: left;
-
-    }
+        文字自身可以进行少量字距调整，
+        但不能跨越砖块边界。
+    */
 
     .brick-instruction-text {
 
-        display: block;
+        display: inline-block;
 
-        max-width: 100%;
+        flex-shrink: 0;
+
+        width: max-content;
+        max-width: none;
 
         white-space: nowrap;
 
-        overflow: hidden;
+        text-align: center;
+
+        line-height: inherit;
+
+        font-size: inherit;
+        font-weight: inherit;
+
+        letter-spacing: inherit;
 
     }
 
@@ -1406,12 +1402,6 @@
     .brick-blank {
         user-select: none;
     }
-
-    /*
-        输入框与其他九块砖完全等宽、等高。
-
-        减弱凹陷效果，使其自然融入砖墙。
-    */
 
     .brick-input {
 
@@ -1514,9 +1504,7 @@
     }
 
     .brick-button:hover {
-
         background-color: #CECAFA;
-
     }
 
     .brick-button:active {
@@ -1552,9 +1540,6 @@
         显影：
 
               Spring     Home     Wells
-
-        所有可见导航项目组成一个整体，
-        以整个网页宽度为居中基准。
     */
 
     .right-column {
@@ -1713,9 +1698,7 @@
     }
 
     .site-layout.magic-mode .spring-slot {
-
         grid-template-columns: 1fr;
-
     }
 
     .site-layout.magic-mode .nav-spring {
@@ -1879,9 +1862,7 @@
         padding: 20px 0;
 
         border-top:
-
             1px solid
-
             var(--border-color);
 
         text-align: center;
@@ -1943,11 +1924,9 @@
 
             --egg-entry-offset: 13px;
 
-            /* 砖墙响应式适配 */
-
             --brick-height: 28px;
 
-            --brick-text-inset: 2px;
+            --brick-text-inset: 1px;
 
             --brick-wall-bottom-space: 20px;
 
@@ -2015,20 +1994,20 @@
             --shadow-blur: 2px;
 
             --brand-font-size: 28px;
+
             --name-font-size: 26px;
+
             --tagline-font-size: 16px;
 
             --navigation-font-size: 16px;
 
             --egg-entry-offset: 15px;
 
-            /* 移动端砖墙尺寸 */
-
             --brick-wall-width: 315px;
 
             --brick-height: 30px;
 
-            --brick-text-inset: 3px;
+            --brick-text-inset: 1.5px;
 
             --brick-wall-bottom-space: 22px;
 
@@ -2045,7 +2024,6 @@
 
         /*
             移动端卡片与导航上下排列。
-
             恢复导航栏底部分割线。
         */
 
@@ -2121,9 +2099,7 @@
         }
 
         .plaque.magic.egg-open .slogan {
-
             padding-bottom: 12px;
-
         }
 
         .top-navigation {
@@ -2139,9 +2115,7 @@
             justify-content: center;
 
             border-bottom:
-
                 1px solid
-
                 var(--border-color);
 
         }
@@ -2272,7 +2246,7 @@
 
             --brick-height: 28px;
 
-            --brick-text-inset: 2px;
+            --brick-text-inset: 1px;
 
         }
 
@@ -2300,9 +2274,7 @@
     @media (hover: none) {
 
         .egg-title:active {
-
             color: var(--primary-color);
-
         }
 
     }
@@ -2577,7 +2549,7 @@
 
 
                                             <!-- ============================ -->
-                                            <!-- 第一行：连续英文铭文         -->
+                                            <!-- 第一行：三块居中英文砖       -->
                                             <!-- ============================ -->
 
                                             <div
@@ -2987,6 +2959,9 @@
         const instructionBricks =
             document.querySelectorAll(".brick-instruction");
 
+        const instructionTexts =
+            document.querySelectorAll(".brick-instruction-text");
+
         const navigationLinks =
             document.querySelectorAll(
                 ".top-navigation a[data-section]"
@@ -3233,13 +3208,9 @@
                     const t = progress;
 
 
-                    /* 缓慢启动，逐渐加速 */
-
                     const ease =
                         Math.pow(t, 1.65);
 
-
-                    /* 风向扰动 */
 
                     const sway =
 
@@ -3373,11 +3344,6 @@
                 "YUNTIAN LI FACIEBAT";
 
 
-            /*
-                提前测量完整署名宽度，
-                保持从左至右的打字效果。
-            */
-
             const measuringCanvas =
                 document.createElement("canvas");
 
@@ -3467,32 +3433,33 @@
 
 
         /* ======================================== */
-        /* 08. 英文铭文统一字号自动适配              */
+        /* 08. 第一排英文铭文统一字号自动适配        */
         /* ======================================== */
 
         /*
-            第一行：
+            本次重点修改。
 
-            Please enter a
-            four-digit number
-            to the question
+            目标：
 
-            测量三段文字的实际宽度。
+            第一排文字尽可能大，
+            三段文字严格居中，
+            保持统一的字号及基线。
 
-            如果任意一段文字无法完整容纳，
-            则统一缩小三段文字的字号。
+            适配顺序：
 
-            不单独缩小其中任何一段，
-            不改变砖块尺寸，
-            不允许文字跨越边界。
+            1. 优先使用较大的响应式字号。
+
+            2. 如果文字略微超出砖块，
+               优先统一微调字距。
+
+            3. 如果调整字距仍不能完整容纳，
+               再统一减小字号。
+
+            4. 使用浏览器实际渲染后的文字宽度
+               检查是否存在溢出。
+
+            不改变十块砖的任何几何尺寸。
         */
-
-        const instructionCanvas =
-            document.createElement("canvas");
-
-        const instructionContext =
-            instructionCanvas.getContext("2d");
-
 
         function fitBrickInstruction() {
 
@@ -3504,22 +3471,30 @@
                 return;
             }
 
-            if (!instructionContext) {
+            if (
+                !instructionBricks.length ||
+                !instructionTexts.length
+            ) {
                 return;
             }
 
 
             /*
-                清除上一次计算的字号，
-                重新读取 CSS 响应式字号。
+                清除上一次计算的字号和字距。
             */
 
             instructionBricks.forEach(brick => {
 
                 brick.style.fontSize = "";
 
+                brick.style.letterSpacing = "";
+
             });
 
+
+            /*
+                获取当前响应式最大字号。
+            */
 
             const firstBrick =
                 instructionBricks[0];
@@ -3527,36 +3502,74 @@
             const firstStyle =
                 window.getComputedStyle(firstBrick);
 
+            const rootStyle =
+                window.getComputedStyle(
+                    document.documentElement
+                );
 
-            let uniformFontSize =
+
+            let fontSize =
                 parseFloat(firstStyle.fontSize);
 
 
-            instructionBricks.forEach(brick => {
+            const minSpacing =
+
+                parseFloat(
+
+                    rootStyle.getPropertyValue(
+                        "--brick-instruction-min-spacing"
+                    )
+
+                ) || -0.25;
+
+
+            let letterSpacing = 0;
+
+
+            /*
+                统一设置全部三块英文砖的排版参数。
+            */
+
+            function applyTypography(size, spacing) {
+
+                instructionBricks.forEach(brick => {
+
+                    brick.style.fontSize =
+                        size + "px";
+
+                    brick.style.letterSpacing =
+                        spacing + "px";
+
+                });
+
+            }
+
+
+            /*
+                获取砖块内部实际可用宽度。
+
+                clientWidth 已排除边框，
+                再减去左右 padding。
+
+                额外留出 0.5px 安全距离，
+                防止亚像素渲染造成文字越界。
+            */
+
+            function getAvailableWidth(brick) {
 
                 const style =
                     window.getComputedStyle(brick);
 
-                const text =
-                    brick.textContent.trim();
-
-
                 const paddingLeft =
-
                     parseFloat(style.paddingLeft) || 0;
 
-
                 const paddingRight =
-
                     parseFloat(style.paddingRight) || 0;
 
 
-                /*
-                    留出 1px 安全距离，
-                    避免字体渲染误差造成溢出。
-                */
+                return Math.max(
 
-                const availableWidth =
+                    0,
 
                     brick.clientWidth -
 
@@ -3564,98 +3577,290 @@
 
                     paddingRight -
 
-                    1;
+                    0.5
 
+                );
 
-                if (availableWidth <= 0) {
-                    return;
-                }
-
-
-                const currentFontSize =
-                    parseFloat(style.fontSize);
-
-
-                instructionContext.font =
-
-                    style.fontWeight +
-
-                    " " +
-
-                    currentFontSize +
-
-                    "px " +
-
-                    style.fontFamily;
-
-
-                const measuredWidth =
-
-                    instructionContext.measureText(text).width;
-
-
-                if (
-
-                    measuredWidth > availableWidth &&
-
-                    measuredWidth > 0
-
-                ) {
-
-                    const fittedSize =
-
-                        currentFontSize *
-
-                        availableWidth /
-
-                        measuredWidth;
-
-
-                    uniformFontSize =
-
-                        Math.min(
-
-                            uniformFontSize,
-
-                            fittedSize
-
-                        );
-
-                }
-
-            });
+            }
 
 
             /*
-                所有三段文字统一使用能够完整容纳
-                最长文字的字号。
+                检查三段文字是否全部完整位于砖块内。
+
+                采用实际 DOM 渲染尺寸，
+                而非仅依赖 Canvas 的字体宽度估计。
             */
 
-            instructionBricks.forEach(brick => {
+            function allTextsFit() {
 
-                brick.style.fontSize =
+                return Array.from(
 
-                    uniformFontSize + "px";
+                    instructionBricks
 
-            });
+                ).every((brick, index) => {
+
+                    const text =
+                        instructionTexts[index];
+
+                    const availableWidth =
+                        getAvailableWidth(brick);
+
+                    const actualWidth =
+                        text.getBoundingClientRect().width;
+
+
+                    return (
+
+                        availableWidth > 0 &&
+
+                        actualWidth <= availableWidth
+
+                    );
+
+                });
+
+            }
+
+
+            /*
+                先使用原始大字号和正常字距。
+            */
+
+            applyTypography(fontSize, 0);
+
+
+            if (allTextsFit()) {
+                return;
+            }
+
+
+            /*
+                第一步：
+
+                保留大字号，
+                统一轻微压缩字距。
+
+                每次调整 0.025px，
+                最大压缩程度由 CSS 参数控制。
+            */
+
+            while (
+
+                letterSpacing > minSpacing
+
+            ) {
+
+                letterSpacing = Math.max(
+
+                    minSpacing,
+
+                    letterSpacing - 0.025
+
+                );
+
+
+                applyTypography(
+
+                    fontSize,
+
+                    letterSpacing
+
+                );
+
+
+                if (allTextsFit()) {
+                    return;
+                }
+
+            }
+
+
+            /*
+                第二步：
+
+                如果最长的 four-digit number
+                仍然无法放入砖块，
+
+                再统一缩小三个文字区域的字号。
+
+                此处采用 0.05px 步长，
+                尽可能保留较大的可用字号。
+            */
+
+            let attempts = 0;
+
+            const maxAttempts = 400;
+
+
+            while (
+
+                !allTextsFit() &&
+
+                fontSize > 1 &&
+
+                attempts < maxAttempts
+
+            ) {
+
+                fontSize = Math.max(
+
+                    1,
+
+                    fontSize - 0.05
+
+                );
+
+
+                applyTypography(
+
+                    fontSize,
+
+                    letterSpacing
+
+                );
+
+
+                attempts++;
+
+            }
+
+
+            /*
+                第三步：
+
+                在已经能够完整显示的情况下，
+                尝试恢复较自然的字距。
+
+                保持统一字号不变，
+                将字距尽可能恢复至零。
+
+                避免不必要的文字压缩。
+            */
+
+            let bestSpacing = letterSpacing;
+
+
+            while (bestSpacing < 0) {
+
+                const candidate = Math.min(
+
+                    0,
+
+                    bestSpacing + 0.025
+
+                );
+
+
+                applyTypography(
+
+                    fontSize,
+
+                    candidate
+
+                );
+
+
+                if (!allTextsFit()) {
+
+                    applyTypography(
+
+                        fontSize,
+
+                        bestSpacing
+
+                    );
+
+                    break;
+
+                }
+
+
+                bestSpacing = candidate;
+
+            }
 
         }
 
 
         /*
-            卡片宽度发生变化时，
-            重新适配第一行字号。
+            使用 ResizeObserver 监听砖墙宽度。
+
+            仅在宽度实际发生变化时重新排版，
+            避免高度变化造成重复计算。
         */
+
+        let previousBrickWallWidth = 0;
+
+        let brickFitFrame = null;
+
+
+        function scheduleBrickFit() {
+
+            if (brickFitFrame !== null) {
+
+                cancelAnimationFrame(
+                    brickFitFrame
+                );
+
+            }
+
+
+            brickFitFrame =
+                requestAnimationFrame(() => {
+
+                    brickFitFrame = null;
+
+                    if (eggRevealed) {
+
+                        fitBrickInstruction();
+
+                    }
+
+                });
+
+        }
+
 
         if ("ResizeObserver" in window) {
 
             const brickResizeObserver =
 
-                new ResizeObserver(() => {
+                new ResizeObserver(entries => {
+
+                    const entry = entries[0];
+
+                    if (!entry) {
+                        return;
+                    }
+
+                    const currentWidth =
+                        entry.contentRect.width;
+
+
+                    if (
+
+                        Math.abs(
+
+                            currentWidth -
+
+                            previousBrickWallWidth
+
+                        ) < 0.1
+
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    previousBrickWallWidth =
+                        currentWidth;
+
 
                     if (eggRevealed) {
 
-                        fitBrickInstruction();
+                        scheduleBrickFit();
 
                     }
 
@@ -3672,7 +3877,7 @@
 
                 "resize",
 
-                fitBrickInstruction
+                scheduleBrickFit
 
             );
 
@@ -3689,7 +3894,7 @@
 
                 if (eggRevealed) {
 
-                    fitBrickInstruction();
+                    scheduleBrickFit();
 
                 }
 
@@ -3708,12 +3913,7 @@
             1. 隐藏入口立即消失。
             2. 不保留入口所占空间。
             3. 十块砖组成的彩蛋自然展开。
-            4. 第一行自动适配统一字号。
-
-            收起显影：
-
-            自动关闭砖墙，
-            恢复隐藏入口的初始状态。
+            4. 第一行自动适配较大的统一字号。
         */
 
         function setEggExpanded(isOpen) {
@@ -3752,6 +3952,14 @@
 
 
             if (isOpen) {
+
+                /*
+                    先同步计算文字尺寸，
+                    避免彩蛋展开时出现短暂溢出。
+                */
+
+                fitBrickInstruction();
+
 
                 requestAnimationFrame(() => {
 
@@ -3794,13 +4002,6 @@
         /* ======================================== */
         /* 10. Spring 导航显影                       */
         /* ======================================== */
-
-        /*
-            Spring 与藏书票显影状态绑定。
-
-            荧光动画仅在从普通状态
-            转为显影状态时播放一次。
-        */
 
         function setSpringVisible(
             isOpen,
@@ -3861,11 +4062,6 @@
                 );
 
 
-                /*
-                    连续快速点击时，
-                    确保荧光动画能够重新开始。
-                */
-
                 void springLink.offsetWidth;
 
 
@@ -3916,21 +4112,6 @@
         /* ======================================== */
         /* 11. 藏书票显影与恢复                      */
         /* ======================================== */
-
-        /*
-            showMagic 只负责视觉状态。
-
-            URL 统一由 navigateTo 管理。
-
-            显影状态同时控制：
-
-            1. Perpetual Noria。
-            2. FACIEBAT 署名。
-            3. 风沙消散。
-            4. 中文题词。
-            5. 隐藏彩蛋。
-            6. Spring 导航。
-        */
 
         function showMagic(
             isOpen,
@@ -4067,10 +4248,6 @@
             );
 
 
-            /*
-                同步 Spring 导航状态。
-            */
-
             setSpringVisible(
 
                 isOpen,
@@ -4142,8 +4319,6 @@
 
             /*
                 Research 已删除。
-
-                旧链接返回普通 Home。
             */
 
             if (route === "research") {
@@ -4238,11 +4413,6 @@
                 getRoute();
 
 
-            /*
-                防止 hashchange 和 popstate
-                重复触发同一个页面状态。
-            */
-
             if (
 
                 currentRoute === target.route &&
@@ -4269,7 +4439,9 @@
                 target.section;
 
 
-            /* 更新正文 */
+            /*
+                更新正文。
+            */
 
             pageSections.forEach(section => {
 
@@ -4465,20 +4637,6 @@
                 }
 
 
-                /*
-                    普通 Home：
-
-                    #home → #noria
-
-                    显影 Home：
-
-                    #noria → #home
-
-                    显影 Spring：
-
-                    #spring → #home
-                */
-
                 if (revealed) {
 
                     navigateTo("home");
@@ -4507,8 +4665,7 @@
 
             Wells → #wells
 
-            保留 Ctrl / Command 点击、
-            新标签页打开等浏览器原生功能。
+            保留浏览器原生新标签页功能。
         */
 
         pageLinks.forEach(link => {
