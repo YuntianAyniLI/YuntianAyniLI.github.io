@@ -5,7 +5,9 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
+
+    <meta name="google-site-verification"
+          content="RebDBB38xNaknpnWruvozO5hpuQCysDrPO0lNb4GbHo" />
 
     <title>Yuntian Li</title>
 
@@ -16,6 +18,8 @@
     /* ======================================== */
 
     :root {
+
+        /* 基础配色 */
 
         --primary-color: #500650;
         --muted-color: #555555;
@@ -51,15 +55,14 @@
         --open-drink-height: 55px;
 
         --closed-bottom-space: 10px;
-
         --underline-gap: 7px;
         --closed-drink-bottom-gap: 12px;
 
-        /* 彩蛋入口位置 */
+        /* 彩蛋入口 */
 
         --egg-entry-offset: 15px;
 
-        /* 阴影 */
+        /* 藏书票阴影 */
 
         --shadow-x: 5px;
         --shadow-y: 6px;
@@ -68,7 +71,6 @@
         /* 字号 */
 
         --brand-font-size: clamp(24px, 2.5vw, 36px);
-
         --name-font-size: clamp(20px, 2vw, 29px);
 
         --closed-name-font-size:
@@ -82,6 +84,41 @@
         --egg-title-font-size: 11px;
         --egg-font-size: 12px;
         --egg-question-font-size: 14px;
+
+        /* ======================================== */
+        /* 彩蛋砖墙参数                             */
+        /* ======================================== */
+
+        --brick-wall-width: 315px;
+
+        --brick-height: 30px;
+        --brick-gap: 3px;
+
+        --brick-color: var(--shadow-color);
+
+        --brick-border:
+            rgba(80, 6, 80, 0.25);
+
+        --brick-highlight:
+            rgba(255, 255, 255, 0.80);
+
+        --brick-dark-edge:
+            rgba(80, 6, 80, 0.10);
+
+        --brick-shadow:
+            rgba(80, 6, 80, 0.14);
+
+        --brick-input-shadow:
+            rgba(80, 6, 80, 0.18);
+
+        --brick-instruction-font-size: 13px;
+        --brick-question-font-size: 15px;
+        --brick-button-font-size: 12px;
+
+        --brick-text-inset: 4px;
+
+        --brick-wall-top-space: 0px;
+        --brick-wall-bottom-space: 22px;
 
         /* 动画 */
 
@@ -186,10 +223,11 @@
     }
 
     a:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    input:focus-visible {
 
         outline: 1px dotted var(--primary-color);
-        outline-offset: 4px;
+        outline-offset: 3px;
 
     }
 
@@ -234,11 +272,11 @@
     /*
         分割线固定在导航栏底部高度。
 
-        它从左至右贯穿整个网页，
-        并位于半透明藏书票的下层。
+        未显影时位于 Take a drink 下方。
 
-        未显影：位于 Take a drink 下方。
-        显影后：位于完整署名下方。
+        显影时位于 YUNTIAN LI FACIEBAT 下方。
+
+        分割线位于半透明藏书票的下层。
     */
 
     .site-layout::before {
@@ -256,6 +294,7 @@
         background-color: var(--border-color);
 
         z-index: 0;
+
         pointer-events: none;
 
     }
@@ -268,6 +307,7 @@
     .plaque {
 
         position: relative;
+
         z-index: 2;
 
         min-width: 0;
@@ -287,6 +327,7 @@
             rgba(204, 204, 255, var(--plaque-opacity));
 
         color: var(--primary-color);
+
         text-align: center;
 
         box-shadow:
@@ -314,6 +355,7 @@
     .expandable {
 
         display: grid;
+
         grid-template-rows: 0fr;
 
         opacity: 0;
@@ -332,6 +374,7 @@
     .expandable.is-open {
 
         grid-template-rows: 1fr;
+
         opacity: 1;
 
     }
@@ -339,6 +382,7 @@
     .expandable-inner {
 
         min-height: 0;
+
         overflow: hidden;
 
     }
@@ -351,6 +395,7 @@
     .brand-area {
 
         display: grid;
+
         grid-template-rows: 0fr;
 
         perspective: 500px;
@@ -366,6 +411,7 @@
     .brand-area .expandable-inner {
 
         min-height: 0;
+
         overflow: hidden;
 
     }
@@ -380,6 +426,7 @@
         height: var(--open-brand-height);
 
         margin: 0;
+
         padding: 10px 0 2px;
 
         font-size: var(--brand-font-size);
@@ -422,6 +469,7 @@
     .plaque.magic .brand-title {
 
         transform: rotateX(0deg);
+
         opacity: 1;
 
     }
@@ -436,9 +484,8 @@
 
         Yuntian Li
 
-        相比上一版本加大 3px。
-        姓名位置向下移动。
-        与 Take a drink 之间的间距缩小。
+        首字母大写，粗体。
+        字号略大。
 
         显影：
 
@@ -459,6 +506,7 @@
         padding: 0;
 
         font-size: var(--closed-name-font-size);
+
         line-height: 1.5;
 
         white-space: nowrap;
@@ -506,6 +554,7 @@
     .personal-name {
 
         font: inherit;
+
         flex-shrink: 0;
 
     }
@@ -520,6 +569,7 @@
     .role-clip {
 
         display: grid;
+
         grid-template-columns: 0fr;
 
         min-width: 0;
@@ -540,6 +590,7 @@
     .role-inner {
 
         min-width: 0;
+
         overflow: hidden;
 
         white-space: nowrap;
@@ -559,6 +610,7 @@
     .plaque.magic .role-clip {
 
         grid-template-columns: 1fr;
+
         opacity: 1;
 
     }
@@ -577,6 +629,7 @@
         min-height: 1.5em;
 
         font-weight: 400;
+
         white-space: nowrap;
 
     }
@@ -623,15 +676,6 @@
     /* ======================================== */
     /* 11. Take a drink 题签                     */
     /* ======================================== */
-
-    /*
-        未显影时适当上移 Take a drink。
-
-        显影后位于全局分割线下方。
-
-        收起时中文立即消失，
-        Take a drink 不播放反向横向动画。
-    */
 
     .slogan {
 
@@ -691,6 +735,7 @@
         border: none;
 
         background: transparent;
+
         color: var(--primary-color);
 
         font: inherit;
@@ -727,6 +772,7 @@
     .drink:disabled {
 
         opacity: 1;
+
         color: var(--primary-color);
 
     }
@@ -756,6 +802,7 @@
         fill: none;
 
         stroke: var(--primary-color);
+
         stroke-width: 0.85;
 
         stroke-linecap: round;
@@ -852,6 +899,7 @@
     .poem-clip {
 
         display: grid;
+
         grid-template-columns: 0fr;
 
         min-width: 0;
@@ -874,6 +922,7 @@
     .poem-window {
 
         min-width: 0;
+
         overflow: hidden;
 
     }
@@ -901,6 +950,7 @@
     .plaque.magic .poem-clip {
 
         grid-template-columns: 1fr;
+
         opacity: 1;
 
     }
@@ -909,27 +959,28 @@
         transform: translateX(0);
     }
 
+    /*
+        收起时中文直接消失。
+
+        不播放反向滑出动画。
+    */
+
     .plaque:not(.magic) .poem-clip,
     .plaque:not(.magic) .poem {
-
         transition: none;
-
     }
 
 
     /* ======================================== */
-    /* 15. 彩蛋入口及独立展开区域                */
+    /* 15. 彩蛋入口                              */
     /* ======================================== */
 
     /*
-        IF YOU ALREADY KNOW 不再单独占据一行高度。
+        IF YOU ALREADY KNOW 位于原有底部留白内。
 
-        它位于显影后题词下方的留白区域内。
+        不单独占据卡片高度。
 
-        因此彩蛋未展开时，
-        卡片高度只由主要可见内容决定。
-
-        点击入口后，表单才向下撑开卡片。
+        点击后立即消失，不再保留任何占位。
     */
 
     .magic-extra {
@@ -939,6 +990,7 @@
         height: 0;
 
         opacity: 0;
+
         visibility: hidden;
 
         pointer-events: none;
@@ -950,12 +1002,12 @@
         height: auto;
 
         opacity: 1;
+
         visibility: visible;
 
         pointer-events: auto;
 
         transition:
-
             opacity 0.6s ease 0.65s;
 
     }
@@ -983,18 +1035,23 @@
         height: 15px;
 
         margin: 0;
+
         padding: 0;
 
         font-size: var(--egg-title-font-size);
+
         font-weight: normal;
+
         line-height: 15px;
 
         color: var(--hidden-color);
 
         background: transparent;
+
         border: none;
 
         cursor: pointer;
+
         user-select: none;
 
         transition: color 0.2s ease;
@@ -1002,11 +1059,14 @@
     }
 
     .egg-title:hover,
-    .egg-title:focus-visible,
-    .egg-title[aria-expanded="true"] {
+    .egg-title:focus-visible {
 
         color: var(--primary-color);
 
+    }
+
+    .plaque.egg-open .egg-title {
+        display: none;
     }
 
     .egg-content {
@@ -1023,106 +1083,576 @@
 
 
     /* ======================================== */
-    /* 16. 彩蛋表单                              */
+    /* 16. 彩蛋砖墙整体结构                      */
     /* ======================================== */
+
+    /*
+        严格的半砖错缝结构：
+
+          ┌────────┬────────┬────────┐
+          │   1    │   2    │   3    │
+          └────────┴────────┴────────┘
+
+               ┌────────┬────────┐
+               │   4    │   5    │
+               └────────┴────────┘
+
+          ┌────────┬────────┬────────┐
+          │   6    │   7    │   8    │
+          └────────┴────────┴────────┘
+
+               ┌────────┬────────┐
+               │   9    │   10   │
+               └────────┴────────┘
+
+
+        所有砖块完全等宽、等高。
+
+        使用六列 CSS Grid。
+
+        每块砖跨越两列。
+
+        第二、四行向右偏移一列，
+        即半块砖及半条砖缝。
+
+        不单独为输入框及按钮调整尺寸。
+    */
 
     .easter-egg-form {
 
-        padding: 7px 5px 15px;
+        width: 100%;
+
+        margin: 0 auto;
+
+        padding:
+
+            var(--brick-wall-top-space)
+
+            3px
+
+            var(--brick-wall-bottom-space);
 
         font-size: var(--egg-font-size);
 
     }
 
-    .easter-egg-form p {
+    .brick-wall {
 
-        margin: 6px 0;
+        width: 100%;
 
-        font-size: var(--egg-font-size);
-        line-height: 1.4;
+        max-width: var(--brick-wall-width);
 
-        color: var(--primary-color);
+        margin: 0 auto;
+
+        /*
+            使用容器相对字号。
+
+            当桌面端藏书票较窄时，
+            第一行三段英文统一缩小，
+            而不是改变砖块宽度。
+        */
+
+        container-type: inline-size;
 
     }
 
-    .easter-egg-form .egg-question {
+    .brick-grid {
 
-        margin: 7px 0;
+        display: grid;
 
-        font-size: var(--egg-question-font-size);
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+
+        grid-auto-rows:
+            var(--brick-height);
+
+        gap: var(--brick-gap);
+
+        width: 100%;
+
+        margin: 0;
 
     }
 
-    .egg-input {
 
-        width: 140px;
-        max-width: 90%;
+    /* ======================================== */
+    /* 17. 十块砖的统一尺寸与立体质感            */
+    /* ======================================== */
 
-        padding: 4px 7px;
+    .brick {
 
-        font-size: var(--egg-font-size);
-        line-height: 1.3;
+        /*
+            每块砖占用两列。
 
-        color: var(--primary-color);
-        background-color: var(--shadow-color);
+            输入框和按钮同样使用这一规则。
+        */
 
-        border: 1px solid var(--primary-color);
+        grid-column: span 2;
+
+        width: 100%;
+
+        height: var(--brick-height);
+
+        min-width: 0;
+
+        min-height: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        margin: 0;
+
+        padding: 0;
+
+        border:
+
+            1px solid
+
+            var(--brick-border);
+
         border-radius: 0;
 
+        background-color:
+            var(--brick-color);
+
+        color:
+            var(--primary-color);
+
+        font-family:
+            "Times New Roman",
+            Times,
+            serif;
+
+        font-size:
+            var(--egg-font-size);
+
+        font-weight: normal;
+
+        line-height: 1;
+
+        white-space: nowrap;
+
+        text-align: center;
+
+        /*
+            左上高光。
+            右下暗边。
+            轻微外部投影。
+
+            形成凸起的浅浮雕砖块。
+        */
+
+        box-shadow:
+
+            inset 1px 1px 0
+            var(--brick-highlight),
+
+            inset -2px -2px 0
+            var(--brick-dark-edge),
+
+            1px 2px 1px
+            var(--brick-shadow);
+
     }
 
-    .egg-input:focus {
 
-        outline: 1px solid var(--primary-color);
+    /* ======================================== */
+    /* 18. 砖块的精确位置                        */
+    /* ======================================== */
+
+    /* 第一行：三块砖 */
+
+    .brick-1 {
+
+        grid-row: 1;
+
+        grid-column: 1 / span 2;
+
+    }
+
+    .brick-2 {
+
+        grid-row: 1;
+
+        grid-column: 3 / span 2;
+
+    }
+
+    .brick-3 {
+
+        grid-row: 1;
+
+        grid-column: 5 / span 2;
+
+    }
+
+
+    /* 第二行：两块砖，半砖错缝 */
+
+    .brick-4 {
+
+        grid-row: 2;
+
+        grid-column: 2 / span 2;
+
+    }
+
+    .brick-5 {
+
+        grid-row: 2;
+
+        grid-column: 4 / span 2;
+
+    }
+
+
+    /* 第三行：空砖、输入框、空砖 */
+
+    .brick-6 {
+
+        grid-row: 3;
+
+        grid-column: 1 / span 2;
+
+    }
+
+    .brick-7 {
+
+        grid-row: 3;
+
+        grid-column: 3 / span 2;
+
+    }
+
+    .brick-8 {
+
+        grid-row: 3;
+
+        grid-column: 5 / span 2;
+
+    }
+
+
+    /* 第四行：Confirm 和 Reset */
+
+    .brick-9 {
+
+        grid-row: 4;
+
+        grid-column: 2 / span 2;
+
+    }
+
+    .brick-10 {
+
+        grid-row: 4;
+
+        grid-column: 4 / span 2;
+
+    }
+
+
+    /* ======================================== */
+    /* 19. 第一行：连续但不跨越砖缝的英文铭文    */
+    /* ======================================== */
+
+    /*
+        Please enter a | 4-digit number | to the question
+
+        三段文字：
+
+        1. 使用相同字体。
+        2. 使用相同字号。
+        3. 使用相同字重。
+        4. 使用相同基线。
+        5. 不跨越任何砖块边界。
+
+        第一块靠右。
+        第二块居中。
+        第三块靠左。
+
+        使砖缝成为整句话的自然间隔。
+    */
+
+    .brick-instruction {
+
+        font-size:
+            var(--brick-instruction-font-size);
+
+        /*
+            通过容器宽度统一调整第一行字号。
+
+            保证最长的一段英文在较窄的卡片中
+            也有足够空间。
+        */
+
+        font-size:
+            min(
+                var(--brick-instruction-font-size),
+                3.65cqw
+            );
+
+        font-weight: normal;
+
+        letter-spacing: 0;
+
+        line-height: 1.2;
+
+        padding:
+
+            0
+
+            var(--brick-text-inset);
+
+        overflow: hidden;
+
+    }
+
+    .brick-instruction-first {
+
+        justify-content: flex-end;
+
+        text-align: right;
+
+    }
+
+    .brick-instruction-middle {
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+    .brick-instruction-last {
+
+        justify-content: flex-start;
+
+        text-align: left;
+
+    }
+
+    /*
+        单独的文字容器。
+
+        不允许文字换行，
+        也不允许溢出砖块边界。
+    */
+
+    .brick-instruction-text {
+
+        display: block;
+
+        max-width: 100%;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+    }
+
+
+    /* ======================================== */
+    /* 20. 第二行：中文题目                       */
+    /* ======================================== */
+
+    /*
+        去掉原有逗号。
+
+        两个四字短句分别位于两块等宽砖中。
+
+        保留原有自定义中文字体。
+    */
+
+    .brick-question {
+
+        font-size:
+            var(--brick-question-font-size);
+
+        font-size:
+            min(
+                var(--brick-question-font-size),
+                5.2cqw
+            );
+
+        font-weight: normal;
+
+        letter-spacing: 0.04em;
+
+        line-height: 1.2;
+
+        padding: 0 3px;
+
+    }
+
+
+    /* ======================================== */
+    /* 21. 第三行：空砖与凹陷输入砖              */
+    /* ======================================== */
+
+    .brick-blank {
+
+        user-select: none;
+
+    }
+
+    /*
+        输入框本身就是一块砖。
+
+        不额外套用一个尺寸不同的输入框。
+
+        宽度、高度和外边框与其他九块砖一致。
+
+        仅通过内阴影表达凹陷感。
+    */
+
+    .brick-input {
+
+        display: block;
+
+        appearance: none;
+        -webkit-appearance: none;
+
+        min-width: 0;
+
+        padding: 0 4px;
+
+        background-color:
+            var(--brick-color);
+
+        font-size:
+            var(--egg-font-size);
+
+        line-height: normal;
+
+        text-align: center;
+
+        letter-spacing: 3px;
+
+        caret-color:
+            var(--primary-color);
+
+        box-shadow:
+
+            inset 2px 2px 3px
+            var(--brick-input-shadow),
+
+            inset -1px -1px 0
+            var(--brick-highlight);
+
+        transition:
+
+            box-shadow 0.2s ease,
+
+            border-color 0.2s ease;
+
+    }
+
+    .brick-input:focus {
+
+        outline: none;
+
+        border-color:
+            rgba(80, 6, 80, 0.65);
+
+        box-shadow:
+
+            inset 2px 2px 4px
+            rgba(80, 6, 80, 0.22),
+
+            inset -1px -1px 0
+            var(--brick-highlight);
+
+    }
+
+    .brick-input:focus-visible {
+
+        outline:
+
+            1px dotted
+
+            var(--primary-color);
+
         outline-offset: 1px;
 
     }
 
-    .egg-buttons {
 
-        display: flex;
+    /* ======================================== */
+    /* 22. 第四行：可按压的活动砖块              */
+    /* ======================================== */
 
-        justify-content: center;
-        align-items: center;
+    .brick-button {
 
-        flex-wrap: wrap;
+        appearance: none;
+        -webkit-appearance: none;
 
-        gap: 7px;
+        font-size:
+            var(--brick-button-font-size);
 
-        margin-top: 8px;
-
-    }
-
-    .egg-buttons button {
-
-        padding: 3px 11px;
-
-        font-size: var(--egg-font-size);
-        line-height: 1.4;
-
-        background-color: var(--shadow-color);
-        color: var(--primary-color);
-
-        border: 1px solid var(--primary-color);
-        border-radius: 0;
+        font-size:
+            min(
+                var(--brick-button-font-size),
+                4.5cqw
+            );
 
         cursor: pointer;
+
+        /*
+            不改变按钮尺寸。
+
+            鼠标按下时仅改变阴影，
+            表现砖块向墙体内部下陷。
+        */
 
         transition:
 
             background-color 0.15s ease,
 
-            color 0.15s ease;
+            box-shadow 0.12s ease,
+
+            border-color 0.15s ease;
 
     }
 
-    .egg-buttons button:hover {
-        background-color: var(--plaque-color);
+    .brick-button:hover {
+
+        background-color:
+
+            color-mix(
+                in srgb,
+                var(--brick-color) 75%,
+                var(--plaque-color) 25%
+            );
+
+    }
+
+    .brick-button:active {
+
+        box-shadow:
+
+            inset 2px 2px 3px
+            var(--brick-input-shadow),
+
+            inset -1px -1px 0
+            rgba(255, 255, 255, 0.55);
+
+    }
+
+    .brick-button:focus-visible {
+
+        outline: 1px dotted var(--primary-color);
+
+        outline-offset: 1px;
+
     }
 
 
     /* ======================================== */
-    /* 17. 全局居中的导航栏                      */
+    /* 23. 全局居中的导航栏                      */
     /* ======================================== */
 
     /*
@@ -1130,20 +1660,21 @@
 
                   Home     Wells
 
+
         显影：
 
               Spring     Home     Wells
 
-        所有可见导航项目组成一个整体，
-        以整个网页宽度作为居中基准。
 
-        Spring 使用可展开的 Grid 容器，
-        未显影时宽度为零，不占用任何导航间距。
+        所有可见导航项目组成一个整体。
+
+        以整个网页宽度为居中基准。
     */
 
     .right-column {
 
         min-width: 0;
+
         z-index: 1;
 
     }
@@ -1155,6 +1686,7 @@
         display: flex;
 
         align-items: center;
+
         justify-content: center;
 
         padding: 0 24px;
@@ -1170,6 +1702,7 @@
         position: absolute;
 
         top: 0;
+
         left: 50%;
 
         transform: translateX(-50%);
@@ -1179,6 +1712,7 @@
         display: flex;
 
         align-items: center;
+
         justify-content: center;
 
         gap: 0;
@@ -1189,7 +1723,8 @@
 
     .navigation-primary > .nav-home {
 
-        margin-right: var(--navigation-gap);
+        margin-right:
+            var(--navigation-gap);
 
     }
 
@@ -1199,16 +1734,20 @@
 
         padding: 6px 0;
 
-        font-size: var(--navigation-font-size);
+        font-size:
+            var(--navigation-font-size);
+
         line-height: 1.4;
 
         white-space: nowrap;
 
-        color: var(--primary-color);
+        color:
+            var(--primary-color);
 
         text-decoration: none;
 
-        border-bottom: 2px solid transparent;
+        border-bottom:
+            2px solid transparent;
 
         transition:
 
@@ -1219,14 +1758,18 @@
     }
 
     .top-navigation a:hover {
-        border-bottom-color: var(--border-color);
+
+        border-bottom-color:
+            var(--border-color);
+
     }
 
     .top-navigation a.active {
 
         font-weight: bold;
 
-        border-bottom-color: var(--border-color);
+        border-bottom-color:
+            var(--border-color);
 
         background-color: transparent;
 
@@ -1234,30 +1777,8 @@
 
 
     /* ======================================== */
-    /* 18. Spring 隐藏导航及荧光显影动画         */
+    /* 24. Spring 隐藏导航及荧光显影动画         */
     /* ======================================== */
-
-    /*
-        未显影：
-
-        Spring 容器宽度为 0。
-        不占用空间，不可点击，不可键盘聚焦。
-
-        显影：
-
-        1. Spring 容器展开。
-        2. 原有 Home 和 Wells 向右自然移动。
-        3. 三个栏目重新作为整体居中。
-        4. Spring 从背景色开始显现。
-        5. 出现短暂的紫色荧光闪烁。
-        6. 恢复普通导航文字状态。
-
-        收起：
-
-        直接隐藏 Spring 文字。
-        容器平滑收缩。
-        Home 和 Wells 恢复整体居中。
-    */
 
     .spring-slot {
 
@@ -1289,13 +1810,15 @@
 
         width: max-content;
 
-        padding-right: var(--navigation-gap);
+        padding-right:
+            var(--navigation-gap);
 
     }
 
     .top-navigation .nav-spring {
 
-        color: var(--background-color);
+        color:
+            var(--background-color);
 
         opacity: 0;
 
@@ -1315,35 +1838,31 @@
 
     .site-layout.magic-mode .nav-spring {
 
-        color: var(--primary-color);
+        color:
+            var(--primary-color);
 
         opacity: 1;
+
         visibility: visible;
 
         pointer-events: auto;
 
     }
 
-    /*
-        单独通过 spring-revealing 控制动画。
-
-        这样从 #noria 进入 #spring 时，
-        不会重复播放荧光闪烁。
-
-        直接访问 #noria 或 #spring，
-        则直接显示最终导航状态。
-    */
-
     .site-layout.spring-revealing .nav-spring {
 
         animation:
 
             spring-glow
+
             var(--spring-glow-duration)
+
             ease-out
+
             both;
 
     }
+
 
     @keyframes spring-glow {
 
@@ -1427,7 +1946,7 @@
 
 
     /* ======================================== */
-    /* 19. 右侧正文                              */
+    /* 25. 右侧正文                              */
     /* ======================================== */
 
     .main-content {
@@ -1438,12 +1957,15 @@
 
         margin-top: 1px;
 
-        background-color: var(--background-color);
+        background-color:
+            var(--background-color);
 
     }
 
     .section {
+
         padding: 0;
+
     }
 
     .section h2 {
@@ -1451,16 +1973,20 @@
         margin: 0 0 20px;
 
         font-size: 24px;
+
         font-weight: normal;
 
-        color: var(--primary-color);
+        color:
+            var(--primary-color);
 
     }
 
     .section p,
     .section li {
 
-        font-size: var(--body-font-size);
+        font-size:
+            var(--body-font-size);
+
         line-height: 1.7;
 
     }
@@ -1471,7 +1997,7 @@
 
 
     /* ======================================== */
-    /* 20. 页脚                                  */
+    /* 26. 页脚                                  */
     /* ======================================== */
 
     .footer {
@@ -1480,32 +2006,44 @@
 
         padding: 20px 0;
 
-        border-top: 1px solid var(--border-color);
+        border-top:
+
+            1px solid
+
+            var(--border-color);
 
         text-align: center;
 
-        color: var(--muted-color);
+        color:
+            var(--muted-color);
 
         font-size: 14px;
+
         line-height: 1.6;
 
     }
 
     .footer p {
+
         margin: 8px 0;
+
     }
 
     .footer-item {
+
         display: inline;
+
     }
 
     .footer-separator {
+
         padding: 0 0.35em;
+
     }
 
 
     /* ======================================== */
-    /* 21. 较小桌面及平板                        */
+    /* 27. 较小桌面及平板                        */
     /* ======================================== */
 
     @media screen and (max-width: 1100px) {
@@ -1539,11 +2077,20 @@
 
             --egg-entry-offset: 13px;
 
+            /* 砖墙在较窄卡片内同比例适配 */
+
+            --brick-height: 28px;
+
+            --brick-text-inset: 2px;
+
+            --brick-wall-bottom-space: 20px;
+
         }
 
         .plaque {
 
             padding-left: 8px;
+
             padding-right: 8px;
 
         }
@@ -1551,6 +2098,7 @@
         .top-navigation {
 
             padding-left: 16px;
+
             padding-right: 16px;
 
         }
@@ -1565,15 +2113,8 @@
 
 
     /* ======================================== */
-    /* 22. 较窄桌面设备                          */
+    /* 28. 较窄桌面设备                          */
     /* ======================================== */
-
-    /*
-        避免卡片宽度缩小后，
-        全大写署名与中文题词溢出。
-
-        仅在较窄桌面屏幕调整显影内容字号。
-    */
 
     @media screen and (min-width: 769px)
                   and (max-width: 900px) {
@@ -1600,7 +2141,7 @@
 
 
     /* ======================================== */
-    /* 23. 移动设备                              */
+    /* 29. 移动设备                              */
     /* ======================================== */
 
     @media screen and (max-width: 768px) {
@@ -1614,36 +2155,53 @@
             --navigation-gap: 28px;
 
             --shadow-x: 0px;
+
             --shadow-y: 5px;
+
             --shadow-blur: 2px;
 
             --brand-font-size: 28px;
+
             --name-font-size: 26px;
+
             --tagline-font-size: 16px;
 
             --navigation-font-size: 16px;
 
             --egg-entry-offset: 15px;
 
+            /* 移动端砖墙恢复正常尺寸 */
+
+            --brick-wall-width: 315px;
+
+            --brick-height: 30px;
+
+            --brick-text-inset: 4px;
+
+            --brick-wall-bottom-space: 22px;
+
         }
 
         .site-layout {
 
-            grid-template-columns: minmax(0, 1fr);
+            grid-template-columns:
+
+                minmax(0, 1fr);
 
             min-height: 350px;
 
         }
 
         /*
-            移动端卡片和导航上下排列。
+            移动端卡片与导航上下排列。
 
-            保留原来的导航栏底部分割线，
-            不使用贯穿式桌面绿线。
+            恢复原有导航栏底部分割线。
         */
 
         .site-layout::before {
+
             display: none;
+
         }
 
         .plaque {
@@ -1680,7 +2238,8 @@
 
             height: auto;
 
-            font-size: var(--name-font-size);
+            font-size:
+                var(--name-font-size);
 
             padding: 8px 0 9px;
 
@@ -1712,6 +2271,17 @@
 
         }
 
+        /*
+            彩蛋展开后不再需要为隐藏入口
+            预留单独空间。
+        */
+
+        .plaque.magic.egg-open .slogan {
+
+            padding-bottom: 12px;
+
+        }
+
         .top-navigation {
 
             position: relative;
@@ -1725,7 +2295,10 @@
             justify-content: center;
 
             border-bottom:
-                1px solid var(--border-color);
+
+                1px solid
+
+                var(--border-color);
 
         }
 
@@ -1734,6 +2307,7 @@
             position: static;
 
             top: auto;
+
             left: auto;
 
             transform: none;
@@ -1745,6 +2319,7 @@
             min-width: 0;
 
             justify-content: center;
+
             align-items: center;
 
         }
@@ -1760,7 +2335,9 @@
         }
 
         .section h2 {
+
             font-size: 20px;
+
         }
 
         .footer {
@@ -1773,7 +2350,7 @@
 
         .easter-egg-form {
 
-            max-width: 300px;
+            max-width: 330px;
 
             margin: 0 auto;
 
@@ -1783,7 +2360,7 @@
 
 
     /* ======================================== */
-    /* 24. 小屏幕移动设备                        */
+    /* 30. 小屏幕移动设备                        */
     /* ======================================== */
 
     @media screen and (max-width: 480px) {
@@ -1791,6 +2368,7 @@
         :root {
 
             --navigation-gap:
+
                 clamp(15px, 6vw, 28px);
 
             --brand-font-size: 26px;
@@ -1816,6 +2394,7 @@
         .top-navigation {
 
             padding-left: 10px;
+
             padding-right: 10px;
 
         }
@@ -1823,6 +2402,7 @@
         .plaque {
 
             padding-left: 10px;
+
             padding-right: 10px;
 
         }
@@ -1834,14 +2414,16 @@
         }
 
         .section h2 {
+
             font-size: 18px;
+
         }
 
     }
 
 
     /* ======================================== */
-    /* 25. 极窄屏幕                              */
+    /* 31. 极窄屏幕                              */
     /* ======================================== */
 
     @media screen and (max-width: 340px) {
@@ -1856,11 +2438,16 @@
 
             --tagline-font-size: 12px;
 
+            --brick-height: 28px;
+
+            --brick-text-inset: 2px;
+
         }
 
         .plaque {
 
             padding-left: 7px;
+
             padding-right: 7px;
 
         }
@@ -1868,6 +2455,7 @@
         .top-navigation {
 
             padding-left: 8px;
+
             padding-right: 8px;
 
         }
@@ -1876,7 +2464,7 @@
 
 
     /* ======================================== */
-    /* 26. 触屏设备                              */
+    /* 32. 触屏设备                              */
     /* ======================================== */
 
     @media (hover: none) {
@@ -1891,15 +2479,8 @@
 
 
     /* ======================================== */
-    /* 27. 无动画状态及无障碍                    */
+    /* 33. 无动画状态及无障碍                    */
     /* ======================================== */
-
-    /*
-        直接访问 #noria 或 #spring 时，
-        直接显示完整显影状态。
-
-        不重新播放任何动画。
-    */
 
     .site-layout.no-animation,
     .site-layout.no-animation *,
@@ -1907,6 +2488,7 @@
     .site-layout.no-animation *::after {
 
         transition: none !important;
+
         animation: none !important;
 
     }
@@ -1918,6 +2500,7 @@
         *::after {
 
             transition: none !important;
+
             animation: none !important;
 
         }
@@ -1970,7 +2553,9 @@
                 </div>
 
 
-                <!-- 作者姓名及 FACIEBAT 署名 -->
+                <!-- ======================================== -->
+                <!-- 作者姓名及 FACIEBAT 署名                 -->
+                <!-- ======================================== -->
 
                 <div class="identity" id="identity">
 
@@ -1999,7 +2584,7 @@
                     </div>
 
 
-                    <!-- 打字机专用区域 -->
+                    <!-- 完整署名的打字机区域 -->
 
                     <span
                         class="typed-name"
@@ -2010,7 +2595,9 @@
                 </div>
 
 
-                <!-- Take a drink 显影机关 -->
+                <!-- ======================================== -->
+                <!-- Take a drink 显影机关                    -->
+                <!-- ======================================== -->
 
                 <div class="slogan">
 
@@ -2049,6 +2636,7 @@
                                     C125 26 124 19 130 19
                                 "
                             />
+
 
                             <!-- 风沙粒子容器 -->
 
@@ -2117,7 +2705,7 @@
 
 
                 <!-- ======================================== -->
-                <!-- 02. 隐藏彩蛋                              -->
+                <!-- 02. 隐藏彩蛋及标准错缝砖墙                -->
                 <!-- ======================================== -->
 
                 <div
@@ -2130,11 +2718,7 @@
                     <div class="easter-egg">
 
 
-                        <!--
-                            彩蛋入口采用绝对定位。
-
-                            未展开时不增加卡片高度。
-                        -->
+                        <!-- 点击后完全消失的隐藏入口 -->
 
                         <button
                             type="button"
@@ -2147,7 +2731,7 @@
                         </button>
 
 
-                        <!-- 彩蛋独立展开区域 -->
+                        <!-- 彩蛋展开区域 -->
 
                         <div
                             id="egg-content"
@@ -2164,38 +2748,166 @@
                                     class="easter-egg-form"
                                 >
 
-                                    <p>
-                                        Please enter a 4-digit number to the question
-                                    </p>
+                                    <div class="brick-wall">
 
-                                    <p
-                                        class="egg-question fallback-font"
-                                        lang="zh-CN"
-                                    >
-                                        舟如凫鹥，点破顷碧
-                                    </p>
+                                        <div class="brick-grid">
 
-                                    <p>
 
-                                        <input
-                                            type="password"
-                                            id="pass"
-                                            class="egg-input"
-                                            aria-label="Answer"
-                                            autocomplete="off"
-                                        >
+                                            <!-- ============================ -->
+                                            <!-- 第一行：三块等宽英文砖       -->
+                                            <!-- ============================ -->
 
-                                    </p>
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-1
+                                                    brick-instruction
+                                                    brick-instruction-first
+                                                "
+                                            >
 
-                                    <div class="egg-buttons">
+                                                <span
+                                                    class="brick-instruction-text"
+                                                >
+                                                    Please enter a
+                                                </span>
 
-                                        <button type="submit">
-                                            Confirm
-                                        </button>
+                                            </div>
 
-                                        <button type="reset">
-                                            Reset
-                                        </button>
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-2
+                                                    brick-instruction
+                                                    brick-instruction-middle
+                                                "
+                                            >
+
+                                                <span
+                                                    class="brick-instruction-text"
+                                                >
+                                                    4-digit number
+                                                </span>
+
+                                            </div>
+
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-3
+                                                    brick-instruction
+                                                    brick-instruction-last
+                                                "
+                                            >
+
+                                                <span
+                                                    class="brick-instruction-text"
+                                                >
+                                                    to the question
+                                                </span>
+
+                                            </div>
+
+
+                                            <!-- ============================ -->
+                                            <!-- 第二行：两块等宽中文砖       -->
+                                            <!-- ============================ -->
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-4
+                                                    brick-question
+                                                    fallback-font
+                                                "
+                                                lang="zh-CN"
+                                            >
+                                                舟如凫鹥
+                                            </div>
+
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-5
+                                                    brick-question
+                                                    fallback-font
+                                                "
+                                                lang="zh-CN"
+                                            >
+                                                点破顷碧
+                                            </div>
+
+
+                                            <!-- ============================ -->
+                                            <!-- 第三行：空砖 / 输入砖 / 空砖 -->
+                                            <!-- ============================ -->
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-6
+                                                    brick-blank
+                                                "
+                                                aria-hidden="true"
+                                            ></div>
+
+
+                                            <input
+                                                type="password"
+                                                id="pass"
+                                                class="
+                                                    brick
+                                                    brick-7
+                                                    brick-input
+                                                "
+                                                aria-label="Answer"
+                                                autocomplete="off"
+                                                spellcheck="false"
+                                            >
+
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    brick-8
+                                                    brick-blank
+                                                "
+                                                aria-hidden="true"
+                                            ></div>
+
+
+                                            <!-- ============================ -->
+                                            <!-- 第四行：Confirm / Reset      -->
+                                            <!-- ============================ -->
+
+                                            <button
+                                                type="submit"
+                                                class="
+                                                    brick
+                                                    brick-9
+                                                    brick-button
+                                                "
+                                            >
+                                                Confirm
+                                            </button>
+
+
+                                            <button
+                                                type="reset"
+                                                class="
+                                                    brick
+                                                    brick-10
+                                                    brick-button
+                                                "
+                                            >
+                                                Reset
+                                            </button>
+
+
+                                        </div>
 
                                     </div>
 
@@ -2226,12 +2938,7 @@
                     <div class="navigation-primary">
 
 
-                        <!--
-                            Spring 为隐藏导航。
-
-                            仅显影后占据实际宽度，
-                            并参与整个导航组的居中计算。
-                        -->
+                        <!-- 显影后出现的 Spring -->
 
                         <div
                             class="spring-slot"
@@ -2335,7 +3042,7 @@
                     </section>
 
 
-                    <!-- Teaching：暂未启用 -->
+                    <!-- Teaching：暂不启用 -->
 
                     <!--
                     <section
@@ -2457,6 +3164,12 @@
         const springLink =
             document.getElementById("nav-spring");
 
+        const brickWall =
+            document.querySelector(".brick-wall");
+
+        const instructionBricks =
+            document.querySelectorAll(".brick-instruction");
+
         const navigationLinks =
             document.querySelectorAll(
                 ".top-navigation a[data-section]"
@@ -2502,6 +3215,8 @@
         let currentSection = "home";
 
         let revealed = false;
+
+        let eggRevealed = false;
 
         let typingTimer;
 
@@ -2566,9 +3281,7 @@
             clearParticles();
 
             if (reduceMotion.matches) {
-
                 return;
-
             }
 
             const token =
@@ -2690,9 +3403,7 @@
             function frame(now) {
 
                 if (token !== particleGeneration) {
-
                     return;
-
                 }
 
                 let alive = false;
@@ -2862,9 +3573,7 @@
             stopTyping();
 
             if (reduceMotion.matches) {
-
                 return;
-
             }
 
             const token =
@@ -2877,8 +3586,7 @@
             /*
                 提前测量完整署名宽度。
 
-                使打字过程始终从左至右，
-                避免整行文字不断重新居中。
+                保持真正从左至右的打字效果。
             */
 
             const measuringCanvas =
@@ -2939,9 +3647,7 @@
             function next() {
 
                 if (token !== typingGeneration) {
-
                     return;
-
                 }
 
 
@@ -2991,10 +3697,263 @@
 
 
         /* ======================================== */
-        /* 08. 彩蛋展开与关闭                        */
+        /* 08. 第一行英文铭文的统一字号适配          */
         /* ======================================== */
 
+        /*
+            CSS 已经通过容器宽度控制第一行字号。
+
+            此处进一步测量三段实际文字宽度。
+
+            如果任意一段文字接近砖块边界，
+            则统一缩小三块砖的文字字号。
+
+            不单独缩小某一段。
+
+            保证：
+
+            1. 不跨越砖缝。
+            2. 不截断单词。
+            3. 不改变砖块几何尺寸。
+            4. 三段文字字号始终相同。
+        */
+
+        function fitBrickInstruction() {
+
+            if (!eggRevealed) {
+                return;
+            }
+
+            if (!brickWall.clientWidth) {
+                return;
+            }
+
+
+            const canvas =
+                document.createElement("canvas");
+
+            const context =
+                canvas.getContext("2d");
+
+
+            if (!context) {
+                return;
+            }
+
+
+            /*
+                先清除上一轮计算的字号，
+                重新读取 CSS 响应式字号。
+            */
+
+            instructionBricks.forEach(brick => {
+
+                brick.style.fontSize = "";
+
+            });
+
+
+            const firstBrick =
+                instructionBricks[0];
+
+            const firstStyle =
+                window.getComputedStyle(firstBrick);
+
+
+            let uniformFontSize =
+
+                parseFloat(firstStyle.fontSize);
+
+
+            instructionBricks.forEach(brick => {
+
+                const style =
+                    window.getComputedStyle(brick);
+
+                const text =
+                    brick.textContent.trim();
+
+
+                const paddingLeft =
+
+                    parseFloat(style.paddingLeft) || 0;
+
+
+                const paddingRight =
+
+                    parseFloat(style.paddingRight) || 0;
+
+
+                const availableWidth =
+
+                    brick.clientWidth -
+
+                    paddingLeft -
+
+                    paddingRight -
+
+                    0.5;
+
+
+                const currentFontSize =
+
+                    parseFloat(style.fontSize);
+
+
+                context.font =
+
+                    style.fontWeight +
+
+                    " " +
+
+                    currentFontSize +
+
+                    "px " +
+
+                    style.fontFamily;
+
+
+                const measuredWidth =
+
+                    context.measureText(text).width;
+
+
+                if (
+
+                    measuredWidth > availableWidth &&
+
+                    measuredWidth > 0
+
+                ) {
+
+                    const fittedSize =
+
+                        currentFontSize *
+
+                        availableWidth /
+
+                        measuredWidth;
+
+
+                    uniformFontSize =
+
+                        Math.min(
+
+                            uniformFontSize,
+
+                            fittedSize
+
+                        );
+
+                }
+
+            });
+
+
+            /*
+                三段英文统一使用能够完整容纳
+                所有文字的最大安全字号。
+            */
+
+            instructionBricks.forEach(brick => {
+
+                brick.style.fontSize =
+
+                    uniformFontSize + "px";
+
+            });
+
+        }
+
+
+        /*
+            卡片宽度发生变化时，
+            重新计算第一行统一字号。
+        */
+
+        if ("ResizeObserver" in window) {
+
+            const brickResizeObserver =
+
+                new ResizeObserver(() => {
+
+                    if (eggRevealed) {
+
+                        fitBrickInstruction();
+
+                    }
+
+                });
+
+
+            brickResizeObserver.observe(
+                brickWall
+            );
+
+        } else {
+
+            window.addEventListener(
+
+                "resize",
+
+                fitBrickInstruction
+
+            );
+
+        }
+
+
+        /*
+            自定义字体加载完成后，
+            再检查一次实际排版。
+        */
+
+        if (document.fonts && document.fonts.ready) {
+
+            document.fonts.ready.then(() => {
+
+                if (eggRevealed) {
+
+                    fitBrickInstruction();
+
+                }
+
+            });
+
+        }
+
+
+        /* ======================================== */
+        /* 09. 彩蛋展开与关闭                        */
+        /* ======================================== */
+
+        /*
+            点击 IF YOU ALREADY KNOW：
+
+            1. 隐藏入口立即消失。
+            2. 不保留入口所占空间。
+            3. 十块砖组成的彩蛋自然展开。
+            4. 第一行自动适配统一字号。
+
+            关闭显影：
+
+            1. 自动关闭砖墙。
+            2. 恢复隐藏入口的初始状态。
+        */
+
         function setEggExpanded(isOpen) {
+
+            eggRevealed = isOpen;
+
+
+            plaque.classList.toggle(
+
+                "egg-open",
+
+                isOpen
+
+            );
+
 
             setExpanded(
 
@@ -3004,6 +3963,7 @@
 
             );
 
+
             eggTitle.setAttribute(
 
                 "aria-expanded",
@@ -3011,6 +3971,49 @@
                 String(isOpen)
 
             );
+
+
+            /*
+                展开后入口完全消失。
+
+                同时移出键盘焦点顺序及无障碍树。
+            */
+
+            eggTitle.hidden = isOpen;
+
+
+            if (isOpen) {
+
+                /*
+                    先完成文字尺寸计算，
+                    再把键盘焦点移到中央输入砖。
+
+                    防止隐藏按钮后丢失焦点。
+                */
+
+                requestAnimationFrame(() => {
+
+                    if (
+
+                        eggRevealed &&
+
+                        revealed
+
+                    ) {
+
+                        fitBrickInstruction();
+
+                        passInput.focus({
+
+                            preventScroll: true
+
+                        });
+
+                    }
+
+                });
+
+            }
 
         }
 
@@ -3022,20 +4025,10 @@
             function() {
 
                 if (!revealed) {
-
                     return;
-
                 }
 
-
-                const isOpen =
-
-                    eggContent.classList.contains(
-                        "is-open"
-                    );
-
-
-                setEggExpanded(!isOpen);
+                setEggExpanded(true);
 
             }
 
@@ -3043,13 +4036,11 @@
 
 
         /* ======================================== */
-        /* 09. Spring 导航显影                       */
+        /* 10. Spring 导航显影                       */
         /* ======================================== */
 
         /*
             Spring 与藏书票显影状态绑定。
-
-            不在普通页面中占据导航宽度。
 
             荧光动画仅在从普通状态
             转为显影状态时播放一次。
@@ -3115,10 +4106,8 @@
 
 
                 /*
-                    强制更新样式。
-
-                    连续快速显影和收起时，
-                    荧光动画仍可正确重新开始。
+                    连续快速点击时，
+                    确保荧光动画能够重新开始。
                 */
 
                 void springLink.offsetWidth;
@@ -3140,10 +4129,8 @@
 
 
         /*
-            荧光闪烁结束后清除动画类。
-
-            Spring 恢复正常字体，
-            不保留发光阴影。
+            荧光动画结束后，
+            Spring 恢复普通导航字体。
         */
 
         springLink.addEventListener(
@@ -3171,22 +4158,22 @@
 
 
         /* ======================================== */
-        /* 10. 藏书票显影与恢复                      */
+        /* 11. 藏书票显影与恢复                      */
         /* ======================================== */
 
         /*
-            showMagic 负责视觉状态。
+            showMagic 只负责视觉状态。
 
-            不直接修改 URL。
+            URL 统一由 navigateTo 管理。
 
             显影状态同时控制：
 
-            1. Perpetual Noria
-            2. FACIEBAT 署名
-            3. Take a drink 风沙消散
-            4. 中文题词
-            5. 隐藏彩蛋
-            6. Spring 导航
+            1. Perpetual Noria。
+            2. FACIEBAT 署名。
+            3. 风沙消散。
+            4. 中文题词。
+            5. 隐藏彩蛋。
+            6. Spring 导航。
         */
 
         function showMagic(
@@ -3202,17 +4189,18 @@
 
 
             /*
-                仅在状态实际变化时处理粒子。
+                仅在开启显影时播放风沙消散。
 
-                在 #noria 与 #spring 之间切换，
-                不重新播放显影动画，
-                也不中断正在播放的动画。
+                #noria 和 #spring 之间切换时，
+                不重新播放动画。
             */
 
             if (
 
                 animate &&
+
                 isOpen &&
+
                 !wasRevealed
 
             ) {
@@ -3242,6 +4230,7 @@
                 if (
 
                     animate &&
+
                     !wasRevealed
 
                 ) {
@@ -3258,19 +4247,21 @@
 
                 stopTyping();
 
+
                 plaque.classList.remove(
                     "magic"
                 );
+
+
+                /*
+                    收起藏书票时，
+                    同时关闭整个砖墙彩蛋。
+                */
 
                 setEggExpanded(false);
 
             }
 
-
-            /*
-                彩蛋入口不占据额外高度，
-                因此不使用原有 expandable 容器。
-            */
 
             magicExtra.setAttribute(
 
@@ -3322,7 +4313,7 @@
 
 
             /*
-                同步 Spring 导航状态。
+                同步 Spring 导航。
             */
 
             setSpringVisible(
@@ -3337,7 +4328,7 @@
 
 
         /* ======================================== */
-        /* 11. URL 路由识别                          */
+        /* 12. URL 路由识别                          */
         /* ======================================== */
 
         /*
@@ -3397,7 +4388,7 @@
             /*
                 Research 已删除。
 
-                兼容过去可能被分享的链接。
+                旧链接返回普通 Home。
             */
 
             if (route === "research") {
@@ -3438,9 +4429,6 @@
 
             /*
                 Spring 属于私人显影导航。
-
-                直接访问 #spring 时，
-                同时显示完整藏书票。
             */
 
             if (route === "spring") {
@@ -3484,7 +4472,7 @@
 
 
         /* ======================================== */
-        /* 12. 根据 URL 更新整个页面                 */
+        /* 13. 根据 URL 更新整个页面                 */
         /* ======================================== */
 
         function renderRoute(
@@ -3585,10 +4573,9 @@
 
 
             /*
-                Home 与 Spring 允许操作显影机关。
+                Home 和 Spring 允许操作显影机关。
 
-                Wells 保持普通藏书票，
-                不触发显影。
+                Wells 保持普通藏书票。
             */
 
             const canReveal =
@@ -3611,9 +4598,8 @@
 
 
             /*
-                首次加载时禁用所有动画。
-
-                包括藏书票与 Spring 导航。
+                首次直接访问 #noria 或 #spring，
+                不重新播放显影动画。
             */
 
             if (!animate) {
@@ -3646,11 +4632,7 @@
 
 
             /*
-                仅在实际切换正文栏目时，
-                将页面滚动位置返回顶部。
-
-                #home 与 #noria 之间切换，
-                不强制改变滚动位置。
+                仅在实际切换正文栏目时回到顶部。
             */
 
             if (
@@ -3668,7 +4650,7 @@
 
 
         /* ======================================== */
-        /* 13. 统一导航函数                          */
+        /* 14. 统一导航函数                          */
         /* ======================================== */
 
         function navigateTo(
@@ -3707,7 +4689,7 @@
 
 
         /* ======================================== */
-        /* 14. Take a drink 点击事件                 */
+        /* 15. Take a drink 点击事件                 */
         /* ======================================== */
 
         drink.addEventListener(
@@ -3743,9 +4725,6 @@
                     显影 Spring：
 
                     #spring → #home
-
-                    收起私人状态的同时，
-                    返回普通学术主页。
                 */
 
                 if (revealed) {
@@ -3764,7 +4743,7 @@
 
 
         /* ======================================== */
-        /* 15. 标题及导航链接                        */
+        /* 16. 标题及导航链接                        */
         /* ======================================== */
 
         /*
@@ -3825,7 +4804,7 @@
 
 
         /* ======================================== */
-        /* 16. 初始化及浏览器历史记录                */
+        /* 17. 初始化及浏览器历史记录                */
         /* ======================================== */
 
         document.addEventListener(
@@ -3841,8 +4820,6 @@
         );
 
 
-        /* 手动修改 URL hash */
-
         window.addEventListener(
 
             "hashchange",
@@ -3855,8 +4832,6 @@
 
         );
 
-
-        /* 浏览器前进及后退 */
 
         window.addEventListener(
 
@@ -3872,14 +4847,8 @@
 
 
         /* ======================================== */
-        /* 17. 系统减少动态效果设置                  */
+        /* 18. 系统减少动态效果设置                  */
         /* ======================================== */
-
-        /*
-            如果用户在动画播放期间
-            开启系统减少动态效果选项，
-            则立即结束当前动画。
-        */
 
         function handleMotionPreference(event) {
 
@@ -3920,8 +4889,15 @@
 
 
         /* ======================================== */
-        /* 18. 原有彩蛋验证及跳转                    */
+        /* 19. 彩蛋验证及跳转                        */
         /* ======================================== */
+
+        /*
+            保留原有答案及跳转逻辑。
+
+            此处仅为趣味彩蛋，
+            并非正式安全认证。
+        */
 
         function check() {
 
@@ -3956,7 +4932,7 @@
 
         /*
             Confirm 与 Enter 回车
-            使用同一个提交事件。
+            使用相同的验证逻辑。
         */
 
         eggForm.addEventListener(
@@ -3968,6 +4944,38 @@
                 event.preventDefault();
 
                 check();
+
+            }
+
+        );
+
+
+        /*
+            Reset 只清空中央输入砖。
+
+            不关闭彩蛋，
+            也不恢复 IF YOU ALREADY KNOW。
+        */
+
+        eggForm.addEventListener(
+
+            "reset",
+
+            function() {
+
+                requestAnimationFrame(() => {
+
+                    if (eggRevealed) {
+
+                        passInput.focus({
+
+                            preventScroll: true
+
+                        });
+
+                    }
+
+                });
 
             }
 
