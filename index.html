@@ -13,6 +13,12 @@
 
     <title>Yuntian Li</title>
 
+    <!-- 提前建立目标网站连接 -->
+    <link rel="preconnect" href="https://sites.google.com">
+
+    <!-- 提前加载魔法门图案 -->
+    <link rel="preload" as="image" href="dh-gs.png">
+
     <style>
 
     /* ======================================== */
@@ -149,13 +155,50 @@
 
 
         /* ======================================== */
-        /* 魔法门动画参数                           */
+        /* 新版魔法门动画参数                       */
         /* ======================================== */
 
-        --portal-brick-duration: 1.15s;
-        --portal-zoom-duration: 1.65s;
+        /*
+            门洞采用更加窄高的比例。
 
-        --portal-glow-color: #FFF2AE;
+            门洞宽度：
+            砖墙宽度的 36%。
+
+            门洞高度：
+            砖墙高度的 96%。
+
+            同时通过 JavaScript 限制门洞最大宽高比，
+            防止宽屏设备上的门洞显得过宽。
+        */
+
+        --portal-door-width: 0.36;
+        --portal-door-height: 0.96;
+
+        --portal-door-max-aspect: 0.78;
+
+        /*
+            门后背景与右侧正文完全相同。
+            不使用额外渐变或发光背景。
+        */
+
+        --portal-background:
+            var(--background-color);
+
+        /* 门洞内图案的显示比例 */
+
+        --portal-image-width: 86%;
+        --portal-image-height: 86%;
+
+        /* 全屏之后图案的最大尺寸 */
+
+        --portal-final-image-size: 320px;
+
+        /* 动画时间 */
+
+        --portal-brick-duration: 1.15s;
+        --portal-image-reveal-duration: 0.65s;
+        --portal-zoom-duration: 1.65s;
+        --portal-fade-duration: 0.75s;
 
         --portal-easing:
             cubic-bezier(0.45, 0.05, 0.22, 1);
@@ -1030,29 +1073,6 @@
     /* 16. 铺满整个藏书票下方的砖墙             */
     /* ======================================== */
 
-    /*
-        新砖墙结构：
-
-        ┌─────────┬─────────┬─────────┐
-        │    1    │    2    │    3    │
-        ├────┬────┴────┬────┴────┬────┤
-        │    │    4    │    5    │    │
-        ├────┴────┬────┴────┬────┴────┤
-        │    6    │    7    │    8    │
-        ├────┬────┴────┬────┴────┬────┤
-        │    │    9    │   10    │    │
-        └────┴─────────┴─────────┴────┘
-
-        10 块完整砖。
-        4 块边缘半砖。
-
-        所有完整砖等宽等高。
-        半砖宽度约为完整砖的一半。
-
-        砖墙铺满藏书票左右边缘。
-        不保留底部留白。
-    */
-
     .egg-content {
 
         width:
@@ -1306,15 +1326,6 @@
     /* 19. 第一行：居中且连贯的英文铭文          */
     /* ======================================== */
 
-    /*
-        Please enter a
-        4 - digit number
-        to the question
-
-        三段文字分别居中。
-        统一字号、字重、字距及基线。
-    */
-
     .brick-instruction {
 
         display: flex;
@@ -1543,21 +1554,21 @@
 
 
     /* ======================================== */
-    /* 23. 隐藏在砖墙后方的魔法门                */
+    /* 23. 窄高拱形魔法门                        */
     /* ======================================== */
 
     /*
-        portal-cavity：
+        新版不使用 iframe。
 
-        位于砖墙的后方。
+        砖墙后的景象为：
 
-        密码正确之前完全不可见。
+        透明 PNG
+        +
+        与正文完全一致的浅薄荷绿色背景。
 
-        砖墙打开后显示淡黄色的微弱光线，
-        与原有月牙颜色呼应。
-
-        门洞的轮廓为上方拱形，
-        下方垂直延伸至砖墙底部。
+        预览图案真正位于砖块下方，
+        随着砖块移动自然显露，
+        而不是突然覆盖在砖块之上。
     */
 
     .portal-cavity {
@@ -1566,7 +1577,18 @@
 
         z-index: 1;
 
-        inset: 0;
+        left: 50%;
+        bottom: 0;
+
+        width: var(--door-width, 0px);
+        height: var(--door-height, 0px);
+
+        transform: translateX(-50%);
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
 
         overflow: hidden;
 
@@ -1574,126 +1596,68 @@
 
         opacity: 0;
 
-        background:
+        background-color:
+            var(--portal-background);
 
-            radial-gradient(
+        /*
+            窄门的拱形轮廓。
 
-                ellipse at 50% 50%,
+            上方圆拱。
+            下方保持笔直的两侧门柱。
+        */
 
-                #F8FCFB 0%,
-
-                #F8FCFB 38%,
-
-                #E0DCFF 70%,
-
-                #C6C6FA 100%
-
-            );
+        border-radius:
+            50% 50% 0 0 /
+            27% 27% 0 0;
 
         transition:
-
-            opacity 0.75s ease,
-
-            background-color 0.5s ease;
-
-        clip-path:
-
-            polygon(
-
-                18% 100%,
-
-                18% 40%,
-
-                22% 25%,
-
-                31% 12%,
-
-                43% 5%,
-
-                57% 5%,
-
-                69% 12%,
-
-                78% 25%,
-
-                82% 40%,
-
-                82% 100%
-
-            );
+            opacity 0.35s ease;
 
     }
 
     .brick-wall.unlocking .portal-cavity {
+
         opacity: 1;
+
     }
 
 
     /* ======================================== */
-    /* 24. 门洞边缘的微弱魔法光线                */
+    /* 24. 门洞中的透明图案                      */
     /* ======================================== */
 
-    .portal-glow {
+    .portal-emblem {
 
-        position: absolute;
+        display: block;
 
-        z-index: 1;
+        width: var(--portal-image-width);
+        height: var(--portal-image-height);
 
-        inset: 0;
+        max-width: 100%;
+        max-height: 100%;
+
+        object-fit: contain;
+        object-position: center;
+
+        /*
+            不改变图片比例。
+
+            不使用白底。
+            不额外设置滤镜。
+            不人为重绘原始图案。
+        */
+
+        background: transparent;
+
+        border: none;
+
+        opacity: 1;
+
+        user-select: none;
 
         pointer-events: none;
 
-        opacity: 0;
-
-        background:
-
-            radial-gradient(
-
-                ellipse at 50% 58%,
-
-                rgba(255, 242, 174, 0.9) 0%,
-
-                rgba(255, 242, 174, 0.45) 15%,
-
-                rgba(255, 242, 174, 0.05) 45%,
-
-                transparent 70%
-
-            );
-
-    }
-
-    .brick-wall.unlocking .portal-glow {
-
-        animation:
-
-            portal-light
-
-            1.8s
-
-            ease-out
-
-            both;
-
-    }
-
-    @keyframes portal-light {
-
-        0% {
-            opacity: 0;
-        }
-
-        25% {
-            opacity: 0.8;
-        }
-
-        55% {
-            opacity: 0.45;
-        }
-
-        100% {
-            opacity: 0;
-        }
+        -webkit-user-drag: none;
 
     }
 
@@ -1703,27 +1667,20 @@
     /* ======================================== */
 
     /*
-        默认状态：
+        开门时将砖墙背景切换为正文背景。
 
-        所有砖块均位于原来的墙体位置。
+        砖块移动后露出的所有空隙，
+        均为浅薄荷绿色 #F8FCFB。
 
-        正确密码之后：
-
-        中心输入砖最先退入墙后。
-
-        周围砖块按照距离中心的远近，
-        依次旋转并向两侧移动。
-
-        第一行中央砖向上移动，
-        作为门洞顶部的拱顶砖。
-
-        左右边缘的砖块相互错位，
-        形成门洞两侧的墙体。
+        不再使用黄色发光层或紫色渐变。
     */
 
     .brick-wall.unlocking {
 
         overflow: visible;
+
+        background-color:
+            var(--portal-background);
 
     }
 
@@ -1785,18 +1742,18 @@
         box-shadow:
 
             inset 1px 1px 0
-            rgba(255, 255, 255, 0.5),
+            rgba(255, 255, 255, 0.42),
 
-            inset -2px -2px 0
-            rgba(80, 6, 80, 0.12),
+            inset -1px -1px 0
+            rgba(80, 6, 80, 0.09),
 
-            2px 3px 4px
-            rgba(80, 6, 80, 0.10);
+            1px 2px 3px
+            rgba(80, 6, 80, 0.08);
 
     }
 
 
-    /* 中央输入砖：最先后退 */
+    /* 中央输入砖最先退入墙后 */
 
     .brick-wall.unlocking .brick-7 {
 
@@ -1825,42 +1782,34 @@
 
     }
 
-
     /*
-        开门完成后，
-        原有英文与中文铭文跟随砖块移动。
-
-        不在砖墙移动之前突然消失。
+        门洞完成后，
+        原有铭文稍微变浅，
+        将注意力集中到中央图案。
     */
 
     .brick-wall.door-open .brick {
 
         color:
-
-            rgba(
-                80,
-                6,
-                80,
-                0.35
-            );
+            rgba(80, 6, 80, 0.35);
 
     }
 
 
     /* ======================================== */
-    /* 26. iframe 网页预览及穿门放大             */
+    /* 26. 魔法门放大及全屏加载过渡              */
     /* ======================================== */
 
     /*
-        portal-viewport 独立于原有网页结构，
-        直接位于 body 末尾。
+        独立的全屏过渡层。
 
-        这样放大到全屏时，
-        不受藏书票、Grid 或父级 overflow 限制。
+        开门阶段使用实际位于砖墙后方的图片。
 
-        iframe 只创建一次，
-        不在动画过程中重新挂载，
-        避免重新加载目标网站。
+        放大阶段才启用这个独立图层，
+        从原有门洞的位置和尺寸开始扩张。
+
+        两个图层使用相同图片和背景色，
+        避免切换时出现视觉跳跃。
     */
 
     .portal-viewport {
@@ -1879,36 +1828,15 @@
 
         pointer-events: none;
 
-        background-color: var(--background-color);
+        background-color:
+            var(--portal-background);
 
         opacity: 0;
         visibility: hidden;
 
-        clip-path:
-
-            polygon(
-
-                0% 100%,
-
-                0% 40%,
-
-                6% 25%,
-
-                20% 12%,
-
-                39% 0%,
-
-                61% 0%,
-
-                80% 12%,
-
-                94% 25%,
-
-                100% 40%,
-
-                100% 100%
-
-            );
+        border-radius:
+            50% 50% 0 0 /
+            27% 27% 0 0;
 
     }
 
@@ -1917,69 +1845,73 @@
         opacity: 1;
         visibility: visible;
 
-        transition:
-            opacity 0.6s ease;
-
     }
 
 
     /*
-        iframe 始终使用浏览器窗口的真实尺寸。
+        图片始终位于过渡层中央。
 
-        在门洞中通过 CSS scale 缩小显示，
-        而不是让目标网站按小窗口重新排版。
+        width 和 height 由 JavaScript 设置，
+        使其从门洞内的小尺寸逐渐放大，
+        而不是随着容器无限拉伸。
     */
 
-    .portal-frame {
-
-        display: block;
+    .portal-image-stage {
 
         position: absolute;
 
-        top: 0;
-        left: 0;
+        top: 50%;
+        left: 50%;
 
-        width: var(--portal-screen-width, 100vw);
-        height: var(--portal-screen-height, 100vh);
+        width: 0;
+        height: 0;
 
-        margin: 0;
+        display: flex;
 
-        padding: 0;
-
-        border: 0;
-
-        background-color:
-            var(--background-color);
-
-        transform-origin:
-            top left;
+        align-items: center;
+        justify-content: center;
 
         transform:
+            translate(-50%, -50%);
 
-            translate3d(
-
-                var(--portal-frame-x, 0px),
-
-                var(--portal-frame-y, 0px),
-
-                0
-
-            )
-
-            scale(
-                var(--portal-scale, 1)
-            );
+        opacity: 1;
 
         pointer-events: none;
 
     }
 
+    .portal-image {
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+        object-position: center;
+
+        background: transparent;
+
+        border: none;
+
+        opacity: 1;
+
+        user-select: none;
+
+        pointer-events: none;
+
+        -webkit-user-drag: none;
+
+    }
+
 
     /*
-        门洞完整打开后，
-        iframe 预览从门洞位置扩张到全屏。
+        门洞扩张时：
 
-        同时拱形轮廓逐渐展开成矩形。
+        1. 窄拱门逐渐扩张至整个屏幕。
+        2. 圆拱轮廓平滑变为矩形。
+        3. 图案保持原始宽高比放大。
+        4. 背景始终保持浅薄荷绿色。
     */
 
     .portal-viewport.zooming {
@@ -2002,50 +1934,53 @@
             var(--portal-zoom-duration)
             var(--portal-easing),
 
-            clip-path
+            border-radius
+            var(--portal-zoom-duration)
+            var(--portal-easing);
+
+        border-radius: 0;
+
+    }
+
+    .portal-viewport.zooming
+    .portal-image-stage {
+
+        transition:
+
+            width
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            height
             var(--portal-zoom-duration)
             var(--portal-easing),
 
             opacity
-            0.4s ease;
-
-        clip-path:
-
-            polygon(
-
-                0% 100%,
-
-                0% 40%,
-
-                0% 0%,
-
-                20% 0%,
-
-                39% 0%,
-
-                61% 0%,
-
-                80% 0%,
-
-                100% 0%,
-
-                100% 40%,
-
-                100% 100%
-
-            );
+            var(--portal-fade-duration)
+            ease-out;
 
     }
 
-    .portal-viewport.zooming .portal-frame {
+
+    /*
+        全屏之后仅淡出图片。
+
+        不淡出薄荷绿色背景。
+
+        避免图案消失后，
+        原来的学术主页突然重新出现。
+    */
+
+    .portal-viewport.fading
+    .portal-image-stage {
+
+        opacity: 0;
 
         transition:
 
-            transform
-
-            var(--portal-zoom-duration)
-
-            var(--portal-easing);
+            opacity
+            var(--portal-fade-duration)
+            ease-out;
 
     }
 
@@ -2511,6 +2446,8 @@
 
             --brick-text-inset: 1.5px;
 
+            --portal-final-image-size: 240px;
+
         }
 
         .site-layout {
@@ -2867,7 +2804,7 @@
                     </div>
 
 
-                    <!-- 完整署名打字机区域 -->
+                    <!-- 完整署名的打字机区域 -->
 
                     <span
                         class="typed-name"
@@ -2890,7 +2827,6 @@
                         aria-label="Take a drink"
                         aria-controls="brand-area magic-extra poem-clip spring-slot"
                     >
-
 
                         <!-- 单层古典曲线边框 -->
 
@@ -3027,21 +2963,26 @@
                                     >
 
 
-                                        <!-- 砖墙后的拱形门洞 -->
+                                        <!-- ================================= -->
+                                        <!-- 砖墙后方的窄拱门及透明 PNG       -->
+                                        <!-- ================================= -->
 
                                         <div
                                             class="portal-cavity"
                                             id="portal-cavity"
                                             aria-hidden="true"
-                                        ></div>
+                                        >
 
+                                            <img
+                                                src="dh-gs.png"
+                                                class="portal-emblem"
+                                                id="portal-emblem"
+                                                alt=""
+                                                draggable="false"
+                                                decoding="async"
+                                            >
 
-                                        <!-- 微弱魔法光线 -->
-
-                                        <div
-                                            class="portal-glow"
-                                            aria-hidden="true"
-                                        ></div>
+                                        </div>
 
 
                                         <!-- 完整砖墙 -->
@@ -3052,9 +2993,7 @@
                                         >
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第一行：三个英文铭文砖       -->
-                                            <!-- ============================ -->
+                                            <!-- 第一行：三个英文铭文砖 -->
 
                                             <div
                                                 class="
@@ -3105,9 +3044,7 @@
                                             </div>
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第二行：半砖及中文题目       -->
-                                            <!-- ============================ -->
+                                            <!-- 第二行：半砖及中文题目 -->
 
                                             <div
                                                 class="
@@ -3156,9 +3093,7 @@
                                             ></div>
 
 
-                                            <!-- ============================ -->
                                             <!-- 第三行：空砖 / 输入砖 / 空砖 -->
-                                            <!-- ============================ -->
 
                                             <div
                                                 class="
@@ -3195,9 +3130,7 @@
                                             ></div>
 
 
-                                            <!-- ============================ -->
-                                            <!-- 第四行：半砖 / 两个按钮      -->
-                                            <!-- ============================ -->
+                                            <!-- 第四行：半砖 / 两个按钮 -->
 
                                             <div
                                                 class="
@@ -3438,17 +3371,17 @@
 
 
     <!-- ======================================== -->
-    <!-- 06. 独立的魔法门 iframe 预览层            -->
+    <!-- 06. 独立全屏魔法门过渡层                  -->
     <!-- ======================================== -->
 
     <!--
-        iframe 初始没有加载目标网站。
+        不再包含 iframe。
 
-        只有密码正确后，
-        JavaScript 才会设置其 src。
+        与门洞内使用同一张透明 PNG。
 
-        预览层不接受鼠标操作，
-        最终自动导航至真正的网站。
+        背景与正文完全一致。
+
+        仅在门洞向全屏放大时启用。
     -->
 
     <div
@@ -3458,15 +3391,21 @@
         inert
     >
 
-        <iframe
-            id="portal-frame"
-            class="portal-frame"
-            title="Portal preview"
-            src="about:blank"
-            tabindex="-1"
-            loading="eager"
-            referrerpolicy="strict-origin-when-cross-origin"
-        ></iframe>
+        <div
+            class="portal-image-stage"
+            id="portal-image-stage"
+        >
+
+            <img
+                class="portal-image"
+                id="portal-image"
+                src="dh-gs.png"
+                alt=""
+                draggable="false"
+                decoding="async"
+            >
+
+        </div>
 
     </div>
 
@@ -3551,11 +3490,20 @@
         const instructionTexts =
             document.querySelectorAll(".brick-instruction-text");
 
+        const portalCavity =
+            document.getElementById("portal-cavity");
+
+        const portalEmblem =
+            document.getElementById("portal-emblem");
+
         const portalViewport =
             document.getElementById("portal-viewport");
 
-        const portalFrame =
-            document.getElementById("portal-frame");
+        const portalImageStage =
+            document.getElementById("portal-image-stage");
+
+        const portalImage =
+            document.getElementById("portal-image");
 
         const navigationLinks =
             document.querySelectorAll(
@@ -3590,32 +3538,37 @@
         /*
             全部时间均为毫秒。
 
-            preloadDelay：
-            iframe 开始加载后，
-            中央砖块启动之前的短暂等待。
+            unlockDelay：
+            密码正确后，中央砖开始移动前的时间。
 
             doorOpenTime：
-            砖墙完成重组所需时间。
+            砖墙重组为门洞所需时间。
 
             previewHoldTime：
-            门洞完全打开后，
-            停留在网页预览上的时间。
+            图案完整显露后停留的时间。
 
             zoomDuration：
-            门洞放大到浏览器全屏所需时间。
+            门洞扩张至整个屏幕所需时间。
+
+            fadeDuration：
+            全屏图案淡化消失的时间。
         */
 
         const PORTAL_TIMING = {
 
-            preloadDelay: 180,
+            unlockDelay: 100,
 
             doorOpenTime: 1750,
 
-            previewHoldTime: 650,
+            previewHoldTime: 750,
 
             zoomDuration: 1650,
 
-            redirectDelay: 100
+            fullScreenHoldTime: 200,
+
+            fadeDuration: 750,
+
+            redirectDelay: 40
 
         };
 
@@ -3649,13 +3602,11 @@
 
         let portalTimers = [];
 
-        let portalTrackingFrame = null;
-
         let portalZooming = false;
 
-        let portalFrameLoaded = false;
-
         let previousBodyOverflow = "";
+
+        let destinationPrefetch = null;
 
 
         /* ======================================== */
@@ -4421,15 +4372,11 @@
         /* ======================================== */
 
         /*
-            本次取消 passInput.focus()。
+            展开后不自动聚焦输入框。
 
-            展开彩蛋后：
+            不显示输入光标。
 
-            不自动显示输入光标。
-            不自动显示焦点边框。
-            不自动打开手机键盘。
-
-            用户需要主动点击中央输入砖。
+            不唤起手机键盘。
         */
 
         function setEggExpanded(isOpen) {
@@ -4468,11 +4415,6 @@
 
 
             if (isOpen) {
-
-                /*
-                    取消隐藏入口自身的焦点，
-                    不将焦点转移到输入框。
-                */
 
                 eggTitle.blur();
 
@@ -4763,23 +4705,6 @@
         /* 14. URL 路由识别                          */
         /* ======================================== */
 
-        /*
-            /         普通 Home
-
-            /#home    普通 Home
-
-            /#noria   显影后的 Home
-
-            /#spring  显影后的 Spring
-
-            /#wells   普通 Wells
-
-            /#data    兼容旧地址
-
-            /#research
-                      已删除，返回普通 Home。
-        */
-
         function getRoute() {
 
             const sections =
@@ -4906,13 +4831,6 @@
 
             }
 
-
-            /*
-                如果魔法门动画尚未结束，
-                用户通过浏览器返回或修改地址，
-
-                则取消尚未完成的跳转。
-            */
 
             if (portalOpening) {
 
@@ -5183,12 +5101,6 @@
         /* 19. 魔法门计时管理                        */
         /* ======================================== */
 
-        /*
-            使用 generation token 防止旧动画
-            在用户取消、返回或重新操作后
-            仍然触发网站跳转。
-        */
-
         function clearPortalTimers() {
 
             portalTimers.forEach(timer => {
@@ -5237,235 +5149,320 @@
 
 
         /* ======================================== */
-        /* 20. 魔法砖墙移动路径                      */
+        /* 20. 读取魔法门尺寸参数                    */
+        /* ======================================== */
+
+        function getCSSNumber(
+            property,
+            fallback
+        ) {
+
+            const value =
+
+                parseFloat(
+
+                    getComputedStyle(
+                        document.documentElement
+                    ).getPropertyValue(property)
+
+                );
+
+
+            return Number.isFinite(value)
+
+                ? value
+
+                : fallback;
+
+        }
+
+
+        /* ======================================== */
+        /* 21. 计算窄高门洞尺寸                      */
         /* ======================================== */
 
         /*
-            每块砖分别设置：
+            门洞同时受到两个条件限制：
 
-            x：横向位移
-            y：纵向位移
-            z：空间深度
-            rotation：平面旋转
-            rotationY：空间旋转
-            delay：启动延迟
+            1. 宽度不超过砖墙宽度的 36%。
 
-            横向位移以完整砖的实际宽度为单位。
-            纵向位移以砖块的实际高度为单位。
+            2. 宽度与高度之比不超过 0.78。
 
-            因此桌面及移动设备使用相同运动逻辑。
+            这样即使藏书票在大屏幕上变宽，
+            门洞也不会随之变成宽扁的窗口。
+
+            图案始终处于更加修长的拱门中。
+        */
+
+        function prepareDoorGeometry() {
+
+            const wallRect =
+                brickWall.getBoundingClientRect();
+
+
+            const widthRatio =
+
+                getCSSNumber(
+                    "--portal-door-width",
+                    0.36
+                );
+
+
+            const heightRatio =
+
+                getCSSNumber(
+                    "--portal-door-height",
+                    0.96
+                );
+
+
+            const maxAspect =
+
+                getCSSNumber(
+                    "--portal-door-max-aspect",
+                    0.78
+                );
+
+
+            const doorHeight =
+
+                wallRect.height *
+                heightRatio;
+
+
+            const doorWidth =
+
+                Math.min(
+
+                    wallRect.width *
+                    widthRatio,
+
+                    doorHeight *
+                    maxAspect
+
+                );
+
+
+            brickWall.style.setProperty(
+
+                "--door-width",
+
+                doorWidth + "px"
+
+            );
+
+
+            brickWall.style.setProperty(
+
+                "--door-height",
+
+                doorHeight + "px"
+
+            );
+
+
+            return {
+
+                width: doorWidth,
+
+                height: doorHeight
+
+            };
+
+        }
+
+
+        /* ======================================== */
+        /* 22. 窄拱门的砖块移动路径                  */
+        /* ======================================== */
+
+        /*
+            相比旧版魔法门：
+
+            减少整体横向移动距离。
+
+            中央顶部砖适度抬升。
+
+            第一行左右两砖形成较陡的拱肩。
+
+            第二行两块中文砖围绕门洞边缘移动。
+
+            第三、四行形成相对垂直的门柱。
+
+            运动距离根据真实门洞宽度计算，
+            而不是固定比例地将整个墙体大幅拉开。
         */
 
         function prepareBrickMovement() {
 
+            const wallRect =
+                brickWall.getBoundingClientRect();
+
+
             const referenceBrick =
                 brickGrid.querySelector(".brick-2");
-
-
-            const brickWidth =
-                referenceBrick.getBoundingClientRect().width;
 
 
             const brickHeight =
                 referenceBrick.getBoundingClientRect().height;
 
 
+            const door =
+                prepareDoorGeometry();
+
+
+            const wallCenter =
+                wallRect.width / 2;
+
+
+            const doorLeft =
+
+                wallCenter -
+                door.width / 2;
+
+
+            const doorRight =
+
+                wallCenter +
+                door.width / 2;
+
+
+            const gap = 2;
+
+
             /*
-                中央输入砖最先后退。
+                使用实际砖块位置确定移动距离。
 
-                第三行两侧砖紧接着移动。
+                左侧砖块的右边缘，
+                最终位于门洞左边缘之外。
 
-                第二、四行形成左右门柱。
-
-                第一行中央砖抬升成为拱顶。
+                右侧砖块的左边缘，
+                最终位于门洞右边缘之外。
             */
 
             const movement = {
 
                 "1": {
-
-                    x: -0.32,
-                    y: -0.30,
-                    z: 8,
-
-                    rotation: 23,
-                    rotationY: -10,
-
-                    delay: 0.46
-
+                    side: -1,
+                    row: 1,
+                    rotation: 19,
+                    rotationY: -7,
+                    delay: 0.44
                 },
 
                 "2": {
-
-                    x: 0,
-                    y: -1.02,
-                    z: 12,
-
+                    side: 0,
+                    row: 1,
                     rotation: 0,
                     rotationY: 0,
-
-                    delay: 0.38
-
+                    delay: 0.36
                 },
 
                 "3": {
-
-                    x: 0.32,
-                    y: -0.30,
-                    z: 8,
-
-                    rotation: -23,
-                    rotationY: 10,
-
-                    delay: 0.46
-
+                    side: 1,
+                    row: 1,
+                    rotation: -19,
+                    rotationY: 7,
+                    delay: 0.47
                 },
 
                 "h1": {
-
-                    x: -0.32,
-                    y: -0.12,
-                    z: 4,
-
-                    rotation: 5,
-                    rotationY: -10,
-
+                    side: -1,
+                    row: 2,
+                    rotation: 0,
+                    rotationY: -3,
                     delay: 0.55
-
                 },
 
                 "4": {
-
-                    x: -0.53,
-                    y: -0.14,
-                    z: 10,
-
-                    rotation: 12,
-                    rotationY: -12,
-
-                    delay: 0.22
-
+                    side: -1,
+                    row: 2,
+                    rotation: 7,
+                    rotationY: -7,
+                    delay: 0.21
                 },
 
                 "5": {
-
-                    x: 0.53,
-                    y: -0.14,
-                    z: 10,
-
-                    rotation: -12,
-                    rotationY: 12,
-
-                    delay: 0.25
-
+                    side: 1,
+                    row: 2,
+                    rotation: -7,
+                    rotationY: 7,
+                    delay: 0.24
                 },
 
                 "h2": {
-
-                    x: 0.32,
-                    y: -0.12,
-                    z: 4,
-
-                    rotation: -5,
-                    rotationY: 10,
-
+                    side: 1,
+                    row: 2,
+                    rotation: 0,
+                    rotationY: 3,
                     delay: 0.58
-
                 },
 
                 "6": {
-
-                    x: -0.49,
-                    y: 0.03,
-                    z: 6,
-
+                    side: -1,
+                    row: 3,
                     rotation: 0,
-                    rotationY: -9,
-
+                    rotationY: -4,
                     delay: 0.12
-
                 },
 
                 "7": {
-
-                    x: 0,
-                    y: 0,
-                    z: -125,
-
+                    side: 0,
+                    row: 3,
                     rotation: 0,
                     rotationY: 0,
-
                     delay: 0
-
                 },
 
                 "8": {
-
-                    x: 0.49,
-                    y: 0.03,
-                    z: 6,
-
+                    side: 1,
+                    row: 3,
                     rotation: 0,
-                    rotationY: 9,
-
+                    rotationY: 4,
                     delay: 0.15
-
                 },
 
                 "h3": {
-
-                    x: -0.35,
-                    y: 0.07,
-                    z: 4,
-
+                    side: -1,
+                    row: 4,
                     rotation: 0,
-                    rotationY: -8,
-
-                    delay: 0.50
-
+                    rotationY: -3,
+                    delay: 0.5
                 },
 
                 "9": {
-
-                    x: -0.58,
-                    y: 0,
-                    z: 8,
-
+                    side: -1,
+                    row: 4,
                     rotation: 0,
-                    rotationY: -8,
-
-                    delay: 0.29
-
+                    rotationY: -4,
+                    delay: 0.28
                 },
 
                 "10": {
-
-                    x: 0.58,
-                    y: 0,
-                    z: 8,
-
+                    side: 1,
+                    row: 4,
                     rotation: 0,
-                    rotationY: 8,
-
-                    delay: 0.32
-
+                    rotationY: 4,
+                    delay: 0.31
                 },
 
                 "h4": {
-
-                    x: 0.35,
-                    y: 0.07,
-                    z: 4,
-
+                    side: 1,
+                    row: 4,
                     rotation: 0,
-                    rotationY: 8,
-
+                    rotationY: 3,
                     delay: 0.53
-
                 }
 
             };
 
+
+            const targetPositions = new Map();
+
+
+            /*
+                首先计算十块完整砖的目标位置。
+            */
 
             allBricks.forEach(brick => {
 
@@ -5475,8 +5472,189 @@
                 const data =
                     movement[key];
 
-
                 if (!data) {
+                    return;
+                }
+
+                const rect =
+                    brick.getBoundingClientRect();
+
+
+                const relativeLeft =
+
+                    rect.left -
+                    wallRect.left;
+
+
+                const relativeRight =
+
+                    rect.right -
+                    wallRect.left;
+
+
+                let moveX = 0;
+                let moveY = 0;
+                let moveZ = 0;
+
+
+                if (data.side === -1) {
+
+                    moveX =
+
+                        Math.min(
+
+                            0,
+
+                            doorLeft -
+                            relativeRight -
+                            gap
+
+                        );
+
+                } else if (data.side === 1) {
+
+                    moveX =
+
+                        Math.max(
+
+                            0,
+
+                            doorRight -
+                            relativeLeft +
+                            gap
+
+                        );
+
+                }
+
+
+                /*
+                    第一行形成向上的拱顶。
+                */
+
+                if (key === "2") {
+
+                    moveX = 0;
+
+                    moveY =
+                        -brickHeight * 0.94;
+
+                    moveZ = 4;
+
+                } else if (data.row === 1) {
+
+                    moveY =
+                        -brickHeight * 0.15;
+
+                    moveZ = 3;
+
+                } else if (data.row === 2) {
+
+                    moveY =
+                        -brickHeight * 0.03;
+
+                    moveZ = 2;
+
+                }
+
+
+                /*
+                    第三、四行基本保持原来的高度。
+                    避免门柱向外大幅散开。
+                */
+
+                if (data.row >= 3) {
+
+                    moveY = 0;
+                    moveZ = 0;
+
+                }
+
+
+                targetPositions.set(
+
+                    key,
+
+                    {
+
+                        x: moveX,
+
+                        y: moveY,
+
+                        z: moveZ
+
+                    }
+
+                );
+
+            });
+
+
+            /*
+                边缘半砖跟随同一行的完整砖移动。
+
+                防止外侧半砖与移动后的砖块重叠。
+            */
+
+            const neighbors = {
+
+                h1: "4",
+                h2: "5",
+                h3: "9",
+                h4: "10"
+
+            };
+
+
+            Object.entries(neighbors).forEach(
+
+                ([half, neighbor]) => {
+
+                    const adjacent =
+                        targetPositions.get(neighbor);
+
+                    if (adjacent) {
+
+                        targetPositions.set(
+
+                            half,
+
+                            {
+
+                                x: adjacent.x,
+
+                                y: adjacent.y,
+
+                                z: 0
+
+                            }
+
+                        );
+
+                    }
+
+                }
+
+            );
+
+
+            /*
+                写入每块砖的 CSS 动画参数。
+            */
+
+            allBricks.forEach(brick => {
+
+                const key =
+                    brick.dataset.brick;
+
+                const data =
+                    movement[key];
+
+                const position =
+                    targetPositions.get(key);
+
+
+                if (!data || !position) {
                     return;
                 }
 
@@ -5485,7 +5663,7 @@
 
                     "--brick-move-x",
 
-                    data.x * brickWidth + "px"
+                    position.x + "px"
 
                 );
 
@@ -5494,7 +5672,7 @@
 
                     "--brick-move-y",
 
-                    data.y * brickHeight + "px"
+                    position.y + "px"
 
                 );
 
@@ -5503,7 +5681,7 @@
 
                     "--brick-move-z",
 
-                    data.z + "px"
+                    position.z + "px"
 
                 );
 
@@ -5540,328 +5718,119 @@
 
 
         /* ======================================== */
-        /* 21. iframe 初始化及加载状态               */
+        /* 23. 尝试提前请求目标网页资源              */
         /* ======================================== */
-
-        function preparePortalFrame() {
-
-            portalFrameLoaded = false;
-
-
-            /*
-                记录当前真实浏览器尺寸。
-
-                iframe 按此尺寸渲染目标网页。
-
-                门洞中显示的只是整个网页
-                的缩小版本。
-            */
-
-            portalViewport.style.setProperty(
-
-                "--portal-screen-width",
-
-                window.innerWidth + "px"
-
-            );
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-screen-height",
-
-                window.innerHeight + "px"
-
-            );
-
-
-            /*
-                只有密码正确时才加载网站。
-            */
-
-            portalFrame.src =
-                PORTAL_URL;
-
-        }
-
 
         /*
-            注意：
+            此处不使用 iframe。
 
-            iframe 的 load 事件不能证明
-            跨域网页一定成功嵌入。
+            prefetch 只是向浏览器提出预取请求。
 
-            Google Sites 若拒绝嵌入，
-            浏览器也可能触发 load。
+            浏览器可能允许、忽略或限制跨域预取。
 
-            因此最终跳转不依赖此事件。
+            不以 prefetch 成功作为跳转条件。
         */
 
-        portalFrame.addEventListener(
+        function prefetchDestination() {
 
-            "load",
-
-            function() {
-
-                if (!portalOpening) {
-                    return;
-                }
-
-                portalFrameLoaded = true;
-
-            }
-
-        );
-
-
-        /* ======================================== */
-        /* 22. 计算门洞在浏览器中的准确位置          */
-        /* ======================================== */
-
-        function getPortalGeometry() {
-
-            const rect =
-                brickWall.getBoundingClientRect();
-
-
-            /*
-                门洞宽度约占完整砖墙的 60%。
-
-                在藏书票下方水平居中。
-
-                顶部略低于最上层砖的原始位置，
-                为抬升后的拱顶留出空间。
-            */
-
-            const width =
-                rect.width * 0.60;
-
-            const height =
-                rect.height * 0.91;
-
-
-            const left =
-
-                rect.left +
-
-                (rect.width - width) / 2;
-
-
-            const top =
-
-                rect.bottom -
-
-                height;
-
-
-            return {
-
-                top,
-
-                left,
-
-                width,
-
-                height
-
-            };
-
-        }
-
-
-        /* ======================================== */
-        /* 23. 将 iframe 定位到门洞                  */
-        /* ======================================== */
-
-        function positionPortalPreview() {
-
-            if (
-                !portalOpening ||
-                portalZooming
-            ) {
+            if (destinationPrefetch) {
                 return;
             }
 
 
-            const geometry =
-                getPortalGeometry();
+            const link =
+                document.createElement("link");
 
 
-            const screenWidth =
-                window.innerWidth;
+            link.rel = "prefetch";
 
-            const screenHeight =
-                window.innerHeight;
+            link.href = PORTAL_URL;
 
 
-            /*
-                使用 cover 逻辑。
+            destinationPrefetch = link;
 
-                网页在门洞内部保持原始宽高比，
-                不发生拉伸变形。
-
-                如果比例不同，
-                只裁掉门洞边缘的网页内容。
-            */
-
-            const scale =
-
-                Math.max(
-
-                    geometry.width / screenWidth,
-
-                    geometry.height / screenHeight
-
-                );
-
-
-            const renderedWidth =
-                screenWidth * scale;
-
-            const renderedHeight =
-                screenHeight * scale;
-
-
-            const frameX =
-
-                (geometry.width - renderedWidth) / 2;
-
-
-            const frameY =
-
-                Math.min(
-
-                    0,
-
-                    (geometry.height - renderedHeight) / 2
-
-                );
-
-
-            portalViewport.style.top =
-                geometry.top + "px";
-
-            portalViewport.style.left =
-                geometry.left + "px";
-
-            portalViewport.style.width =
-                geometry.width + "px";
-
-            portalViewport.style.height =
-                geometry.height + "px";
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-screen-width",
-
-                screenWidth + "px"
-
-            );
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-screen-height",
-
-                screenHeight + "px"
-
-            );
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-scale",
-
-                scale
-
-            );
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-frame-x",
-
-                frameX + "px"
-
-            );
-
-
-            portalViewport.style.setProperty(
-
-                "--portal-frame-y",
-
-                frameY + "px"
-
-            );
+            document.head.appendChild(link);
 
         }
 
 
         /* ======================================== */
-        /* 24. 在开门期间追踪门洞位置                */
+        /* 24. 设置全屏过渡层的初始位置              */
         /* ======================================== */
 
         /*
-            避免手机键盘收起、
-            浏览器窗口尺寸变化或页面滚动时，
+            在门洞完全打开后，
 
-            iframe 与砖墙门洞的位置分离。
+            获取实际门洞和图片的真实尺寸。
+
+            独立的全屏图层从完全相同的位置、
+            尺寸以及圆拱轮廓开始。
+
+            防止从砖墙内的图案切换为全屏图案时
+            出现突兀的位移。
         */
 
-        function startPortalTracking() {
+        function positionPortalPreview() {
 
-            stopPortalTracking();
-
-
-            function track() {
-
-                if (
-                    !portalOpening ||
-                    portalZooming
-                ) {
-
-                    portalTrackingFrame = null;
-
-                    return;
-
-                }
+            const doorRect =
+                portalCavity.getBoundingClientRect();
 
 
-                positionPortalPreview();
+            const imageRect =
+                portalEmblem.getBoundingClientRect();
 
 
-                portalTrackingFrame =
+            portalViewport.style.top =
+                doorRect.top + "px";
 
-                    requestAnimationFrame(track);
+            portalViewport.style.left =
+                doorRect.left + "px";
 
-            }
+            portalViewport.style.width =
+                doorRect.width + "px";
 
-
-            portalTrackingFrame =
-
-                requestAnimationFrame(track);
-
-        }
+            portalViewport.style.height =
+                doorRect.height + "px";
 
 
-        function stopPortalTracking() {
+            portalImageStage.style.width =
+                imageRect.width + "px";
 
-            if (portalTrackingFrame !== null) {
-
-                cancelAnimationFrame(
-                    portalTrackingFrame
-                );
-
-                portalTrackingFrame = null;
-
-            }
+            portalImageStage.style.height =
+                imageRect.height + "px";
 
         }
 
 
         /* ======================================== */
-        /* 25. 魔法门最终跳转                        */
+        /* 25. 全屏图案的最终显示尺寸                */
+        /* ======================================== */
+
+        function getFinalImageSize() {
+
+            const maxSize =
+
+                getCSSNumber(
+                    "--portal-final-image-size",
+                    320
+                );
+
+
+            return Math.min(
+
+                maxSize,
+
+                window.innerWidth * 0.65,
+
+                window.innerHeight * 0.50
+
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 26. 最终跳转                              */
         /* ======================================== */
 
         function enterDestination() {
@@ -5873,14 +5842,13 @@
 
             clearPortalTimers();
 
-            stopPortalTracking();
-
 
             /*
-                最终执行真正的页面导航。
+                背景仍保持全屏浅薄荷绿色。
 
-                不论 iframe 是否被允许嵌入，
-                都会尝试打开目标网站。
+                图案已经淡出。
+
+                此时直接跳转至目标 Google Sites。
             */
 
             window.location.assign(
@@ -5891,7 +5859,46 @@
 
 
         /* ======================================== */
-        /* 26. iframe 从门洞放大至整个窗口           */
+        /* 27. 门洞放大后的图案淡出                  */
+        /* ======================================== */
+
+        function fadePortalImage(token) {
+
+            if (
+
+                !portalOpening ||
+
+                token !== portalGeneration
+
+            ) {
+
+                return;
+
+            }
+
+
+            portalViewport.classList.add(
+                "fading"
+            );
+
+
+            schedulePortal(
+
+                enterDestination,
+
+                PORTAL_TIMING.fadeDuration +
+
+                PORTAL_TIMING.redirectDelay,
+
+                token
+
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 28. 从窄拱门放大至整个窗口                */
         /* ======================================== */
 
         function zoomIntoPortal(token) {
@@ -5910,30 +5917,30 @@
 
 
             /*
-                最后一次同步门洞位置。
+                从真实门洞位置开始。
             */
 
             positionPortalPreview();
 
-            stopPortalTracking();
 
-            portalZooming = true;
+            portalViewport.classList.add(
+                "visible"
+            );
 
 
             /*
-                固定初始位置，
+                固定初始布局，
                 确保浏览器能够执行连续过渡。
             */
 
             void portalViewport.offsetWidth;
 
 
+            portalZooming = true;
+
+
             portalViewport.classList.add(
-
-                "visible",
-
                 "zooming"
-
             );
 
 
@@ -5952,11 +5959,12 @@
                 }
 
 
-                /*
-                    门洞扩张至全屏。
+                const finalSize =
+                    getFinalImageSize();
 
-                    iframe 的缩放比例从小于 1
-                    逐渐恢复至 1。
+
+                /*
+                    门洞扩张到全屏。
                 */
 
                 portalViewport.style.top =
@@ -5972,49 +5980,36 @@
                     window.innerHeight + "px";
 
 
-                portalViewport.style.setProperty(
+                /*
+                    图案逐渐放大，
+                    但不无限扩大到填满屏幕。
+                */
 
-                    "--portal-scale",
+                portalImageStage.style.width =
+                    finalSize + "px";
 
-                    1
-
-                );
-
-
-                portalViewport.style.setProperty(
-
-                    "--portal-frame-x",
-
-                    "0px"
-
-                );
-
-
-                portalViewport.style.setProperty(
-
-                    "--portal-frame-y",
-
-                    "0px"
-
-                );
+                portalImageStage.style.height =
+                    finalSize + "px";
 
             });
 
 
             /*
-                放大动画结束后跳转。
-
-                不要求 iframe 必须成功加载，
-                避免因跨域限制而卡在门洞状态。
+                完成全屏放大后，
+                短暂停留并淡出图案。
             */
 
             schedulePortal(
 
-                enterDestination,
+                () => {
+
+                    fadePortalImage(token);
+
+                },
 
                 PORTAL_TIMING.zoomDuration +
 
-                PORTAL_TIMING.redirectDelay,
+                PORTAL_TIMING.fullScreenHoldTime,
 
                 token
 
@@ -6024,7 +6019,7 @@
 
 
         /* ======================================== */
-        /* 27. 正确密码：启动完整魔法门动画          */
+        /* 29. 正确密码：启动完整魔法门动画          */
         /* ======================================== */
 
         function openMagicPortal() {
@@ -6035,10 +6030,8 @@
 
 
             /*
-                减少动态效果模式下，
-
-                直接导航到目标网站，
-                不执行空间旋转和镜头推进。
+                系统开启减少动态效果时，
+                直接进入目标网站。
             */
 
             if (reduceMotion.matches) {
@@ -6066,10 +6059,7 @@
 
 
             /*
-                清除输入框焦点。
-
-                正确密码不弹出 Welcome。
-                不再显示密码或输入光标。
+                清空输入框，取消焦点。
             */
 
             passInput.blur();
@@ -6091,8 +6081,7 @@
 
 
             /*
-                锁定页面滚动，
-                防止动画期间出现意外位移。
+                锁定滚动。
             */
 
             previousBodyOverflow =
@@ -6109,7 +6098,7 @@
 
 
             /*
-                停止还在运行的署名及风沙动画。
+                停止此前仍在运行的动画。
             */
 
             stopTyping();
@@ -6119,40 +6108,36 @@
 
             /*
                 锁定原有页面交互。
-
-                iframe 预览层在 site-shell 外部，
-                因此不会受到该 inert 状态影响。
             */
 
             siteShell.inert = true;
 
 
             /*
-                提前准备砖块移动距离。
+                计算窄门的位置及每块砖的移动距离。
             */
 
             prepareBrickMovement();
 
 
             /*
-                iframe 从此刻开始加载目标网站。
+                提前请求目标网站。
 
-                砖墙还未打开，
-                因此访客看不到加载过程。
+                这只是浏览器预取提示，
+                不进行 iframe 加载。
             */
 
-            preparePortalFrame();
-
-            positionPortalPreview();
-
-            startPortalTracking();
+            prefetchDestination();
 
 
             /*
                 第一阶段：
 
-                中央砖块后退。
-                其他砖块逐渐向外移动。
+                中央砖后退。
+
+                其他砖依次移动。
+
+                透明 PNG 自然从砖块后显露。
             */
 
             schedulePortal(
@@ -6169,7 +6154,7 @@
 
                 },
 
-                PORTAL_TIMING.preloadDelay,
+                PORTAL_TIMING.unlockDelay,
 
                 token
 
@@ -6179,36 +6164,9 @@
             /*
                 第二阶段：
 
-                当砖块大部分已经移开，
-                显示门后真实 iframe 预览。
+                砖墙完成窄拱门重组。
 
-                不在中央砖刚开始移动时
-                突然覆盖整面砖墙。
-            */
-
-            schedulePortal(
-
-                () => {
-
-                    positionPortalPreview();
-
-                    portalViewport.classList.add(
-                        "visible"
-                    );
-
-                },
-
-                PORTAL_TIMING.preloadDelay + 1050,
-
-                token
-
-            );
-
-
-            /*
-                第三阶段：
-
-                砖墙完成门洞重组。
+                保持图案可见。
             */
 
             schedulePortal(
@@ -6219,11 +6177,9 @@
                         "door-open"
                     );
 
-                    positionPortalPreview();
-
                 },
 
-                PORTAL_TIMING.preloadDelay +
+                PORTAL_TIMING.unlockDelay +
 
                 PORTAL_TIMING.doorOpenTime,
 
@@ -6233,12 +6189,14 @@
 
 
             /*
-                第四阶段：
+                第三阶段：
 
-                短暂停留后，
-                整个网站从门洞内部放大。
+                门洞逐渐放大至整个窗口。
 
-                放大结束自动进入真正的网站。
+                图案随之放大。
+
+                第四阶段将在 zoomIntoPortal
+                中自动安排图案淡出及导航。
             */
 
             schedulePortal(
@@ -6249,7 +6207,7 @@
 
                 },
 
-                PORTAL_TIMING.preloadDelay +
+                PORTAL_TIMING.unlockDelay +
 
                 PORTAL_TIMING.doorOpenTime +
 
@@ -6263,7 +6221,7 @@
 
 
         /* ======================================== */
-        /* 28. 恢复魔法门初始状态                    */
+        /* 30. 恢复魔法门初始状态                    */
         /* ======================================== */
 
         function resetPortal() {
@@ -6272,14 +6230,10 @@
 
             clearPortalTimers();
 
-            stopPortalTracking();
-
 
             portalOpening = false;
 
             portalZooming = false;
-
-            portalFrameLoaded = false;
 
 
             plaque.classList.remove(
@@ -6296,24 +6250,29 @@
             );
 
 
+            brickWall.style.removeProperty(
+                "--door-width"
+            );
+
+            brickWall.style.removeProperty(
+                "--door-height"
+            );
+
+
             portalViewport.classList.remove(
 
                 "visible",
 
-                "zooming"
+                "zooming",
+
+                "fading"
 
             );
 
 
             portalViewport.style.cssText = "";
 
-
-            /*
-                取消原有 iframe 加载。
-            */
-
-            portalFrame.src =
-                "about:blank";
+            portalImageStage.style.cssText = "";
 
 
             /*
@@ -6369,27 +6328,8 @@
 
 
         /* ======================================== */
-        /* 29. 错误密码：无声恢复普通 Home           */
+        /* 31. 错误密码：无声恢复普通 Home           */
         /* ======================================== */
-
-        /*
-            不显示 Sorry。
-
-            不显示任何错误信息。
-
-            不弹窗。
-
-            不显示红色边框。
-
-            清空密码，
-            收起砖墙，
-            收起 Perpetual Noria，
-            收起 FACIEBAT，
-            隐藏中文题词，
-            隐藏 Spring。
-
-            地址恢复为 #home。
-        */
 
         function rejectPassword() {
 
@@ -6418,12 +6358,6 @@
             }
 
 
-            /*
-                使用 replaceState 而非 pushState。
-
-                避免错误密码产生额外的历史记录。
-            */
-
             window.history.replaceState(
 
                 null,
@@ -6435,19 +6369,13 @@
             );
 
 
-            /*
-                使用原有收起动画，
-
-                使卡片自然退回普通主页。
-            */
-
             renderRoute(true);
 
         }
 
 
         /* ======================================== */
-        /* 30. 彩蛋验证逻辑                          */
+        /* 32. 彩蛋验证逻辑                          */
         /* ======================================== */
 
         /*
@@ -6502,7 +6430,7 @@
 
 
         /* ======================================== */
-        /* 31. Confirm 与回车                        */
+        /* 33. Confirm 与回车                        */
         /* ======================================== */
 
         eggForm.addEventListener(
@@ -6521,16 +6449,8 @@
 
 
         /* ======================================== */
-        /* 32. Reset 按钮                            */
+        /* 34. Reset 按钮                            */
         /* ======================================== */
-
-        /*
-            Reset 只清空密码。
-
-            不关闭砖墙。
-            不恢复隐藏入口。
-            不自动聚焦输入框。
-        */
 
         eggForm.addEventListener(
 
@@ -6555,7 +6475,7 @@
 
 
         /* ======================================== */
-        /* 33. 浏览器窗口尺寸变化                    */
+        /* 35. 浏览器窗口尺寸变化                    */
         /* ======================================== */
 
         window.addEventListener(
@@ -6575,36 +6495,34 @@
 
                 if (!portalZooming) {
 
-                    positionPortalPreview();
+                    /*
+                        开门期间重新适配门洞尺寸。
+
+                        为避免在动画中重复读取已经
+                        移动过的砖块位置，
+                        不重新计算砖块运动路径。
+                    */
+
+                    prepareDoorGeometry();
 
                 } else {
 
                     portalViewport.style.width =
-
                         window.innerWidth + "px";
 
-
                     portalViewport.style.height =
-
                         window.innerHeight + "px";
 
 
-                    portalViewport.style.setProperty(
-
-                        "--portal-screen-width",
-
-                        window.innerWidth + "px"
-
-                    );
+                    const finalSize =
+                        getFinalImageSize();
 
 
-                    portalViewport.style.setProperty(
+                    portalImageStage.style.width =
+                        finalSize + "px";
 
-                        "--portal-screen-height",
-
-                        window.innerHeight + "px"
-
-                    );
+                    portalImageStage.style.height =
+                        finalSize + "px";
 
                 }
 
@@ -6614,15 +6532,8 @@
 
 
         /* ======================================== */
-        /* 34. Escape 取消魔法门动画                 */
+        /* 36. Escape 取消魔法门动画                 */
         /* ======================================== */
-
-        /*
-            用户可以在最终跳转之前按 Escape，
-
-            取消正在进行的魔法门动画，
-            恢复原本的砖墙。
-        */
 
         window.addEventListener(
 
@@ -6650,7 +6561,7 @@
 
 
         /* ======================================== */
-        /* 35. 初始化及浏览器历史记录                */
+        /* 37. 初始化及浏览器历史记录                */
         /* ======================================== */
 
         document.addEventListener(
@@ -6693,10 +6604,11 @@
 
 
         /*
-            如果用户从目标网站点击浏览器返回，
+            从目标网站点击浏览器返回时，
+            恢复普通 Home。
 
-            避免浏览器缓存恢复到
-            全屏 iframe 动画结束时的画面。
+            避免浏览器缓存恢复到全屏图案
+            或图案已经消失的过渡画面。
         */
 
         window.addEventListener(
@@ -6718,6 +6630,7 @@
                         resetPortal();
 
                     }
+
 
                     window.history.replaceState(
 
@@ -6742,7 +6655,7 @@
 
 
         /* ======================================== */
-        /* 36. 系统减少动态效果设置                  */
+        /* 38. 系统减少动态效果设置                  */
         /* ======================================== */
 
         function handleMotionPreference(event) {
