@@ -4,6 +4,7 @@
 <head>
 
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -65,6 +66,8 @@
         --underline-gap: 7px;
         --closed-drink-bottom-gap: 12px;
 
+        --plaque-padding: 12px;
+
         /* 隐藏彩蛋入口 */
 
         --egg-entry-offset: 15px;
@@ -95,9 +98,10 @@
         --egg-title-font-size: 11px;
         --egg-font-size: 12px;
 
-        /* 彩蛋砖墙：低对比度浅浮雕 */
 
-        --brick-wall-width: 315px;
+        /* ======================================== */
+        /* 彩蛋砖墙：低对比度浅浮雕                 */
+        /* ======================================== */
 
         --brick-height: 30px;
         --brick-gap: 2px;
@@ -127,10 +131,10 @@
 
         --brick-instruction-min-spacing: -0.25px;
 
-        --brick-wall-top-space: 0px;
-        --brick-wall-bottom-space: 22px;
 
-        /* 动画参数 */
+        /* ======================================== */
+        /* 常规显影动画参数                         */
+        /* ======================================== */
 
         --expand-duration: 0.65s;
         --page-turn-duration: 0.85s;
@@ -142,6 +146,19 @@
 
         --expand-easing:
             cubic-bezier(0.22, 0.61, 0.36, 1);
+
+
+        /* ======================================== */
+        /* 魔法门动画参数                           */
+        /* ======================================== */
+
+        --portal-brick-duration: 1.15s;
+        --portal-zoom-duration: 1.65s;
+
+        --portal-glow-color: #FFF2AE;
+
+        --portal-easing:
+            cubic-bezier(0.45, 0.05, 0.22, 1);
 
     }
 
@@ -214,6 +231,10 @@
 
     }
 
+    body.portal-active {
+        overflow: hidden;
+    }
+
     a {
 
         color: var(--primary-color);
@@ -278,16 +299,8 @@
 
 
     /* ======================================== */
-    /* 05. 贯穿整个页面的青绿色分割线            */
+    /* 05. 贯穿页面的青绿色分割线                */
     /* ======================================== */
-
-    /*
-        未显影时：位于 Take a drink 下方。
-
-        显影时：位于 YUNTIAN LI FACIEBAT 下方。
-
-        绿线始终固定，位于半透明藏书票下层。
-    */
 
     .site-layout::before {
 
@@ -329,7 +342,7 @@
 
         padding:
             0
-            12px
+            var(--plaque-padding)
             var(--closed-bottom-space);
 
         background-color:
@@ -364,7 +377,6 @@
     .expandable {
 
         display: grid;
-
         grid-template-rows: 0fr;
 
         opacity: 0;
@@ -548,8 +560,6 @@
     .plaque.magic .personal-name {
         text-transform: uppercase;
     }
-
-    /* FACIEBAT 后缀展开及收起 */
 
     .role-clip {
 
@@ -802,12 +812,6 @@
         opacity: 0;
     }
 
-    /*
-        右侧边框不参与风沙消散。
-
-        显影后成为中英文之间的分隔线。
-    */
-
     .frame-right {
 
         position: absolute;
@@ -1017,65 +1021,66 @@
 
     }
 
-    /*
-        点击彩蛋入口后完全消失，
-        不保留任何空间。
-    */
-
     .plaque.egg-open .egg-title {
         display: none;
     }
 
+
+    /* ======================================== */
+    /* 16. 铺满整个藏书票下方的砖墙             */
+    /* ======================================== */
+
+    /*
+        新砖墙结构：
+
+        ┌─────────┬─────────┬─────────┐
+        │    1    │    2    │    3    │
+        ├────┬────┴────┬────┴────┬────┤
+        │    │    4    │    5    │    │
+        ├────┴────┬────┴────┬────┴────┤
+        │    6    │    7    │    8    │
+        ├────┬────┴────┬────┴────┬────┤
+        │    │    9    │   10    │    │
+        └────┴─────────┴─────────┴────┘
+
+        10 块完整砖。
+        4 块边缘半砖。
+
+        所有完整砖等宽等高。
+        半砖宽度约为完整砖的一半。
+
+        砖墙铺满藏书票左右边缘。
+        不保留底部留白。
+    */
+
     .egg-content {
+
+        width:
+            calc(
+                100% +
+                var(--plaque-padding) * 2
+            );
+
+        margin-left:
+            calc(-1 * var(--plaque-padding));
+
+        margin-right:
+            calc(-1 * var(--plaque-padding));
+
         grid-template-rows: 0fr;
+
     }
 
     .egg-content.is-open {
         grid-template-rows: 1fr;
     }
 
-
-    /* ======================================== */
-    /* 16. 彩蛋砖墙整体结构                      */
-    /* ======================================== */
-
-    /*
-        标准半砖错缝结构：
-
-          ┌────────┬────────┬────────┐
-          │   1    │   2    │   3    │
-          └────────┴────────┴────────┘
-
-               ┌────────┬────────┐
-               │   4    │   5    │
-               └────────┴────────┘
-
-          ┌────────┬────────┬────────┐
-          │   6    │   7    │   8    │
-          └────────┴────────┴────────┘
-
-               ┌────────┬────────┐
-               │   9    │   10   │
-               └────────┴────────┘
-
-        所有砖块完全等宽、等高。
-
-        六列 CSS Grid，每块砖跨越两列。
-    */
-
     .easter-egg-form {
 
         width: 100%;
 
-        margin: 0 auto;
-
-        padding:
-
-            var(--brick-wall-top-space)
-
-            3px
-
-            var(--brick-wall-bottom-space);
+        margin: 0;
+        padding: 0;
 
         font-size: var(--egg-font-size);
 
@@ -1083,29 +1088,48 @@
 
     .brick-wall {
 
+        position: relative;
+
         width: 100%;
 
-        max-width: var(--brick-wall-width);
+        height:
 
-        margin: 0 auto;
+            calc(
+                var(--brick-height) * 4 +
+                var(--brick-gap) * 3
+            );
+
+        margin: 0;
+        padding: 0;
 
         container-type: inline-size;
+
+        background-color: var(--plaque-color);
+
+        overflow: hidden;
+
+        isolation: isolate;
 
     }
 
     .brick-grid {
+
+        position: relative;
+
+        z-index: 2;
 
         display: grid;
 
         grid-template-columns:
             repeat(6, minmax(0, 1fr));
 
-        grid-auto-rows:
-            var(--brick-height);
+        grid-template-rows:
+            repeat(4, var(--brick-height));
 
         gap: var(--brick-gap);
 
         width: 100%;
+        height: 100%;
 
         margin: 0;
 
@@ -1113,10 +1137,12 @@
 
 
     /* ======================================== */
-    /* 17. 十块砖的统一尺寸及浅浮雕质感          */
+    /* 17. 砖块的统一尺寸及浅浮雕质感            */
     /* ======================================== */
 
     .brick {
+
+        position: relative;
 
         grid-column: span 2;
 
@@ -1162,6 +1188,8 @@
 
         text-align: center;
 
+        overflow: hidden;
+
         box-shadow:
 
             inset 1px 1px 0
@@ -1173,6 +1201,21 @@
             0.5px 1px 1px
             var(--brick-shadow);
 
+        transform:
+            translate3d(0, 0, 0);
+
+        transform-origin: center;
+
+        backface-visibility: hidden;
+
+    }
+
+    .half-brick {
+
+        grid-column: span 1;
+
+        user-select: none;
+
     }
 
 
@@ -1180,7 +1223,7 @@
     /* 18. 砖块的精确位置                        */
     /* ======================================== */
 
-    /* 第一行：三块砖 */
+    /* 第一行 */
 
     .brick-1 {
         grid-row: 1;
@@ -1197,7 +1240,12 @@
         grid-column: 5 / span 2;
     }
 
-    /* 第二行：两块砖 */
+    /* 第二行 */
+
+    .half-brick-1 {
+        grid-row: 2;
+        grid-column: 1 / span 1;
+    }
 
     .brick-4 {
         grid-row: 2;
@@ -1209,7 +1257,12 @@
         grid-column: 4 / span 2;
     }
 
-    /* 第三行：空砖、输入框、空砖 */
+    .half-brick-2 {
+        grid-row: 2;
+        grid-column: 6 / span 1;
+    }
+
+    /* 第三行 */
 
     .brick-6 {
         grid-row: 3;
@@ -1226,7 +1279,12 @@
         grid-column: 5 / span 2;
     }
 
-    /* 第四行：Confirm 和 Reset */
+    /* 第四行 */
+
+    .half-brick-3 {
+        grid-row: 4;
+        grid-column: 1 / span 1;
+    }
 
     .brick-9 {
         grid-row: 4;
@@ -1236,6 +1294,11 @@
     .brick-10 {
         grid-row: 4;
         grid-column: 4 / span 2;
+    }
+
+    .half-brick-4 {
+        grid-row: 4;
+        grid-column: 6 / span 1;
     }
 
 
@@ -1248,10 +1311,8 @@
         4 - digit number
         to the question
 
-        三段文字严格居中，
-        使用统一字号、字重、字距及基线。
-
-        不允许字符跨过砖块边界。
+        三段文字分别居中。
+        统一字号、字重、字距及基线。
     */
 
     .brick-instruction {
@@ -1394,6 +1455,10 @@
 
     }
 
+    .brick-input:not(:focus) {
+        caret-color: transparent;
+    }
+
     .brick-input:focus {
 
         outline: none;
@@ -1417,7 +1482,7 @@
             1px dotted
             var(--primary-color);
 
-        outline-offset: 1px;
+        outline-offset: -2px;
 
     }
 
@@ -1472,24 +1537,522 @@
 
         outline: 1px dotted var(--primary-color);
 
-        outline-offset: 1px;
+        outline-offset: -2px;
 
     }
 
 
     /* ======================================== */
-    /* 23. 全局居中的导航栏                      */
+    /* 23. 隐藏在砖墙后方的魔法门                */
     /* ======================================== */
 
     /*
-        未显影：
+        portal-cavity：
 
-                  Home     Wells
+        位于砖墙的后方。
 
-        显影：
+        密码正确之前完全不可见。
 
-              Spring     Home     Wells
+        砖墙打开后显示淡黄色的微弱光线，
+        与原有月牙颜色呼应。
+
+        门洞的轮廓为上方拱形，
+        下方垂直延伸至砖墙底部。
     */
+
+    .portal-cavity {
+
+        position: absolute;
+
+        z-index: 1;
+
+        inset: 0;
+
+        overflow: hidden;
+
+        pointer-events: none;
+
+        opacity: 0;
+
+        background:
+
+            radial-gradient(
+
+                ellipse at 50% 50%,
+
+                #F8FCFB 0%,
+
+                #F8FCFB 38%,
+
+                #E0DCFF 70%,
+
+                #C6C6FA 100%
+
+            );
+
+        transition:
+
+            opacity 0.75s ease,
+
+            background-color 0.5s ease;
+
+        clip-path:
+
+            polygon(
+
+                18% 100%,
+
+                18% 40%,
+
+                22% 25%,
+
+                31% 12%,
+
+                43% 5%,
+
+                57% 5%,
+
+                69% 12%,
+
+                78% 25%,
+
+                82% 40%,
+
+                82% 100%
+
+            );
+
+    }
+
+    .brick-wall.unlocking .portal-cavity {
+        opacity: 1;
+    }
+
+
+    /* ======================================== */
+    /* 24. 门洞边缘的微弱魔法光线                */
+    /* ======================================== */
+
+    .portal-glow {
+
+        position: absolute;
+
+        z-index: 1;
+
+        inset: 0;
+
+        pointer-events: none;
+
+        opacity: 0;
+
+        background:
+
+            radial-gradient(
+
+                ellipse at 50% 58%,
+
+                rgba(255, 242, 174, 0.9) 0%,
+
+                rgba(255, 242, 174, 0.45) 15%,
+
+                rgba(255, 242, 174, 0.05) 45%,
+
+                transparent 70%
+
+            );
+
+    }
+
+    .brick-wall.unlocking .portal-glow {
+
+        animation:
+
+            portal-light
+
+            1.8s
+
+            ease-out
+
+            both;
+
+    }
+
+    @keyframes portal-light {
+
+        0% {
+            opacity: 0;
+        }
+
+        25% {
+            opacity: 0.8;
+        }
+
+        55% {
+            opacity: 0.45;
+        }
+
+        100% {
+            opacity: 0;
+        }
+
+    }
+
+
+    /* ======================================== */
+    /* 25. 魔法砖墙：逐块开启                    */
+    /* ======================================== */
+
+    /*
+        默认状态：
+
+        所有砖块均位于原来的墙体位置。
+
+        正确密码之后：
+
+        中心输入砖最先退入墙后。
+
+        周围砖块按照距离中心的远近，
+        依次旋转并向两侧移动。
+
+        第一行中央砖向上移动，
+        作为门洞顶部的拱顶砖。
+
+        左右边缘的砖块相互错位，
+        形成门洞两侧的墙体。
+    */
+
+    .brick-wall.unlocking {
+
+        overflow: visible;
+
+    }
+
+    .plaque.portal-opening
+    .egg-content
+    .expandable-inner {
+
+        overflow: visible;
+
+    }
+
+    .brick-wall.unlocking .brick {
+
+        pointer-events: none;
+
+        will-change: transform, opacity;
+
+        transition:
+
+            transform
+            var(--portal-brick-duration)
+            var(--portal-easing),
+
+            opacity
+            0.7s ease,
+
+            box-shadow
+            0.5s ease;
+
+        transition-delay:
+            var(--brick-delay, 0s);
+
+    }
+
+    .brick-wall.unlocking .brick:not(.brick-7) {
+
+        transform:
+
+            perspective(700px)
+
+            translate3d(
+
+                var(--brick-move-x, 0px),
+
+                var(--brick-move-y, 0px),
+
+                var(--brick-move-z, 0px)
+
+            )
+
+            rotateZ(
+                var(--brick-rotation, 0deg)
+            )
+
+            rotateY(
+                var(--brick-rotation-y, 0deg)
+            );
+
+        box-shadow:
+
+            inset 1px 1px 0
+            rgba(255, 255, 255, 0.5),
+
+            inset -2px -2px 0
+            rgba(80, 6, 80, 0.12),
+
+            2px 3px 4px
+            rgba(80, 6, 80, 0.10);
+
+    }
+
+
+    /* 中央输入砖：最先后退 */
+
+    .brick-wall.unlocking .brick-7 {
+
+        color: transparent;
+        caret-color: transparent;
+
+        outline: none;
+
+        transform:
+
+            perspective(500px)
+
+            translate3d(
+                0,
+                -8px,
+                -125px
+            )
+
+            rotateX(-55deg)
+
+            scale(0.65);
+
+        opacity: 0;
+
+        transition-delay: 0s;
+
+    }
+
+
+    /*
+        开门完成后，
+        原有英文与中文铭文跟随砖块移动。
+
+        不在砖墙移动之前突然消失。
+    */
+
+    .brick-wall.door-open .brick {
+
+        color:
+
+            rgba(
+                80,
+                6,
+                80,
+                0.35
+            );
+
+    }
+
+
+    /* ======================================== */
+    /* 26. iframe 网页预览及穿门放大             */
+    /* ======================================== */
+
+    /*
+        portal-viewport 独立于原有网页结构，
+        直接位于 body 末尾。
+
+        这样放大到全屏时，
+        不受藏书票、Grid 或父级 overflow 限制。
+
+        iframe 只创建一次，
+        不在动画过程中重新挂载，
+        避免重新加载目标网站。
+    */
+
+    .portal-viewport {
+
+        position: fixed;
+
+        z-index: 1000;
+
+        top: 0;
+        left: 0;
+
+        width: 0;
+        height: 0;
+
+        overflow: hidden;
+
+        pointer-events: none;
+
+        background-color: var(--background-color);
+
+        opacity: 0;
+        visibility: hidden;
+
+        clip-path:
+
+            polygon(
+
+                0% 100%,
+
+                0% 40%,
+
+                6% 25%,
+
+                20% 12%,
+
+                39% 0%,
+
+                61% 0%,
+
+                80% 12%,
+
+                94% 25%,
+
+                100% 40%,
+
+                100% 100%
+
+            );
+
+    }
+
+    .portal-viewport.visible {
+
+        opacity: 1;
+        visibility: visible;
+
+        transition:
+            opacity 0.6s ease;
+
+    }
+
+
+    /*
+        iframe 始终使用浏览器窗口的真实尺寸。
+
+        在门洞中通过 CSS scale 缩小显示，
+        而不是让目标网站按小窗口重新排版。
+    */
+
+    .portal-frame {
+
+        display: block;
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: var(--portal-screen-width, 100vw);
+        height: var(--portal-screen-height, 100vh);
+
+        margin: 0;
+
+        padding: 0;
+
+        border: 0;
+
+        background-color:
+            var(--background-color);
+
+        transform-origin:
+            top left;
+
+        transform:
+
+            translate3d(
+
+                var(--portal-frame-x, 0px),
+
+                var(--portal-frame-y, 0px),
+
+                0
+
+            )
+
+            scale(
+                var(--portal-scale, 1)
+            );
+
+        pointer-events: none;
+
+    }
+
+
+    /*
+        门洞完整打开后，
+        iframe 预览从门洞位置扩张到全屏。
+
+        同时拱形轮廓逐渐展开成矩形。
+    */
+
+    .portal-viewport.zooming {
+
+        transition:
+
+            top
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            left
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            width
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            height
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            clip-path
+            var(--portal-zoom-duration)
+            var(--portal-easing),
+
+            opacity
+            0.4s ease;
+
+        clip-path:
+
+            polygon(
+
+                0% 100%,
+
+                0% 40%,
+
+                0% 0%,
+
+                20% 0%,
+
+                39% 0%,
+
+                61% 0%,
+
+                80% 0%,
+
+                100% 0%,
+
+                100% 40%,
+
+                100% 100%
+
+            );
+
+    }
+
+    .portal-viewport.zooming .portal-frame {
+
+        transition:
+
+            transform
+
+            var(--portal-zoom-duration)
+
+            var(--portal-easing);
+
+    }
+
+
+    /* ======================================== */
+    /* 27. 全局居中的导航栏                      */
+    /* ======================================== */
 
     .right-column {
 
@@ -1594,7 +2157,7 @@
 
 
     /* ======================================== */
-    /* 24. Spring 隐藏导航及荧光显影动画         */
+    /* 28. Spring 隐藏导航及荧光显影动画         */
     /* ======================================== */
 
     .spring-slot {
@@ -1678,9 +2241,7 @@
         0% {
 
             color: var(--background-color);
-
             opacity: 1;
-
             text-shadow: none;
 
         }
@@ -1741,9 +2302,7 @@
         100% {
 
             color: var(--primary-color);
-
             opacity: 1;
-
             text-shadow: none;
 
         }
@@ -1752,7 +2311,7 @@
 
 
     /* ======================================== */
-    /* 25. 右侧正文                              */
+    /* 29. 右侧正文                              */
     /* ======================================== */
 
     .main-content {
@@ -1800,7 +2359,7 @@
 
 
     /* ======================================== */
-    /* 26. 页脚                                  */
+    /* 30. 页脚                                  */
     /* ======================================== */
 
     .footer {
@@ -1810,7 +2369,9 @@
         padding: 20px 0;
 
         border-top:
+
             1px solid
+
             var(--border-color);
 
         text-align: center;
@@ -1838,7 +2399,7 @@
 
 
     /* ======================================== */
-    /* 27. 较小桌面及平板                        */
+    /* 31. 较小桌面及平板                        */
     /* ======================================== */
 
     @media screen and (max-width: 1100px) {
@@ -1872,18 +2433,11 @@
 
             --egg-entry-offset: 13px;
 
+            --plaque-padding: 8px;
+
             --brick-height: 28px;
 
             --brick-text-inset: 1px;
-
-            --brick-wall-bottom-space: 20px;
-
-        }
-
-        .plaque {
-
-            padding-left: 8px;
-            padding-right: 8px;
 
         }
 
@@ -1902,7 +2456,7 @@
 
 
     /* ======================================== */
-    /* 28. 较窄桌面设备                          */
+    /* 32. 较窄桌面设备                          */
     /* ======================================== */
 
     @media screen and (min-width: 769px)
@@ -1924,7 +2478,7 @@
 
 
     /* ======================================== */
-    /* 29. 移动设备                              */
+    /* 33. 移动设备                              */
     /* ======================================== */
 
     @media screen and (max-width: 768px) {
@@ -1951,13 +2505,11 @@
 
             --egg-entry-offset: 15px;
 
-            --brick-wall-width: 315px;
+            --plaque-padding: 18px;
 
             --brick-height: 30px;
 
             --brick-text-inset: 1.5px;
-
-            --brick-wall-bottom-space: 22px;
 
         }
 
@@ -1970,11 +2522,6 @@
 
         }
 
-        /*
-            移动端卡片与导航上下排列。
-            恢复导航栏底部分割线。
-        */
-
         .site-layout::before {
             display: none;
         }
@@ -1985,7 +2532,9 @@
 
             min-height: var(--header-height);
 
-            padding: 0 18px;
+            padding:
+                0
+                var(--plaque-padding);
 
         }
 
@@ -2047,7 +2596,9 @@
         }
 
         .plaque.magic.egg-open .slogan {
+
             padding-bottom: 12px;
+
         }
 
         .top-navigation {
@@ -2063,7 +2614,9 @@
             justify-content: center;
 
             border-bottom:
+
                 1px solid
+
                 var(--border-color);
 
         }
@@ -2110,19 +2663,11 @@
 
         }
 
-        .easter-egg-form {
-
-            max-width: 330px;
-
-            margin: 0 auto;
-
-        }
-
     }
 
 
     /* ======================================== */
-    /* 30. 小屏幕移动设备                        */
+    /* 34. 小屏幕移动设备                        */
     /* ======================================== */
 
     @media screen and (max-width: 480px) {
@@ -2142,6 +2687,8 @@
 
             --body-font-size: 15px;
 
+            --plaque-padding: 10px;
+
         }
 
         .plaque.magic .identity {
@@ -2152,13 +2699,6 @@
         }
 
         .top-navigation {
-
-            padding-left: 10px;
-            padding-right: 10px;
-
-        }
-
-        .plaque {
 
             padding-left: 10px;
             padding-right: 10px;
@@ -2177,7 +2717,7 @@
 
 
     /* ======================================== */
-    /* 31. 极窄屏幕                              */
+    /* 35. 极窄屏幕                              */
     /* ======================================== */
 
     @media screen and (max-width: 340px) {
@@ -2196,12 +2736,7 @@
 
             --brick-text-inset: 1px;
 
-        }
-
-        .plaque {
-
-            padding-left: 7px;
-            padding-right: 7px;
+            --plaque-padding: 7px;
 
         }
 
@@ -2216,7 +2751,7 @@
 
 
     /* ======================================== */
-    /* 32. 触屏设备                              */
+    /* 36. 触屏设备                              */
     /* ======================================== */
 
     @media (hover: none) {
@@ -2229,7 +2764,7 @@
 
 
     /* ======================================== */
-    /* 33. 无动画状态及无障碍                    */
+    /* 37. 无动画状态及无障碍                    */
     /* ======================================== */
 
     .site-layout.no-animation,
@@ -2238,6 +2773,7 @@
     .site-layout.no-animation *::after {
 
         transition: none !important;
+
         animation: none !important;
 
     }
@@ -2249,6 +2785,7 @@
         *::after {
 
             transition: none !important;
+
             animation: none !important;
 
         }
@@ -2262,7 +2799,7 @@
 
 <body>
 
-    <div class="site-shell">
+    <div class="site-shell" id="site-shell">
 
         <div class="site-layout" id="site-layout">
 
@@ -2330,7 +2867,7 @@
                     </div>
 
 
-                    <!-- 完整署名的打字机区域 -->
+                    <!-- 完整署名打字机区域 -->
 
                     <span
                         class="typed-name"
@@ -2381,14 +2918,10 @@
                                 "
                             />
 
-                            <!-- 风沙粒子容器 -->
-
                             <g id="particles"></g>
 
                         </svg>
 
-
-                        <!-- 英文题签 -->
 
                         <span>Take a drink</span>
 
@@ -2448,7 +2981,7 @@
 
 
                 <!-- ======================================== -->
-                <!-- 02. 隐藏彩蛋及标准错缝砖墙                -->
+                <!-- 02. 隐藏彩蛋及完整错缝砖墙                -->
                 <!-- ======================================== -->
 
                 <div
@@ -2459,9 +2992,6 @@
                 >
 
                     <div class="easter-egg">
-
-
-                        <!-- 点击后完全消失的隐藏入口 -->
 
                         <button
                             type="button"
@@ -2491,12 +3021,40 @@
                                     class="easter-egg-form"
                                 >
 
-                                    <div class="brick-wall">
+                                    <div
+                                        class="brick-wall"
+                                        id="brick-wall"
+                                    >
 
-                                        <div class="brick-grid">
+
+                                        <!-- 砖墙后的拱形门洞 -->
+
+                                        <div
+                                            class="portal-cavity"
+                                            id="portal-cavity"
+                                            aria-hidden="true"
+                                        ></div>
 
 
-                                            <!-- 第一行：三块居中英文砖 -->
+                                        <!-- 微弱魔法光线 -->
+
+                                        <div
+                                            class="portal-glow"
+                                            aria-hidden="true"
+                                        ></div>
+
+
+                                        <!-- 完整砖墙 -->
+
+                                        <div
+                                            class="brick-grid"
+                                            id="brick-grid"
+                                        >
+
+
+                                            <!-- ============================ -->
+                                            <!-- 第一行：三个英文铭文砖       -->
+                                            <!-- ============================ -->
 
                                             <div
                                                 class="
@@ -2505,6 +3063,7 @@
                                                     brick-instruction
                                                     brick-instruction-first
                                                 "
+                                                data-brick="1"
                                             >
 
                                                 <span
@@ -2513,7 +3072,6 @@
 
                                             </div>
 
-
                                             <div
                                                 class="
                                                     brick
@@ -2521,6 +3079,7 @@
                                                     brick-instruction
                                                     brick-instruction-middle
                                                 "
+                                                data-brick="2"
                                             >
 
                                                 <span
@@ -2529,7 +3088,6 @@
 
                                             </div>
 
-
                                             <div
                                                 class="
                                                     brick
@@ -2537,6 +3095,7 @@
                                                     brick-instruction
                                                     brick-instruction-last
                                                 "
+                                                data-brick="3"
                                             >
 
                                                 <span
@@ -2546,7 +3105,19 @@
                                             </div>
 
 
-                                            <!-- 第二行：两块等宽中文砖 -->
+                                            <!-- ============================ -->
+                                            <!-- 第二行：半砖及中文题目       -->
+                                            <!-- ============================ -->
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    half-brick
+                                                    half-brick-1
+                                                "
+                                                data-brick="h1"
+                                                aria-hidden="true"
+                                            ></div>
 
                                             <div
                                                 class="
@@ -2555,11 +3126,11 @@
                                                     brick-question
                                                     fallback-font
                                                 "
+                                                data-brick="4"
                                                 lang="zh-CN"
                                             >
                                                 舟如凫鹥
                                             </div>
-
 
                                             <div
                                                 class="
@@ -2568,13 +3139,26 @@
                                                     brick-question
                                                     fallback-font
                                                 "
+                                                data-brick="5"
                                                 lang="zh-CN"
                                             >
                                                 点破顷碧
                                             </div>
 
+                                            <div
+                                                class="
+                                                    brick
+                                                    half-brick
+                                                    half-brick-2
+                                                "
+                                                data-brick="h2"
+                                                aria-hidden="true"
+                                            ></div>
 
+
+                                            <!-- ============================ -->
                                             <!-- 第三行：空砖 / 输入砖 / 空砖 -->
+                                            <!-- ============================ -->
 
                                             <div
                                                 class="
@@ -2582,9 +3166,9 @@
                                                     brick-6
                                                     brick-blank
                                                 "
+                                                data-brick="6"
                                                 aria-hidden="true"
                                             ></div>
-
 
                                             <input
                                                 type="password"
@@ -2594,11 +3178,11 @@
                                                     brick-7
                                                     brick-input
                                                 "
+                                                data-brick="7"
                                                 aria-label="Answer"
                                                 autocomplete="off"
                                                 spellcheck="false"
                                             >
-
 
                                             <div
                                                 class="
@@ -2606,11 +3190,24 @@
                                                     brick-8
                                                     brick-blank
                                                 "
+                                                data-brick="8"
                                                 aria-hidden="true"
                                             ></div>
 
 
-                                            <!-- 第四行：Confirm / Reset -->
+                                            <!-- ============================ -->
+                                            <!-- 第四行：半砖 / 两个按钮      -->
+                                            <!-- ============================ -->
+
+                                            <div
+                                                class="
+                                                    brick
+                                                    half-brick
+                                                    half-brick-3
+                                                "
+                                                data-brick="h3"
+                                                aria-hidden="true"
+                                            ></div>
 
                                             <button
                                                 type="submit"
@@ -2619,10 +3216,10 @@
                                                     brick-9
                                                     brick-button
                                                 "
+                                                data-brick="9"
                                             >
                                                 Confirm
                                             </button>
-
 
                                             <button
                                                 type="reset"
@@ -2631,10 +3228,20 @@
                                                     brick-10
                                                     brick-button
                                                 "
+                                                data-brick="10"
                                             >
                                                 Reset
                                             </button>
 
+                                            <div
+                                                class="
+                                                    brick
+                                                    half-brick
+                                                    half-brick-4
+                                                "
+                                                data-brick="h4"
+                                                aria-hidden="true"
+                                            ></div>
 
                                         </div>
 
@@ -2771,7 +3378,7 @@
                     </section>
 
 
-                    <!-- Teaching：暂不启用 -->
+                    <!-- Teaching：暂未启用 -->
 
                     <!--
                     <section
@@ -2779,7 +3386,6 @@
                         class="section"
                         hidden
                     >
-
                     </section>
                     -->
 
@@ -2832,7 +3438,41 @@
 
 
     <!-- ======================================== -->
-    <!-- 06. JavaScript                            -->
+    <!-- 06. 独立的魔法门 iframe 预览层            -->
+    <!-- ======================================== -->
+
+    <!--
+        iframe 初始没有加载目标网站。
+
+        只有密码正确后，
+        JavaScript 才会设置其 src。
+
+        预览层不接受鼠标操作，
+        最终自动导航至真正的网站。
+    -->
+
+    <div
+        class="portal-viewport"
+        id="portal-viewport"
+        aria-hidden="true"
+        inert
+    >
+
+        <iframe
+            id="portal-frame"
+            class="portal-frame"
+            title="Portal preview"
+            src="about:blank"
+            tabindex="-1"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+
+    </div>
+
+
+    <!-- ======================================== -->
+    <!-- 07. JavaScript                            -->
     <!-- ======================================== -->
 
     <script>
@@ -2841,6 +3481,9 @@
         /* ======================================== */
         /* 01. 获取页面元素                          */
         /* ======================================== */
+
+        const siteShell =
+            document.getElementById("site-shell");
 
         const siteLayout =
             document.getElementById("site-layout");
@@ -2894,13 +3537,25 @@
             document.getElementById("nav-spring");
 
         const brickWall =
-            document.querySelector(".brick-wall");
+            document.getElementById("brick-wall");
+
+        const brickGrid =
+            document.getElementById("brick-grid");
+
+        const allBricks =
+            brickGrid.querySelectorAll(".brick");
 
         const instructionBricks =
             document.querySelectorAll(".brick-instruction");
 
         const instructionTexts =
             document.querySelectorAll(".brick-instruction-text");
+
+        const portalViewport =
+            document.getElementById("portal-viewport");
+
+        const portalFrame =
+            document.getElementById("portal-frame");
 
         const navigationLinks =
             document.querySelectorAll(
@@ -2924,23 +3579,50 @@
 
 
         /* ======================================== */
-        /* 02. 全局交互状态                          */
+        /* 02. 魔法门目标地址及动画时间              */
         /* ======================================== */
 
+        const PORTAL_URL =
+
+            "https://sites.google.com/view/yuntian-li/home";
+
+
         /*
-            currentRoute:
+            全部时间均为毫秒。
 
-            home   = 普通 Home
-            noria  = 显影 Home
-            spring = 显影状态下的 Spring
-            wells  = 普通 Wells
+            preloadDelay：
+            iframe 开始加载后，
+            中央砖块启动之前的短暂等待。
 
-            currentSection:
+            doorOpenTime：
+            砖墙完成重组所需时间。
 
-            实际显示的正文栏目。
+            previewHoldTime：
+            门洞完全打开后，
+            停留在网页预览上的时间。
 
-            #home 和 #noria 共享 home 正文。
+            zoomDuration：
+            门洞放大到浏览器全屏所需时间。
         */
+
+        const PORTAL_TIMING = {
+
+            preloadDelay: 180,
+
+            doorOpenTime: 1750,
+
+            previewHoldTime: 650,
+
+            zoomDuration: 1650,
+
+            redirectDelay: 100
+
+        };
+
+
+        /* ======================================== */
+        /* 03. 全局交互状态                          */
+        /* ======================================== */
 
         let currentRoute = null;
 
@@ -2959,8 +3641,25 @@
         let particleGeneration = 0;
 
 
+        /* 魔法门独立状态 */
+
+        let portalOpening = false;
+
+        let portalGeneration = 0;
+
+        let portalTimers = [];
+
+        let portalTrackingFrame = null;
+
+        let portalZooming = false;
+
+        let portalFrameLoaded = false;
+
+        let previousBodyOverflow = "";
+
+
         /* ======================================== */
-        /* 03. 通用展开与收起                        */
+        /* 04. 通用展开与收起                        */
         /* ======================================== */
 
         function setExpanded(element, isOpen) {
@@ -2981,7 +3680,7 @@
 
 
         /* ======================================== */
-        /* 04. 清除旧粒子动画                        */
+        /* 05. 清除旧粒子动画                        */
         /* ======================================== */
 
         function clearParticles() {
@@ -2996,17 +3695,8 @@
 
 
         /* ======================================== */
-        /* 05. 边框风沙消散动画                      */
+        /* 06. 边框风沙消散动画                      */
         /* ======================================== */
-
-        /*
-            沿真实 SVG 边框生成 340 个细小粒子。
-
-            粒子逐渐脱离原有边框，
-            随统一的偏右风向向外飘散。
-
-            收起时不播放反向动画。
-        */
 
         function dissolve() {
 
@@ -3058,15 +3748,10 @@
 
 
                 grain.setAttribute("cx", point.x);
-
                 grain.setAttribute("cy", point.y);
-
                 grain.setAttribute("r", radius);
-
                 grain.setAttribute("fill", "#500650");
-
                 grain.setAttribute("opacity", "0.85");
-
                 grain.setAttribute("class", "grain");
 
                 particles.appendChild(grain);
@@ -3083,7 +3768,6 @@
                     radius: radius,
 
                     dx:
-
                         8 + Math.random() * 35,
 
                     dy:
@@ -3093,15 +3777,12 @@
                         (3 + Math.random() * 15),
 
                     delay:
-
                         Math.random() * 650,
 
                     life:
-
                         1050 + Math.random() * 850,
 
                     phase:
-
                         Math.random() * Math.PI * 2
 
                 });
@@ -3146,7 +3827,6 @@
 
 
                     const t = progress;
-
 
                     const ease =
                         Math.pow(t, 1.65);
@@ -3236,7 +3916,7 @@
 
 
         /* ======================================== */
-        /* 06. 停止打字机动画                        */
+        /* 07. 停止打字机动画                        */
         /* ======================================== */
 
         function stopTyping() {
@@ -3253,21 +3933,8 @@
 
 
         /* ======================================== */
-        /* 07. 完整署名打字机动画                    */
+        /* 08. 完整署名打字机动画                    */
         /* ======================================== */
-
-        /*
-            显影时：
-
-            完整重新打出 YUNTIAN LI FACIEBAT。
-
-            收起时：
-
-            不播放反向打字机。
-
-            FACIEBAT 平滑消失，
-            Yuntian Li 返回中心。
-        */
 
         function typeIdentity() {
 
@@ -3373,51 +4040,20 @@
 
 
         /* ======================================== */
-        /* 08. 第一排英文铭文统一字号自动适配        */
+        /* 09. 第一排英文铭文统一字号自动适配        */
         /* ======================================== */
-
-        /*
-            第一排文字尽可能大，
-            三段文字严格居中，
-            保持统一的字号及基线。
-
-            适配顺序：
-
-            1. 优先使用较大的响应式字号。
-
-            2. 如果文字略微超出砖块，
-               优先统一微调字距。
-
-            3. 如果调整字距仍不能完整容纳，
-               再统一减小字号。
-
-            4. 使用浏览器实际渲染后的文字宽度
-               检查是否存在溢出。
-
-            不改变十块砖的任何几何尺寸。
-        */
 
         function fitBrickInstruction() {
 
-            if (!eggRevealed) {
-                return;
-            }
-
-            if (!brickWall.clientWidth) {
-                return;
-            }
-
             if (
-                !instructionBricks.length ||
-                !instructionTexts.length
+                !eggRevealed ||
+                portalOpening ||
+                !brickWall.clientWidth ||
+                !instructionBricks.length
             ) {
                 return;
             }
 
-
-            /*
-                清除上一次计算的字号和字距。
-            */
 
             instructionBricks.forEach(brick => {
 
@@ -3427,10 +4063,6 @@
 
             });
 
-
-            /*
-                获取当前响应式最大字号。
-            */
 
             const firstBrick =
                 instructionBricks[0];
@@ -3462,10 +4094,6 @@
             let letterSpacing = 0;
 
 
-            /*
-                统一设置全部三块英文砖的排版参数。
-            */
-
             function applyTypography(size, spacing) {
 
                 instructionBricks.forEach(brick => {
@@ -3480,16 +4108,6 @@
 
             }
 
-
-            /*
-                获取砖块内部实际可用宽度。
-
-                clientWidth 已排除边框，
-                再减去左右 padding。
-
-                额外留出 0.5px 安全距离，
-                防止亚像素渲染造成文字越界。
-            */
 
             function getAvailableWidth(brick) {
 
@@ -3519,13 +4137,6 @@
 
             }
 
-
-            /*
-                检查三段文字是否全部完整位于砖块内。
-
-                采用实际 DOM 渲染尺寸，
-                而非仅依赖 Canvas 的字体宽度估计。
-            */
 
             function allTextsFit() {
 
@@ -3558,10 +4169,6 @@
             }
 
 
-            /*
-                先使用原始大字号和正常字距。
-            */
-
             applyTypography(fontSize, 0);
 
 
@@ -3570,21 +4177,9 @@
             }
 
 
-            /*
-                第一步：
+            /* 优先调整字距 */
 
-                保留大字号，
-                统一轻微压缩字距。
-
-                每次调整 0.025px，
-                最大压缩程度由 CSS 参数控制。
-            */
-
-            while (
-
-                letterSpacing > minSpacing
-
-            ) {
+            while (letterSpacing > minSpacing) {
 
                 letterSpacing = Math.max(
 
@@ -3611,17 +4206,7 @@
             }
 
 
-            /*
-                第二步：
-
-                如果最长的英文短语
-                仍然无法放入砖块，
-
-                再统一缩小三个文字区域的字号。
-
-                此处采用 0.05px 步长，
-                尽可能保留较大的可用字号。
-            */
+            /* 必要时统一缩小字号 */
 
             let attempts = 0;
 
@@ -3661,17 +4246,7 @@
             }
 
 
-            /*
-                第三步：
-
-                在已经能够完整显示的情况下，
-                尝试恢复较自然的字距。
-
-                保持统一字号不变，
-                将字距尽可能恢复至零。
-
-                避免不必要的文字压缩。
-            */
+            /* 尽可能恢复自然字距 */
 
             let bestSpacing = letterSpacing;
 
@@ -3718,12 +4293,9 @@
         }
 
 
-        /*
-            使用 ResizeObserver 监听砖墙宽度。
-
-            仅在宽度实际发生变化时重新排版，
-            避免高度变化造成重复计算。
-        */
+        /* ======================================== */
+        /* 10. 砖墙尺寸响应式监听                    */
+        /* ======================================== */
 
         let previousBrickWallWidth = 0;
 
@@ -3746,7 +4318,10 @@
 
                     brickFitFrame = null;
 
-                    if (eggRevealed) {
+                    if (
+                        eggRevealed &&
+                        !portalOpening
+                    ) {
 
                         fitBrickInstruction();
 
@@ -3794,7 +4369,10 @@
                         currentWidth;
 
 
-                    if (eggRevealed) {
+                    if (
+                        eggRevealed &&
+                        !portalOpening
+                    ) {
 
                         scheduleBrickFit();
 
@@ -3820,15 +4398,14 @@
         }
 
 
-        /*
-            字体加载完成后重新检查排版。
-        */
-
         if (document.fonts && document.fonts.ready) {
 
             document.fonts.ready.then(() => {
 
-                if (eggRevealed) {
+                if (
+                    eggRevealed &&
+                    !portalOpening
+                ) {
 
                     scheduleBrickFit();
 
@@ -3840,16 +4417,19 @@
 
 
         /* ======================================== */
-        /* 09. 彩蛋展开与关闭                        */
+        /* 11. 彩蛋展开与关闭                        */
         /* ======================================== */
 
         /*
-            点击 IF YOU ALREADY KNOW：
+            本次取消 passInput.focus()。
 
-            1. 隐藏入口立即消失。
-            2. 不保留入口所占空间。
-            3. 十块砖组成的彩蛋自然展开。
-            4. 第一行自动适配较大的统一字号。
+            展开彩蛋后：
+
+            不自动显示输入光标。
+            不自动显示焦点边框。
+            不自动打开手机键盘。
+
+            用户需要主动点击中央输入砖。
         */
 
         function setEggExpanded(isOpen) {
@@ -3890,28 +4470,27 @@
             if (isOpen) {
 
                 /*
-                    先同步计算文字尺寸，
-                    避免彩蛋展开时出现短暂溢出。
+                    取消隐藏入口自身的焦点，
+                    不将焦点转移到输入框。
                 */
+
+                eggTitle.blur();
 
                 fitBrickInstruction();
 
+                scheduleBrickFit();
 
-                requestAnimationFrame(() => {
+            } else {
 
-                    if (eggRevealed && revealed) {
+                passInput.blur();
 
-                        fitBrickInstruction();
+                passInput.value = "";
 
-                        passInput.focus({
+                if (portalOpening) {
 
-                            preventScroll: true
+                    resetPortal();
 
-                        });
-
-                    }
-
-                });
+                }
 
             }
 
@@ -3924,7 +4503,10 @@
 
             function() {
 
-                if (!revealed) {
+                if (
+                    !revealed ||
+                    portalOpening
+                ) {
                     return;
                 }
 
@@ -3936,7 +4518,7 @@
 
 
         /* ======================================== */
-        /* 10. Spring 导航显影                       */
+        /* 12. Spring 导航显影                       */
         /* ======================================== */
 
         function setSpringVisible(
@@ -4016,11 +4598,6 @@
         }
 
 
-        /*
-            荧光动画结束后，
-            Spring 恢复普通导航字体。
-        */
-
         springLink.addEventListener(
 
             "animationend",
@@ -4046,7 +4623,7 @@
 
 
         /* ======================================== */
-        /* 11. 藏书票显影与恢复                      */
+        /* 13. 藏书票显影与恢复                      */
         /* ======================================== */
 
         function showMagic(
@@ -4060,13 +4637,6 @@
             revealed =
                 isOpen;
 
-
-            /*
-                仅在开启显影时播放风沙消散。
-
-                #noria 与 #spring 之间切换时，
-                不重新播放动画。
-            */
 
             if (
 
@@ -4123,12 +4693,6 @@
                 plaque.classList.remove(
                     "magic"
                 );
-
-
-                /*
-                    收起藏书票时，
-                    同时关闭整个砖墙彩蛋。
-                */
 
                 setEggExpanded(false);
 
@@ -4196,7 +4760,7 @@
 
 
         /* ======================================== */
-        /* 12. URL 路由识别                          */
+        /* 14. URL 路由识别                          */
         /* ======================================== */
 
         /*
@@ -4210,7 +4774,7 @@
 
             /#wells   普通 Wells
 
-            /#data    兼容旧地址，转换为 #spring
+            /#data    兼容旧地址
 
             /#research
                       已删除，返回普通 Home。
@@ -4232,10 +4796,6 @@
                 window.location.hash.slice(1);
 
 
-            /*
-                兼容原有 Data 链接。
-            */
-
             if (route === "data") {
 
                 route = "spring";
@@ -4252,10 +4812,6 @@
 
             }
 
-
-            /*
-                Research 已删除。
-            */
 
             if (route === "research") {
 
@@ -4274,10 +4830,6 @@
             }
 
 
-            /*
-                显影后的 Home。
-            */
-
             if (route === "noria") {
 
                 return {
@@ -4293,10 +4845,6 @@
             }
 
 
-            /*
-                Spring 属于私人显影导航。
-            */
-
             if (route === "spring") {
 
                 return {
@@ -4311,11 +4859,6 @@
 
             }
 
-
-            /*
-                空 hash 或无效地址，
-                返回普通 Home。
-            */
 
             if (!sections.includes(route)) {
 
@@ -4338,7 +4881,7 @@
 
 
         /* ======================================== */
-        /* 13. 根据 URL 更新整个页面                 */
+        /* 15. 根据 URL 更新整个页面                 */
         /* ======================================== */
 
         function renderRoute(
@@ -4364,6 +4907,20 @@
             }
 
 
+            /*
+                如果魔法门动画尚未结束，
+                用户通过浏览器返回或修改地址，
+
+                则取消尚未完成的跳转。
+            */
+
+            if (portalOpening) {
+
+                resetPortal();
+
+            }
+
+
             const previousSection =
                 currentSection;
 
@@ -4375,10 +4932,6 @@
                 target.section;
 
 
-            /*
-                更新正文。
-            */
-
             pageSections.forEach(section => {
 
                 section.hidden =
@@ -4388,14 +4941,6 @@
 
             });
 
-
-            /*
-                更新导航选中状态。
-
-                #noria 仍然选中 Home。
-
-                #spring 选中 Spring。
-            */
 
             navigationLinks.forEach(link => {
 
@@ -4435,12 +4980,6 @@
             });
 
 
-            /*
-                Home 和 Spring 允许操作显影机关。
-
-                Wells 保持普通藏书票。
-            */
-
             const canReveal =
 
                 currentSection === "home" ||
@@ -4459,11 +4998,6 @@
 
             drink.disabled = !canReveal;
 
-
-            /*
-                首次直接访问 #noria 或 #spring，
-                不重新播放显影动画。
-            */
 
             if (!animate) {
 
@@ -4494,10 +5028,6 @@
             }
 
 
-            /*
-                仅在实际切换正文栏目时回到顶部。
-            */
-
             if (
 
                 previousSection !==
@@ -4513,7 +5043,7 @@
 
 
         /* ======================================== */
-        /* 14. 统一导航函数                          */
+        /* 16. 统一导航函数                          */
         /* ======================================== */
 
         function navigateTo(
@@ -4551,7 +5081,7 @@
 
 
         /* ======================================== */
-        /* 15. Take a drink 点击事件                 */
+        /* 17. Take a drink 点击事件                 */
         /* ======================================== */
 
         drink.addEventListener(
@@ -4559,6 +5089,11 @@
             "click",
 
             function() {
+
+                if (portalOpening) {
+                    return;
+                }
+
 
                 if (
 
@@ -4589,20 +5124,8 @@
 
 
         /* ======================================== */
-        /* 16. 标题及导航链接                        */
+        /* 18. 标题及导航链接                        */
         /* ======================================== */
-
-        /*
-            Perpetual Noria → #noria
-
-            Spring → #spring
-
-            Home → #home
-
-            Wells → #wells
-
-            保留浏览器原生新标签页功能。
-        */
 
         pageLinks.forEach(link => {
 
@@ -4611,6 +5134,15 @@
                 "click",
 
                 function(event) {
+
+                    if (portalOpening) {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
 
                     if (
 
@@ -4648,7 +5180,1477 @@
 
 
         /* ======================================== */
-        /* 17. 初始化及浏览器历史记录                */
+        /* 19. 魔法门计时管理                        */
+        /* ======================================== */
+
+        /*
+            使用 generation token 防止旧动画
+            在用户取消、返回或重新操作后
+            仍然触发网站跳转。
+        */
+
+        function clearPortalTimers() {
+
+            portalTimers.forEach(timer => {
+
+                clearTimeout(timer);
+
+            });
+
+            portalTimers = [];
+
+        }
+
+
+        function schedulePortal(
+            callback,
+            delay,
+            token
+        ) {
+
+            const timer =
+
+                setTimeout(() => {
+
+                    if (
+
+                        token !== portalGeneration ||
+
+                        !portalOpening
+
+                    ) {
+
+                        return;
+
+                    }
+
+                    callback();
+
+                }, delay);
+
+
+            portalTimers.push(timer);
+
+            return timer;
+
+        }
+
+
+        /* ======================================== */
+        /* 20. 魔法砖墙移动路径                      */
+        /* ======================================== */
+
+        /*
+            每块砖分别设置：
+
+            x：横向位移
+            y：纵向位移
+            z：空间深度
+            rotation：平面旋转
+            rotationY：空间旋转
+            delay：启动延迟
+
+            横向位移以完整砖的实际宽度为单位。
+            纵向位移以砖块的实际高度为单位。
+
+            因此桌面及移动设备使用相同运动逻辑。
+        */
+
+        function prepareBrickMovement() {
+
+            const referenceBrick =
+                brickGrid.querySelector(".brick-2");
+
+
+            const brickWidth =
+                referenceBrick.getBoundingClientRect().width;
+
+
+            const brickHeight =
+                referenceBrick.getBoundingClientRect().height;
+
+
+            /*
+                中央输入砖最先后退。
+
+                第三行两侧砖紧接着移动。
+
+                第二、四行形成左右门柱。
+
+                第一行中央砖抬升成为拱顶。
+            */
+
+            const movement = {
+
+                "1": {
+
+                    x: -0.32,
+                    y: -0.30,
+                    z: 8,
+
+                    rotation: 23,
+                    rotationY: -10,
+
+                    delay: 0.46
+
+                },
+
+                "2": {
+
+                    x: 0,
+                    y: -1.02,
+                    z: 12,
+
+                    rotation: 0,
+                    rotationY: 0,
+
+                    delay: 0.38
+
+                },
+
+                "3": {
+
+                    x: 0.32,
+                    y: -0.30,
+                    z: 8,
+
+                    rotation: -23,
+                    rotationY: 10,
+
+                    delay: 0.46
+
+                },
+
+                "h1": {
+
+                    x: -0.32,
+                    y: -0.12,
+                    z: 4,
+
+                    rotation: 5,
+                    rotationY: -10,
+
+                    delay: 0.55
+
+                },
+
+                "4": {
+
+                    x: -0.53,
+                    y: -0.14,
+                    z: 10,
+
+                    rotation: 12,
+                    rotationY: -12,
+
+                    delay: 0.22
+
+                },
+
+                "5": {
+
+                    x: 0.53,
+                    y: -0.14,
+                    z: 10,
+
+                    rotation: -12,
+                    rotationY: 12,
+
+                    delay: 0.25
+
+                },
+
+                "h2": {
+
+                    x: 0.32,
+                    y: -0.12,
+                    z: 4,
+
+                    rotation: -5,
+                    rotationY: 10,
+
+                    delay: 0.58
+
+                },
+
+                "6": {
+
+                    x: -0.49,
+                    y: 0.03,
+                    z: 6,
+
+                    rotation: 0,
+                    rotationY: -9,
+
+                    delay: 0.12
+
+                },
+
+                "7": {
+
+                    x: 0,
+                    y: 0,
+                    z: -125,
+
+                    rotation: 0,
+                    rotationY: 0,
+
+                    delay: 0
+
+                },
+
+                "8": {
+
+                    x: 0.49,
+                    y: 0.03,
+                    z: 6,
+
+                    rotation: 0,
+                    rotationY: 9,
+
+                    delay: 0.15
+
+                },
+
+                "h3": {
+
+                    x: -0.35,
+                    y: 0.07,
+                    z: 4,
+
+                    rotation: 0,
+                    rotationY: -8,
+
+                    delay: 0.50
+
+                },
+
+                "9": {
+
+                    x: -0.58,
+                    y: 0,
+                    z: 8,
+
+                    rotation: 0,
+                    rotationY: -8,
+
+                    delay: 0.29
+
+                },
+
+                "10": {
+
+                    x: 0.58,
+                    y: 0,
+                    z: 8,
+
+                    rotation: 0,
+                    rotationY: 8,
+
+                    delay: 0.32
+
+                },
+
+                "h4": {
+
+                    x: 0.35,
+                    y: 0.07,
+                    z: 4,
+
+                    rotation: 0,
+                    rotationY: 8,
+
+                    delay: 0.53
+
+                }
+
+            };
+
+
+            allBricks.forEach(brick => {
+
+                const key =
+                    brick.dataset.brick;
+
+                const data =
+                    movement[key];
+
+
+                if (!data) {
+                    return;
+                }
+
+
+                brick.style.setProperty(
+
+                    "--brick-move-x",
+
+                    data.x * brickWidth + "px"
+
+                );
+
+
+                brick.style.setProperty(
+
+                    "--brick-move-y",
+
+                    data.y * brickHeight + "px"
+
+                );
+
+
+                brick.style.setProperty(
+
+                    "--brick-move-z",
+
+                    data.z + "px"
+
+                );
+
+
+                brick.style.setProperty(
+
+                    "--brick-rotation",
+
+                    data.rotation + "deg"
+
+                );
+
+
+                brick.style.setProperty(
+
+                    "--brick-rotation-y",
+
+                    data.rotationY + "deg"
+
+                );
+
+
+                brick.style.setProperty(
+
+                    "--brick-delay",
+
+                    data.delay + "s"
+
+                );
+
+            });
+
+        }
+
+
+        /* ======================================== */
+        /* 21. iframe 初始化及加载状态               */
+        /* ======================================== */
+
+        function preparePortalFrame() {
+
+            portalFrameLoaded = false;
+
+
+            /*
+                记录当前真实浏览器尺寸。
+
+                iframe 按此尺寸渲染目标网页。
+
+                门洞中显示的只是整个网页
+                的缩小版本。
+            */
+
+            portalViewport.style.setProperty(
+
+                "--portal-screen-width",
+
+                window.innerWidth + "px"
+
+            );
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-screen-height",
+
+                window.innerHeight + "px"
+
+            );
+
+
+            /*
+                只有密码正确时才加载网站。
+            */
+
+            portalFrame.src =
+                PORTAL_URL;
+
+        }
+
+
+        /*
+            注意：
+
+            iframe 的 load 事件不能证明
+            跨域网页一定成功嵌入。
+
+            Google Sites 若拒绝嵌入，
+            浏览器也可能触发 load。
+
+            因此最终跳转不依赖此事件。
+        */
+
+        portalFrame.addEventListener(
+
+            "load",
+
+            function() {
+
+                if (!portalOpening) {
+                    return;
+                }
+
+                portalFrameLoaded = true;
+
+            }
+
+        );
+
+
+        /* ======================================== */
+        /* 22. 计算门洞在浏览器中的准确位置          */
+        /* ======================================== */
+
+        function getPortalGeometry() {
+
+            const rect =
+                brickWall.getBoundingClientRect();
+
+
+            /*
+                门洞宽度约占完整砖墙的 60%。
+
+                在藏书票下方水平居中。
+
+                顶部略低于最上层砖的原始位置，
+                为抬升后的拱顶留出空间。
+            */
+
+            const width =
+                rect.width * 0.60;
+
+            const height =
+                rect.height * 0.91;
+
+
+            const left =
+
+                rect.left +
+
+                (rect.width - width) / 2;
+
+
+            const top =
+
+                rect.bottom -
+
+                height;
+
+
+            return {
+
+                top,
+
+                left,
+
+                width,
+
+                height
+
+            };
+
+        }
+
+
+        /* ======================================== */
+        /* 23. 将 iframe 定位到门洞                  */
+        /* ======================================== */
+
+        function positionPortalPreview() {
+
+            if (
+                !portalOpening ||
+                portalZooming
+            ) {
+                return;
+            }
+
+
+            const geometry =
+                getPortalGeometry();
+
+
+            const screenWidth =
+                window.innerWidth;
+
+            const screenHeight =
+                window.innerHeight;
+
+
+            /*
+                使用 cover 逻辑。
+
+                网页在门洞内部保持原始宽高比，
+                不发生拉伸变形。
+
+                如果比例不同，
+                只裁掉门洞边缘的网页内容。
+            */
+
+            const scale =
+
+                Math.max(
+
+                    geometry.width / screenWidth,
+
+                    geometry.height / screenHeight
+
+                );
+
+
+            const renderedWidth =
+                screenWidth * scale;
+
+            const renderedHeight =
+                screenHeight * scale;
+
+
+            const frameX =
+
+                (geometry.width - renderedWidth) / 2;
+
+
+            const frameY =
+
+                Math.min(
+
+                    0,
+
+                    (geometry.height - renderedHeight) / 2
+
+                );
+
+
+            portalViewport.style.top =
+                geometry.top + "px";
+
+            portalViewport.style.left =
+                geometry.left + "px";
+
+            portalViewport.style.width =
+                geometry.width + "px";
+
+            portalViewport.style.height =
+                geometry.height + "px";
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-screen-width",
+
+                screenWidth + "px"
+
+            );
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-screen-height",
+
+                screenHeight + "px"
+
+            );
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-scale",
+
+                scale
+
+            );
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-frame-x",
+
+                frameX + "px"
+
+            );
+
+
+            portalViewport.style.setProperty(
+
+                "--portal-frame-y",
+
+                frameY + "px"
+
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 24. 在开门期间追踪门洞位置                */
+        /* ======================================== */
+
+        /*
+            避免手机键盘收起、
+            浏览器窗口尺寸变化或页面滚动时，
+
+            iframe 与砖墙门洞的位置分离。
+        */
+
+        function startPortalTracking() {
+
+            stopPortalTracking();
+
+
+            function track() {
+
+                if (
+                    !portalOpening ||
+                    portalZooming
+                ) {
+
+                    portalTrackingFrame = null;
+
+                    return;
+
+                }
+
+
+                positionPortalPreview();
+
+
+                portalTrackingFrame =
+
+                    requestAnimationFrame(track);
+
+            }
+
+
+            portalTrackingFrame =
+
+                requestAnimationFrame(track);
+
+        }
+
+
+        function stopPortalTracking() {
+
+            if (portalTrackingFrame !== null) {
+
+                cancelAnimationFrame(
+                    portalTrackingFrame
+                );
+
+                portalTrackingFrame = null;
+
+            }
+
+        }
+
+
+        /* ======================================== */
+        /* 25. 魔法门最终跳转                        */
+        /* ======================================== */
+
+        function enterDestination() {
+
+            if (!portalOpening) {
+                return;
+            }
+
+
+            clearPortalTimers();
+
+            stopPortalTracking();
+
+
+            /*
+                最终执行真正的页面导航。
+
+                不论 iframe 是否被允许嵌入，
+                都会尝试打开目标网站。
+            */
+
+            window.location.assign(
+                PORTAL_URL
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 26. iframe 从门洞放大至整个窗口           */
+        /* ======================================== */
+
+        function zoomIntoPortal(token) {
+
+            if (
+
+                !portalOpening ||
+
+                token !== portalGeneration
+
+            ) {
+
+                return;
+
+            }
+
+
+            /*
+                最后一次同步门洞位置。
+            */
+
+            positionPortalPreview();
+
+            stopPortalTracking();
+
+            portalZooming = true;
+
+
+            /*
+                固定初始位置，
+                确保浏览器能够执行连续过渡。
+            */
+
+            void portalViewport.offsetWidth;
+
+
+            portalViewport.classList.add(
+
+                "visible",
+
+                "zooming"
+
+            );
+
+
+            requestAnimationFrame(() => {
+
+                if (
+
+                    !portalOpening ||
+
+                    token !== portalGeneration
+
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                    门洞扩张至全屏。
+
+                    iframe 的缩放比例从小于 1
+                    逐渐恢复至 1。
+                */
+
+                portalViewport.style.top =
+                    "0px";
+
+                portalViewport.style.left =
+                    "0px";
+
+                portalViewport.style.width =
+                    window.innerWidth + "px";
+
+                portalViewport.style.height =
+                    window.innerHeight + "px";
+
+
+                portalViewport.style.setProperty(
+
+                    "--portal-scale",
+
+                    1
+
+                );
+
+
+                portalViewport.style.setProperty(
+
+                    "--portal-frame-x",
+
+                    "0px"
+
+                );
+
+
+                portalViewport.style.setProperty(
+
+                    "--portal-frame-y",
+
+                    "0px"
+
+                );
+
+            });
+
+
+            /*
+                放大动画结束后跳转。
+
+                不要求 iframe 必须成功加载，
+                避免因跨域限制而卡在门洞状态。
+            */
+
+            schedulePortal(
+
+                enterDestination,
+
+                PORTAL_TIMING.zoomDuration +
+
+                PORTAL_TIMING.redirectDelay,
+
+                token
+
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 27. 正确密码：启动完整魔法门动画          */
+        /* ======================================== */
+
+        function openMagicPortal() {
+
+            if (portalOpening) {
+                return;
+            }
+
+
+            /*
+                减少动态效果模式下，
+
+                直接导航到目标网站，
+                不执行空间旋转和镜头推进。
+            */
+
+            if (reduceMotion.matches) {
+
+                window.location.assign(
+                    PORTAL_URL
+                );
+
+                return;
+
+            }
+
+
+            portalOpening = true;
+
+            portalZooming = false;
+
+            portalGeneration++;
+
+            const token =
+                portalGeneration;
+
+
+            clearPortalTimers();
+
+
+            /*
+                清除输入框焦点。
+
+                正确密码不弹出 Welcome。
+                不再显示密码或输入光标。
+            */
+
+            passInput.blur();
+
+            passInput.value = "";
+
+
+            if (
+
+                document.activeElement &&
+
+                document.activeElement.blur
+
+            ) {
+
+                document.activeElement.blur();
+
+            }
+
+
+            /*
+                锁定页面滚动，
+                防止动画期间出现意外位移。
+            */
+
+            previousBodyOverflow =
+                document.body.style.overflow;
+
+
+            document.body.classList.add(
+                "portal-active"
+            );
+
+
+            document.body.style.overflow =
+                "hidden";
+
+
+            /*
+                停止还在运行的署名及风沙动画。
+            */
+
+            stopTyping();
+
+            clearParticles();
+
+
+            /*
+                锁定原有页面交互。
+
+                iframe 预览层在 site-shell 外部，
+                因此不会受到该 inert 状态影响。
+            */
+
+            siteShell.inert = true;
+
+
+            /*
+                提前准备砖块移动距离。
+            */
+
+            prepareBrickMovement();
+
+
+            /*
+                iframe 从此刻开始加载目标网站。
+
+                砖墙还未打开，
+                因此访客看不到加载过程。
+            */
+
+            preparePortalFrame();
+
+            positionPortalPreview();
+
+            startPortalTracking();
+
+
+            /*
+                第一阶段：
+
+                中央砖块后退。
+                其他砖块逐渐向外移动。
+            */
+
+            schedulePortal(
+
+                () => {
+
+                    plaque.classList.add(
+                        "portal-opening"
+                    );
+
+                    brickWall.classList.add(
+                        "unlocking"
+                    );
+
+                },
+
+                PORTAL_TIMING.preloadDelay,
+
+                token
+
+            );
+
+
+            /*
+                第二阶段：
+
+                当砖块大部分已经移开，
+                显示门后真实 iframe 预览。
+
+                不在中央砖刚开始移动时
+                突然覆盖整面砖墙。
+            */
+
+            schedulePortal(
+
+                () => {
+
+                    positionPortalPreview();
+
+                    portalViewport.classList.add(
+                        "visible"
+                    );
+
+                },
+
+                PORTAL_TIMING.preloadDelay + 1050,
+
+                token
+
+            );
+
+
+            /*
+                第三阶段：
+
+                砖墙完成门洞重组。
+            */
+
+            schedulePortal(
+
+                () => {
+
+                    brickWall.classList.add(
+                        "door-open"
+                    );
+
+                    positionPortalPreview();
+
+                },
+
+                PORTAL_TIMING.preloadDelay +
+
+                PORTAL_TIMING.doorOpenTime,
+
+                token
+
+            );
+
+
+            /*
+                第四阶段：
+
+                短暂停留后，
+                整个网站从门洞内部放大。
+
+                放大结束自动进入真正的网站。
+            */
+
+            schedulePortal(
+
+                () => {
+
+                    zoomIntoPortal(token);
+
+                },
+
+                PORTAL_TIMING.preloadDelay +
+
+                PORTAL_TIMING.doorOpenTime +
+
+                PORTAL_TIMING.previewHoldTime,
+
+                token
+
+            );
+
+        }
+
+
+        /* ======================================== */
+        /* 28. 恢复魔法门初始状态                    */
+        /* ======================================== */
+
+        function resetPortal() {
+
+            portalGeneration++;
+
+            clearPortalTimers();
+
+            stopPortalTracking();
+
+
+            portalOpening = false;
+
+            portalZooming = false;
+
+            portalFrameLoaded = false;
+
+
+            plaque.classList.remove(
+                "portal-opening"
+            );
+
+
+            brickWall.classList.remove(
+
+                "unlocking",
+
+                "door-open"
+
+            );
+
+
+            portalViewport.classList.remove(
+
+                "visible",
+
+                "zooming"
+
+            );
+
+
+            portalViewport.style.cssText = "";
+
+
+            /*
+                取消原有 iframe 加载。
+            */
+
+            portalFrame.src =
+                "about:blank";
+
+
+            /*
+                清除砖块的个别动画参数。
+            */
+
+            allBricks.forEach(brick => {
+
+                brick.style.removeProperty(
+                    "--brick-move-x"
+                );
+
+                brick.style.removeProperty(
+                    "--brick-move-y"
+                );
+
+                brick.style.removeProperty(
+                    "--brick-move-z"
+                );
+
+                brick.style.removeProperty(
+                    "--brick-rotation"
+                );
+
+                brick.style.removeProperty(
+                    "--brick-rotation-y"
+                );
+
+                brick.style.removeProperty(
+                    "--brick-delay"
+                );
+
+            });
+
+
+            siteShell.inert = false;
+
+
+            document.body.classList.remove(
+                "portal-active"
+            );
+
+
+            document.body.style.overflow =
+                previousBodyOverflow;
+
+
+            passInput.value = "";
+
+            passInput.blur();
+
+        }
+
+
+        /* ======================================== */
+        /* 29. 错误密码：无声恢复普通 Home           */
+        /* ======================================== */
+
+        /*
+            不显示 Sorry。
+
+            不显示任何错误信息。
+
+            不弹窗。
+
+            不显示红色边框。
+
+            清空密码，
+            收起砖墙，
+            收起 Perpetual Noria，
+            收起 FACIEBAT，
+            隐藏中文题词，
+            隐藏 Spring。
+
+            地址恢复为 #home。
+        */
+
+        function rejectPassword() {
+
+            if (portalOpening) {
+
+                resetPortal();
+
+            }
+
+
+            passInput.value = "";
+
+            passInput.blur();
+
+
+            if (
+
+                document.activeElement &&
+
+                document.activeElement.blur
+
+            ) {
+
+                document.activeElement.blur();
+
+            }
+
+
+            /*
+                使用 replaceState 而非 pushState。
+
+                避免错误密码产生额外的历史记录。
+            */
+
+            window.history.replaceState(
+
+                null,
+
+                "",
+
+                "#home"
+
+            );
+
+
+            /*
+                使用原有收起动画，
+
+                使卡片自然退回普通主页。
+            */
+
+            renderRoute(true);
+
+        }
+
+
+        /* ======================================== */
+        /* 30. 彩蛋验证逻辑                          */
+        /* ======================================== */
+
+        /*
+            保留原来的答案。
+
+            正确：
+            开启砖墙魔法门。
+
+            错误：
+            无声退回普通 Home。
+
+            不再使用任何 alert。
+        */
+
+        function check() {
+
+            if (
+                portalOpening ||
+                !eggRevealed ||
+                !revealed
+            ) {
+
+                return;
+
+            }
+
+
+            const pass =
+                passInput.value;
+
+
+            const isCorrect =
+
+                pass === "10.1" ||
+
+                pass === "10.10" ||
+
+                pass === "1000";
+
+
+            if (isCorrect) {
+
+                openMagicPortal();
+
+            } else {
+
+                rejectPassword();
+
+            }
+
+        }
+
+
+        /* ======================================== */
+        /* 31. Confirm 与回车                        */
+        /* ======================================== */
+
+        eggForm.addEventListener(
+
+            "submit",
+
+            function(event) {
+
+                event.preventDefault();
+
+                check();
+
+            }
+
+        );
+
+
+        /* ======================================== */
+        /* 32. Reset 按钮                            */
+        /* ======================================== */
+
+        /*
+            Reset 只清空密码。
+
+            不关闭砖墙。
+            不恢复隐藏入口。
+            不自动聚焦输入框。
+        */
+
+        eggForm.addEventListener(
+
+            "reset",
+
+            function(event) {
+
+                if (portalOpening) {
+
+                    event.preventDefault();
+
+                    return;
+
+                }
+
+
+                passInput.blur();
+
+            }
+
+        );
+
+
+        /* ======================================== */
+        /* 33. 浏览器窗口尺寸变化                    */
+        /* ======================================== */
+
+        window.addEventListener(
+
+            "resize",
+
+            function() {
+
+                if (!portalOpening) {
+
+                    scheduleBrickFit();
+
+                    return;
+
+                }
+
+
+                if (!portalZooming) {
+
+                    positionPortalPreview();
+
+                } else {
+
+                    portalViewport.style.width =
+
+                        window.innerWidth + "px";
+
+
+                    portalViewport.style.height =
+
+                        window.innerHeight + "px";
+
+
+                    portalViewport.style.setProperty(
+
+                        "--portal-screen-width",
+
+                        window.innerWidth + "px"
+
+                    );
+
+
+                    portalViewport.style.setProperty(
+
+                        "--portal-screen-height",
+
+                        window.innerHeight + "px"
+
+                    );
+
+                }
+
+            }
+
+        );
+
+
+        /* ======================================== */
+        /* 34. Escape 取消魔法门动画                 */
+        /* ======================================== */
+
+        /*
+            用户可以在最终跳转之前按 Escape，
+
+            取消正在进行的魔法门动画，
+            恢复原本的砖墙。
+        */
+
+        window.addEventListener(
+
+            "keydown",
+
+            function(event) {
+
+                if (
+
+                    event.key === "Escape" &&
+
+                    portalOpening
+
+                ) {
+
+                    resetPortal();
+
+                    scheduleBrickFit();
+
+                }
+
+            }
+
+        );
+
+
+        /* ======================================== */
+        /* 35. 初始化及浏览器历史记录                */
         /* ======================================== */
 
         document.addEventListener(
@@ -4690,8 +6692,57 @@
         );
 
 
+        /*
+            如果用户从目标网站点击浏览器返回，
+
+            避免浏览器缓存恢复到
+            全屏 iframe 动画结束时的画面。
+        */
+
+        window.addEventListener(
+
+            "pageshow",
+
+            function(event) {
+
+                if (
+
+                    event.persisted ||
+
+                    portalOpening
+
+                ) {
+
+                    if (portalOpening) {
+
+                        resetPortal();
+
+                    }
+
+                    window.history.replaceState(
+
+                        null,
+
+                        "",
+
+                        "#home"
+
+                    );
+
+
+                    currentRoute = null;
+
+                    renderRoute(false);
+
+                }
+
+            }
+
+        );
+
+
         /* ======================================== */
-        /* 18. 系统减少动态效果设置                  */
+        /* 36. 系统减少动态效果设置                  */
         /* ======================================== */
 
         function handleMotionPreference(event) {
@@ -4705,6 +6756,13 @@
                 siteLayout.classList.remove(
                     "spring-revealing"
                 );
+
+
+                if (portalOpening) {
+
+                    enterDestination();
+
+                }
 
             }
 
@@ -4730,100 +6788,6 @@
             );
 
         }
-
-
-        /* ======================================== */
-        /* 19. 彩蛋验证及跳转                        */
-        /* ======================================== */
-
-        /*
-            保留原有答案及跳转逻辑。
-
-            此处仅为趣味彩蛋，
-            并非正式安全认证。
-        */
-
-        function check() {
-
-            const pass =
-                passInput.value;
-
-
-            if (
-
-                pass === "10.1" ||
-
-                pass === "10.10" ||
-
-                pass === "1000"
-
-            ) {
-
-                alert("Welcome!");
-
-                window.location.href =
-
-                    "https://sites.google.com/view/yuntian-li/home";
-
-            } else {
-
-                alert("Sorry");
-
-            }
-
-        }
-
-
-        /*
-            Confirm 与 Enter 回车
-            使用相同的验证逻辑。
-        */
-
-        eggForm.addEventListener(
-
-            "submit",
-
-            function(event) {
-
-                event.preventDefault();
-
-                check();
-
-            }
-
-        );
-
-
-        /*
-            Reset 只清空中央输入砖。
-
-            不关闭彩蛋，
-            也不恢复 IF YOU ALREADY KNOW。
-        */
-
-        eggForm.addEventListener(
-
-            "reset",
-
-            function() {
-
-                requestAnimationFrame(() => {
-
-                    if (eggRevealed) {
-
-                        passInput.focus({
-
-                            preventScroll: true
-
-                        });
-
-                    }
-
-                });
-
-            }
-
-        );
 
 
     </script>
